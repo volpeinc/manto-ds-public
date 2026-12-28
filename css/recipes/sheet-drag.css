@@ -1,0 +1,6 @@
+/* sheet-drag: the handle shows that the sheet can be thrown away; the close button stays. */
+.ds-sheet--drag { touch-action: none; user-select: none; cursor: grab; }
+.ds-sheet--drag:active { cursor: grabbing; }
+.ds-sheet--drag .ds-sheet__handle { display: block; }
+.ds-sheet--drag.has-scroll { touch-action: pan-y; overflow-y: auto; }
+.ds-sheet--drag.has-scroll :is(.ds-sheet__handle, .ds-sheet__title) { touch-action: none; }

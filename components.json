@@ -1,0 +1,418 @@
+{
+ "$description": "Component registry. One entry per ds- component: the contract an app and a linter can rely on. Every class in css/components must appear here; every entry needs states, a11y and a docs section.",
+ "layer": "components",
+ "components": [
+  {
+   "id": "button",
+   "class": "ds-btn",
+   "file": "css/components/button.css",
+   "kind": "action",
+   "variants": [
+    "primary",
+    "ghost",
+    "danger",
+    "block",
+    "icon"
+   ],
+   "states": [
+    "default",
+    "pressed",
+    "disabled",
+    "focus"
+   ],
+   "a11y": "native button, 44px min, aria-disabled mirrors disabled",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "One Action Colour: one primary per screen"
+  },
+  {
+   "id": "chip",
+   "class": "ds-chip",
+   "file": "css/components/chip.css",
+   "kind": "filter",
+   "variants": [
+    "pip",
+    "badge"
+   ],
+   "states": [
+    "default",
+    "on",
+    "pressed",
+    "disabled"
+   ],
+   "a11y": "aria-pressed on toggle chips, hit area expanded to 44px",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Forty Four"
+  },
+  {
+   "id": "segmented",
+   "class": "ds-seg",
+   "file": "css/components/segmented.css",
+   "kind": "navigation",
+   "variants": [
+    "scroll"
+   ],
+   "states": [
+    "default",
+    "on",
+    "pressed",
+    "disabled"
+   ],
+   "a11y": "role=tablist/tab or radiogroup, arrow keys move",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Scroll, Never Shrink beyond four options"
+  },
+  {
+   "id": "card",
+   "class": "ds-card",
+   "file": "css/components/card.css",
+   "kind": "surface",
+   "variants": [
+    "raised",
+    "today",
+    "dashed"
+   ],
+   "states": [
+    "default"
+   ],
+   "a11y": "landmark only when it is a region",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Flat Log"
+  },
+  {
+   "id": "metric",
+   "class": "ds-metric",
+   "file": "css/components/metric-card.css",
+   "kind": "data",
+   "variants": [
+    "hero",
+    "empty"
+   ],
+   "states": [
+    "default",
+    "pressed",
+    "empty"
+   ],
+   "a11y": "button when tappable, value and unit in one text run",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Numbers Are Heavy"
+  },
+  {
+   "id": "sheet",
+   "class": "ds-sheet",
+   "file": "css/components/sheet.css",
+   "kind": "overlay",
+   "variants": [
+    "modal",
+    "scrim",
+    "field"
+   ],
+   "states": [
+    "closed",
+    "open"
+   ],
+   "a11y": "role=dialog, aria-modal, Escape closes, focus returns to trigger",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "No Keyboard In Sheets"
+  },
+  {
+   "id": "nav",
+   "class": "ds-nav",
+   "file": "css/components/nav.css",
+   "kind": "navigation",
+   "variants": [
+    "flush"
+   ],
+   "states": [
+    "default",
+    "on",
+    "pressed"
+   ],
+   "a11y": "nav landmark, aria-current=page on the active item",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Five destinations max, colour change only on switch"
+  },
+  {
+   "id": "list-row",
+   "class": "ds-rowitem",
+   "file": "css/components/list-row.css",
+   "kind": "list",
+   "variants": [
+    "swipe"
+   ],
+   "states": [
+    "default",
+    "pressed",
+    "swiped",
+    "disabled"
+   ],
+   "a11y": "swipe action has a non-gesture equivalent",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Long-Press Edits"
+  },
+  {
+   "id": "progress",
+   "class": "ds-bar",
+   "file": "css/components/progress.css",
+   "kind": "data",
+   "variants": [
+    "pop",
+    "ok",
+    "thick",
+    "wavy",
+    "gauge",
+    "balance",
+    "ring"
+   ],
+   "states": [
+    "default",
+    "empty"
+   ],
+   "a11y": "role=progressbar with value, or text twin",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Colour Is Never Alone"
+  },
+  {
+   "id": "heat-grid",
+   "class": "ds-heat",
+   "file": "css/components/heat-grid.css",
+   "kind": "data",
+   "variants": [],
+   "states": [
+    "level 0-4",
+    "today",
+    "future"
+   ],
+   "a11y": "role=img with a summary label",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Five discrete steps, never continuous opacity"
+  },
+  {
+   "id": "glyph-bars",
+   "class": "ds-gbar",
+   "file": "css/components/glyph-bars.css",
+   "kind": "data",
+   "variants": [
+    "spark",
+    "glyph",
+    "status"
+   ],
+   "states": [
+    "default",
+    "hero",
+    "gap"
+   ],
+   "a11y": "role=img with value in the label",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Data-Only Decoration"
+  },
+  {
+   "id": "toast",
+   "class": "ds-toast",
+   "file": "css/components/toast.css",
+   "kind": "overlay",
+   "variants": [
+    "static"
+   ],
+   "states": [
+    "entering",
+    "visible",
+    "leaving"
+   ],
+   "a11y": "role=status, action reachable for the full dwell",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Exit Faster"
+  },
+  {
+   "id": "stepper",
+   "class": "ds-stepper",
+   "file": "css/components/stepper.css",
+   "kind": "input",
+   "variants": [],
+   "states": [
+    "default",
+    "pressed",
+    "disabled"
+   ],
+   "a11y": "two native buttons around the value, 44px min",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "No Keyboard In Sheets"
+  },
+  {
+   "id": "set-tile",
+   "class": "ds-set",
+   "file": "css/components/set-tile.css",
+   "kind": "input",
+   "variants": [],
+   "states": [
+    "pending",
+    "pressed",
+    "done",
+    "disabled"
+   ],
+   "a11y": "aria-pressed, done differs by shape",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Shared Silhouette",
+   "domain": "training"
+  },
+  {
+   "id": "byline",
+   "class": "ds-byline",
+   "file": "css/components/byline.css",
+   "kind": "brand",
+   "variants": [
+    "stack",
+    "lg",
+    "fire"
+   ],
+   "states": [
+    "default"
+   ],
+   "a11y": "the mark is role=img with label VOLPE; the name is real text",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "D-002: always '<element> by VOLPE'"
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sheet-drag",
+   "js": "js/sheet-drag.js",
+   "css": "css/recipes/sheet-drag.css",
+   "demo": "docs/recipes/sheet-drag.js"
+  },
+  {
+   "id": "swipe",
+   "js": "js/swipe.js",
+   "css": "css/recipes/swipe.css",
+   "demo": "docs/recipes/swipe.js"
+  },
+  {
+   "id": "toggle",
+   "js": "js/toggle.js",
+   "css": "css/recipes/toggle.css",
+   "demo": "docs/recipes/toggle.js"
+  },
+  {
+   "id": "tab-indicator",
+   "js": "js/tab-indicator.js",
+   "css": "css/recipes/tab-indicator.css",
+   "demo": "docs/recipes/tab-indicator.js"
+  },
+  {
+   "id": "long-press",
+   "js": "js/long-press.js",
+   "css": "css/recipes/long-press.css",
+   "demo": "docs/recipes/long-press.js"
+  },
+  {
+   "id": "hold-confirm",
+   "js": "js/hold-confirm.js",
+   "css": "css/recipes/hold-confirm.css",
+   "demo": "docs/recipes/hold-confirm.js"
+  },
+  {
+   "id": "pull-refresh",
+   "js": "js/pull-refresh.js",
+   "css": "css/recipes/pull-refresh.css",
+   "demo": "docs/recipes/pull-refresh.js"
+  },
+  {
+   "id": "reorder",
+   "js": "js/reorder.js",
+   "css": "css/recipes/reorder.css",
+   "demo": "docs/recipes/reorder.js"
+  },
+  {
+   "id": "popover",
+   "js": "js/popover.js",
+   "css": "css/recipes/popover.css",
+   "demo": "docs/recipes/popover.js"
+  },
+  {
+   "id": "scroll-header",
+   "js": "js/scroll-header.js",
+   "css": "css/recipes/scroll-header.css",
+   "demo": "docs/recipes/scroll-header.js"
+  },
+  {
+   "id": "view-morph",
+   "js": "js/view-morph.js",
+   "css": "css/recipes/view-morph.css",
+   "demo": "docs/recipes/view-morph.js"
+  },
+  {
+   "id": "button-progress",
+   "js": "js/button-progress.js",
+   "css": "css/recipes/button-progress.css",
+   "demo": "docs/recipes/button-progress.js"
+  },
+  {
+   "id": "origin-menu",
+   "js": "js/origin-menu.js",
+   "css": "css/recipes/origin-menu.css",
+   "demo": "docs/recipes/origin-menu.js"
+  },
+  {
+   "id": "search-expand",
+   "js": "js/search-expand.js",
+   "css": "css/recipes/search-expand.css",
+   "demo": "docs/recipes/search-expand.js"
+  },
+  {
+   "id": "liquid-fill",
+   "js": "js/liquid-fill.js",
+   "css": "css/recipes/liquid-fill.css",
+   "demo": "docs/recipes/liquid-fill.js"
+  },
+  {
+   "id": "wheel-dial",
+   "js": "js/wheel-dial.js",
+   "css": "css/recipes/wheel-dial.css",
+   "demo": "docs/recipes/wheel-dial.js"
+  }
+ ]
+}

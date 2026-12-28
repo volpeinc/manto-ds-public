@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 84" fill="none" role="img" aria-label="Weekly set volume segmented arc gauge">
+  <path d="M14 70 A42 42 0 1 1 96 70" stroke="var(--s2)" stroke-width="8" stroke-dasharray="10 4" />
+  <path d="M14 70 A42 42 0 0 1 88 38" stroke="var(--ac)" stroke-width="8" stroke-dasharray="10 4" />
+  <text x="55" y="52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="18" font-weight="800" fill="var(--tp)">52</text>
+  <text x="55" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ts)">/ 60 SETS</text>
+</svg>

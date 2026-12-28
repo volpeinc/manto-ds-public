@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" fill="none" role="img" aria-label="Posterior muscle volume body map">
+  <text x="80" y="13" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ts)">BACK</text>
+  <circle cx="80" cy="29" r="9" stroke="currentColor" stroke-width="1.4" />
+  <path data-muscle="Back" d="M60 42h40l-5 36H65z" fill="var(--ac)" fill-opacity="0.82" stroke="var(--ac)" />
+  <path data-muscle="Triceps" d="M52 46h7l-2 28h-6zM101 46h7l1 28h-6z" fill="var(--ac)" fill-opacity="0.4" stroke="currentColor" />
+  <path data-muscle="Hamstrings/Glutes" d="M67 82h26v14H67zM68 98h10l-1 28h-9zM82 98h10l1 28h-9z" fill="var(--ac)" fill-opacity="0.42" stroke="var(--ac)" />
+  <path data-muscle="Calves" d="M69 128h8l-1 38h-6zM83 128h8l-1 38h-6z" fill="var(--ac)" fill-opacity="0.2" stroke="currentColor" />
+</svg>

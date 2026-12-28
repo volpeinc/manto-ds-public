@@ -1,0 +1,35 @@
+/* motion.css: house rules. Frequent actions get colour or a .97 press, nothing more. */
+.ds-press { transition: transform var(--dur-press) var(--ease-out); }
+.ds-press:active { transform: scale(var(--press-scale)); transition-duration: var(--dur-press); }
+
+/* Entrance: first load only, first 6 items, 30ms stagger. Interruptible (transition, not keyframe). */
+.ds-rise { transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+@starting-style { .ds-rise { opacity: 0; transform: translateY(8px); } }
+.ds-rise:nth-child(2) { transition-delay: calc(var(--dur-stagger) * 1); } .ds-rise:nth-child(3) { transition-delay: calc(var(--dur-stagger) * 2); }
+.ds-rise:nth-child(4) { transition-delay: calc(var(--dur-stagger) * 3); } .ds-rise:nth-child(5) { transition-delay: calc(var(--dur-stagger) * 3.7); } .ds-rise:nth-child(n+6) { transition-delay: calc(var(--dur-stagger) * 4.3); }
+
+/* Wizard step: 8px slide + fade, direction-aware, 200ms in, 140ms out */
+.ds-step { transition: opacity var(--dur-step) var(--ease-out), transform var(--dur-step) var(--ease-out); }
+@starting-style { .ds-step { opacity: 0; transform: translateX(8px); } }
+.ds-step[data-dir="back"] { transition: none; }
+
+/* AI / busy: terminal cursor, no shimmer skeletons */
+.ds-cursor::after { content: "_"; animation: ds-blink var(--dur-blink) steps(1) infinite; }
+@keyframes ds-blink { 50% { opacity: 0; } }
+
+/* Fox fire: the two ear cells of the VOLPE mark light once on load. Rare, so a keyframe is fine. */
+@keyframes ds-fire { from { opacity: var(--opacity-ghost); } }
+.ds-byline--fire .v-ear { animation: ds-fire var(--dur-slow) var(--ease-out) var(--dur-press) backwards; }
+
+/* Celebration is the ONLY place overshoot is allowed */
+.ds-celebrate { transition: transform var(--dur-slow) var(--ease-bold); }
+
+/* Reduced motion: keep fades and colour, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .ds-btn:active, .ds-chip:active, .ds-set:active, .ds-seg__opt:active, .ds-stepper__btn:active, .ds-press:active, button.ds-metric:active, .ds-btn.is-pressed { transform: none; }
+  .ds-sheet, .ds-modal, .ds-toast, .ds-rise, .ds-step, .ds-rowitem { transform: none !important; transition: opacity var(--dur-fast) linear !important; }
+  .ds-sheet:not(.is-open), .ds-modal:not(.is-open) { opacity: 0; }
+  .ds-bar--wavy > i { animation: none !important; }
+  .ds-cursor::after { animation: none; }
+}

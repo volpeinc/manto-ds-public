@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" fill="none" role="img" aria-label="Anterior muscle volume body map">
+  <text x="80" y="13" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ts)">FRONT</text>
+  <circle cx="80" cy="29" r="9" stroke="currentColor" stroke-width="1.4" />
+  <path data-muscle="Shoulders" d="M56 42h12v11H56zM92 42h12v11H92z" fill="var(--pop)" fill-opacity="0.75" stroke="var(--pop)" />
+  <path data-muscle="Chest" d="M68 42h24v16H68z" fill="var(--ac)" fill-opacity="0.7" stroke="var(--ac)" />
+  <path data-muscle="Biceps" d="M52 54h6l-2 24h-6zM102 54h6l2 24h-6z" fill="var(--ac)" fill-opacity="0.35" stroke="currentColor" />
+  <path data-muscle="Core" d="M70 60h20l-2 24H72z" fill="var(--ac)" fill-opacity="0.55" stroke="var(--ac)" />
+  <path data-muscle="Quads" d="M69 88h9l-2 38h-8zM82 88h9l1 38h-8z" fill="var(--ac)" fill-opacity="0.45" stroke="var(--ac)" />
+  <path data-muscle="Calves" d="M69 128h7l-1 38h-6zM84 128h7l-1 38h-6z" stroke="currentColor" opacity="0.45" />
+</svg>

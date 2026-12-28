@@ -1,0 +1,51 @@
+/* MANTO recipe: popover. Tokens only. Scale and opacity are set by JS; origin comes from the trigger. */
+
+.ds-popover {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  left: 0;
+  z-index: var(--z-raised);
+  min-width: var(--size-tile);
+  padding: var(--space-16);
+  border-radius: var(--r-lg);
+  border: var(--border-hairline) solid var(--line);
+  background: var(--s3);
+  color: var(--tp);
+  box-shadow: var(--shadow-float);
+  visibility: hidden;
+  /* Hidden only after the exit has run: JS removes is-open when the close spring lands, and this
+     delay (longer than the exit) keeps the panel painted through the whole fade-out. */
+  transition: visibility 0s linear var(--dur-enter);
+  transform-origin: var(--ds-origin-x, 50%) var(--ds-origin-y, 0);
+  will-change: transform, opacity;
+}
+
+.ds-popover.is-open {
+  visibility: visible;
+  transition: visibility 0s;
+}
+
+.ds-popover:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-2);
+}
+
+.ds-popover-trigger {
+  position: relative;
+  min-width: var(--size-hit);
+  min-height: var(--size-hit);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ds-popover-trigger:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-2);
+}
+
+.ds-popover__item { display: block; width: 100%; min-height: var(--size-hit); text-align: left; color: var(--tp); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-popover {
+    will-change: auto;
+  }
+}

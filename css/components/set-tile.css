@@ -1,0 +1,10 @@
+/* set-tile.css: the signature logging control. Done differs by SHAPE as well as colour. Same 56px box in both skins. */
+.ds-set { position: relative; width: var(--size-tile); height: var(--size-tile); display: grid; place-items: center; flex: none;
+  background: transparent; color: var(--tp); border: var(--border-strong) solid var(--line); border-radius: var(--r-set, 0);
+  font: var(--weight-display) var(--text-title)/1 var(--font-ui); font-variant-numeric: tabular-nums;
+  transition: transform var(--dur-press) var(--ease-ui), background-color var(--dur-press) var(--ease-ui), color var(--dur-press) var(--ease-ui), border-radius var(--dur-base) var(--ease-ui); }
+.ds-set:active:not(:disabled), .ds-set.is-pressed { transform: scale(.94); }
+.ds-set.is-done { background: var(--pop); color: var(--pop-text); border-color: var(--pop); border-radius: var(--r-set-done, 0); }
+.ds-set:disabled { color: var(--tm); border-style: dashed; transform: none; }
+.ds-set__w { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; font-size: var(--text-label); font-weight: var(--weight-regular); color: var(--ts); }
+.ds-sets { display: flex; gap: var(--space-24) var(--space-10); padding-bottom: var(--space-20); flex-wrap: wrap; }

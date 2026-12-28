@@ -1,0 +1,17 @@
+/* byline.css: the "<element> by VOLPE" lockup (D-002). Markup comes from brand/volpe.js: VOLPE.byline(name, { ds: true, stack, fire }). */
+.ds-byline { display: inline-flex; align-items: baseline; gap: var(--space-8); color: var(--tp);
+  font: var(--weight-display) var(--text-display)/var(--leading-tight) var(--font-display); }
+.ds-byline__sig { display: inline-flex; align-items: baseline; gap: var(--space-6); }
+.ds-byline__by { font: var(--weight-regular) var(--text-small)/1 var(--font-ui); color: var(--ts); }
+.ds-byline__mark { flex: none; color: var(--ts); } /* pixel-snapped, sized by the brand asset, never scaled (D-017) */
+.ds-byline__mark .v-ink { fill: currentColor; }
+.ds-byline__mark .v-ear { fill: var(--ac); }
+.ds-byline__mark .v-ghost { fill: currentColor; opacity: var(--opacity-ghost); }
+.ds-byline--stack { flex-wrap: wrap; row-gap: var(--space-4); }
+.ds-byline--stack .ds-byline__name { flex-basis: 100%; }
+.ds-byline--lg { font-size: var(--text-hero); }
+.ds-byline--lg .ds-byline__by { font-size: var(--text-body); }
+/* The standalone monogram and wordmark use the same cell classes */
+.ds-volpe { width: auto; color: var(--tp); }
+.ds-volpe:not([width]) { height: var(--size-icon-lg); }
+.ds-volpe .v-ink { fill: currentColor; } .ds-volpe .v-ear { fill: var(--ac); } .ds-volpe .v-ghost { fill: currentColor; opacity: var(--opacity-ghost); }

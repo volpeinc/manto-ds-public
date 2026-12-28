@@ -1,0 +1,71 @@
+/* MANTO recipe: toggle. Tokens only. Transform and colour only. */
+
+.ds-toggle {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-block;
+  width: calc(var(--size-control) + var(--size-control-sm));
+  min-width: var(--size-hit);
+  height: var(--size-control-sm);
+  padding: 0;
+  border: var(--border-hairline) solid var(--tm);
+  border-radius: var(--r-full);
+  background: var(--line);
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--dur-base) var(--ease-out);
+}
+
+.ds-toggle.is-on {
+  background: var(--ac);
+}
+
+/* Absolute offsets and %-height resolve against the padding box, which sits inside the border.
+   The thumb is square, inset by --space-2 on every side, so the gap to the border is equal top,
+   bottom, left and right, in both states and in every skin (the border token is already counted). */
+.ds-toggle__thumb {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  height: calc(100% - 2 * var(--space-2));
+  aspect-ratio: 1;
+  border-radius: var(--r-full);
+  background: var(--ts);
+  box-shadow: var(--shadow-card);
+  will-change: transform;
+}
+
+.ds-toggle:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-2);
+}
+
+.ds-toggle.is-on .ds-toggle__thumb {
+  background: var(--bg);
+}
+
+/* A drag owns the thumb: no colour fade fighting the finger. */
+.ds-toggle.is-dragging {
+  transition: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-toggle:hover:not(:disabled) {
+    background: var(--line);
+  }
+  .ds-toggle.is-on:hover:not(:disabled) {
+    background: var(--acd);
+  }
+}
+
+.ds-toggle:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-toggle {
+    transition: none;
+  }
+}

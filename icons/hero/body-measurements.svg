@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170" fill="none" role="img" aria-label="Body tape measurements callout diagram">
+  <circle cx="160" cy="22" r="9" stroke="currentColor" stroke-width="1.4" />
+  <path d="M138 35h44l-5 42h-34z" stroke="currentColor" stroke-width="1.4" fill="var(--s2)" />
+  <path d="M138 37l-12 38M182 37l12 38" stroke="currentColor" stroke-width="2" />
+  <path d="M148 77l-4 76M172 77l4 76" stroke="currentColor" stroke-width="2.2" />
+  <path d="M145 48H86M186 54h48M148 68H86M173 102h61M146 132H86" stroke="var(--ac)" stroke-width="1.2" />
+  <circle cx="145" cy="48" r="2.5" fill="var(--pop)" />
+  <circle cx="186" cy="54" r="2.5" fill="var(--ac)" />
+  <circle cx="148" cy="68" r="2.5" fill="var(--ac)" />
+  <circle cx="173" cy="102" r="2.5" fill="var(--ac)" />
+  <circle cx="146" cy="132" r="2.5" fill="var(--ac)" />
+  <text x="12" y="45" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ts)">CHEST</text>
+  <text x="12" y="57" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tp)">101.0</text>
+  <text x="12" y="72" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ts)">WAIST</text>
+  <text x="12" y="84" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tp)">80.5</text>
+  <text x="12" y="130" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ts)">CALF</text>
+  <text x="12" y="142" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tp)">37.2</text>
+  <text x="240" y="51" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ts)">BICEP L</text>
+  <text x="240" y="63" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tp)">38.5</text>
+  <text x="240" y="99" font-family="JetBrains Mono, monospace" font-size="9" fill="var(--ts)">THIGH L</text>
+  <text x="240" y="111" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="var(--tp)">58.0</text>
+</svg>

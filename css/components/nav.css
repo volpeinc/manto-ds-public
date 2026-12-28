@@ -1,0 +1,14 @@
+/* nav.css: bottom tab bar, five destinations max. Colour change only on switch, no motion. */
+.ds-nav { position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(var(--space-8) + env(safe-area-inset-bottom)); z-index: var(--z-nav);
+  display: flex; padding: var(--space-8) var(--space-6);
+  background: var(--glass); backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate)); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate));
+  border: var(--border-hairline) solid var(--glass-line); border-radius: var(--r-lg); }
+.ds-nav--flush { position: static; margin: 0; border-radius: 0; border-inline: 0; border-bottom: 0; }
+.ds-nav__item { flex: 1; min-width: 0; min-height: var(--size-nav-item); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2);
+  margin: 0 var(--space-2); border-radius: max(0px, calc(var(--r-lg) - var(--space-6))); color: var(--ts);
+  transition: background-color var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui); }
+.ds-nav__item:active { background: var(--s1); }
+.ds-nav__item.is-on { background: var(--s2); color: var(--ac); }
+.ds-nav__icon { position: relative; display: flex; width: var(--size-nav-icon); height: var(--size-nav-icon); align-items: center; justify-content: center; font-size: var(--size-icon-sm); line-height: 1; }
+.ds-nav__label { font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: .04em; padding-inline-start: .04em; /* balances the trailing tracking */ text-transform: uppercase; }
+.ds-nav__icon .ds-badge { position: absolute; top: -6px; right: -10px; }

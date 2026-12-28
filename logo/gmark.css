@@ -1,0 +1,29 @@
+/* GMark: 5x5 dot-matrix G, hook in the accent. Tokens only (with fallbacks). */
+.gmark { display: block; flex: none; }
+.gmark .gm-w { fill: var(--tp, #c0caf5); }
+.gmark .gm-h { fill: var(--ac, #449dab); }
+.gmark .gm-g { fill: var(--line, #383e5a); opacity: 0.45; }
+
+.gmark-once .gm-h, .gmark-loop .gm-h { opacity: 0; }
+.gmark-once .gm-h { animation: gm-on 0s forwards; }
+.gmark-once .gm-h0 { animation-delay: 0.25s; }
+.gmark-once .gm-h1 { animation-delay: 0.40s; }
+.gmark-once .gm-h2 { animation-delay: 0.55s; }
+.gmark-once .gm-h3 { animation-delay: 0.70s; }
+.gmark-once .gm-h4 { animation-delay: 0.85s; }
+@keyframes gm-on { to { opacity: 1; } }
+
+.gmark-loop .gm-h0 { animation: gm-l0 2.8s steps(1, end) infinite; }
+.gmark-loop .gm-h1 { animation: gm-l1 2.8s steps(1, end) infinite; }
+.gmark-loop .gm-h2 { animation: gm-l2 2.8s steps(1, end) infinite; }
+.gmark-loop .gm-h3 { animation: gm-l3 2.8s steps(1, end) infinite; }
+.gmark-loop .gm-h4 { animation: gm-l4 2.8s steps(1, end) infinite; }
+@keyframes gm-l0 { 0%, 9.9% { opacity: 0; } 10%, 86% { opacity: 1; } 86.1%, 100% { opacity: 0; } }
+@keyframes gm-l1 { 0%, 17.9% { opacity: 0; } 18%, 86% { opacity: 1; } 86.1%, 100% { opacity: 0; } }
+@keyframes gm-l2 { 0%, 25.9% { opacity: 0; } 26%, 86% { opacity: 1; } 86.1%, 100% { opacity: 0; } }
+@keyframes gm-l3 { 0%, 33.9% { opacity: 0; } 34%, 86% { opacity: 1; } 86.1%, 100% { opacity: 0; } }
+@keyframes gm-l4 { 0%, 41.9% { opacity: 0; } 42%, 86% { opacity: 1; } 86.1%, 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gmark .gm-h { opacity: 1 !important; animation: none !important; }
+}

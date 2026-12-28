@@ -1,0 +1,72 @@
+/* MANTO recipe: tab-indicator. Tokens only. JS sets the pill's clip-path insets (front and back edges). */
+
+.ds-tabs {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  /* The inset is the padding: tabs and pill sit --space-2 inside the border on every side. */
+  padding: var(--space-2);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-full);
+  background: var(--glass);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ds-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ds-tabs__pill {
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: 0;
+  width: var(--ds-pill-w, 100%);
+  border-radius: var(--r-full);
+  background: var(--ac);
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+.ds-tab {
+  position: relative;
+  z-index: var(--z-base);
+  flex: 1 0 auto;
+  min-width: var(--size-hit);
+  min-height: var(--size-hit);
+  padding: 0 var(--space-16);
+  border: 0;
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--ts);
+  font: inherit;
+  font-family: var(--font-ui);
+  font-weight: var(--weight-label);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.ds-tab.is-active {
+  color: var(--ac-text);
+}
+
+.ds-tab:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-tab:hover:not(.is-active) {
+    color: var(--tp);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-tab {
+    transition: none;
+  }
+}

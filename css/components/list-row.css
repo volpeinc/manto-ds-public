@@ -1,0 +1,15 @@
+/* list-row.css: history and exercise rows, with swipe-to-edit reveal. */
+.ds-list { display: flex; flex-direction: column; border-top: var(--border-hairline) solid var(--line); }
+.ds-rowwrap { position: relative; overflow: hidden; border-bottom: var(--border-hairline) solid var(--line); }
+.ds-rowitem { position: relative; z-index: var(--z-raised); display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--size-row); padding: var(--space-10) var(--space-4);
+  background: var(--bg); text-align: left; transition: transform var(--dur-base) var(--ease-ui), background-color var(--dur-fast) var(--ease-ui); }
+.ds-rowitem:active, .ds-rowitem.is-pressed { background: var(--s1); }
+.ds-rowitem__main { flex: 1; min-width: 0; }
+.ds-rowitem__name { font: var(--weight-title) var(--text-title)/1.2 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-rowitem__meta { font-size: var(--text-small); color: var(--ts); margin-top: var(--space-2); }
+.ds-rowitem__end { font: var(--weight-title) var(--text-body)/1 var(--font-ui); font-variant-numeric: tabular-nums; }
+.ds-rowitem.is-disabled { color: var(--tm); }
+.ds-rowitem.is-disabled .ds-rowitem__meta { color: var(--tm); }
+.ds-rowaction { position: absolute; z-index: var(--z-base); top: 0; right: 0; bottom: 0; width: var(--size-swipe-action); display: flex; align-items: center; justify-content: center;
+  background: var(--edit); color: var(--bg); font: var(--weight-title) var(--text-small)/1 var(--font-ui); }
+.ds-rowwrap.is-swiped .ds-rowitem { transform: translateX(calc(var(--size-swipe-action) * -1)); }

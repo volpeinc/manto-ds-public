@@ -1,0 +1,16 @@
+.ds-search { position: relative; display: flex; justify-content: flex-end; width: 100%; min-height: var(--size-control); }
+.ds-search__box { position: absolute; inset: 0; display: flex; background: var(--s2); border-radius: var(--r); box-shadow: inset 0 0 0 var(--border-hairline) var(--line); clip-path: inset(0 0 0 calc(100% - var(--size-control)) round var(--r)); transition: clip-path var(--dur-exit) var(--ease-out); }
+.ds-search__field { flex: 1; min-width: 0; padding: 0 var(--space-12); background: none; border: 0; color: var(--tp); font-size: var(--text-field); opacity: 0; visibility: hidden; transition: opacity var(--dur-tick) var(--ease-out), visibility 0s var(--dur-tick); }
+.ds-search__field:focus-visible { outline-offset: calc(var(--border-focus) * -1); }
+.ds-search__btn { position: relative; z-index: var(--z-raised); display: grid; place-items: center; width: var(--size-control); min-height: var(--size-control); border-radius: var(--r); transition: transform var(--dur-press) var(--ease-out); }
+.ds-search__btn:active { transform: scale(var(--press-scale)); }
+.ds-search__btn svg { grid-area: 1 / 1; width: var(--size-icon); height: var(--size-icon); fill: none; stroke: currentColor; stroke-width: 2; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.ds-search__btn svg:last-child, .ds-search.is-open .ds-search__btn svg:first-child { opacity: 0; transform: scale(var(--press-scale)) rotate(-45deg); }
+.ds-search.is-open .ds-search__btn svg:last-child { opacity: 1; transform: none; }
+.ds-search.is-open .ds-search__box { clip-path: inset(0 0 0 0 round var(--r)); transition-duration: var(--dur-enter); }
+.ds-search.is-open .ds-search__field { opacity: 1; visibility: visible; transition: opacity var(--dur-base) var(--ease-out) var(--dur-tick), visibility 0s; }
+.ds-search.is-instant * { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-search__box, .ds-search__btn { transition: none; }
+  .ds-search__btn:active, .ds-search__btn svg { transform: none; }
+}

@@ -1,0 +1,21 @@
+/* Iconography tokens & base classes (Terminal sharp / Material rounded). */
+:root {
+  --icon-stroke: 1.5;
+  --icon-stroke-thin: 1.25;
+  --icon-stroke-bold: 2;
+  --icon-accent: var(--ac);
+}
+
+.ds-icon {
+  display: inline-block;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  vertical-align: middle;
+  color: currentColor;
+  flex-shrink: 0;
+}
+.ds-icon--16 { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.ds-icon--24 { width: var(--size-icon); height: var(--size-icon); }
+.ds-icon--48 { width: var(--size-icon-lg); height: var(--size-icon-lg); }
+
+.ds-icon path, .ds-icon line, .ds-icon polyline { stroke-linecap: var(--icon-cap, round); stroke-linejoin: var(--icon-join, round); }

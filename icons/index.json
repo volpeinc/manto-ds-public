@@ -1,0 +1,992 @@
+[
+  {
+    "name": "front",
+    "group": "Body",
+    "metaphor": "Shared figure with anterior chest, abs, and quad orientation marks.",
+    "caption": "FRONT"
+  },
+  {
+    "name": "back",
+    "group": "Body",
+    "metaphor": "Shared figure with posterior spine line, scapula, and glute fill.",
+    "caption": "BACK"
+  },
+  {
+    "name": "upper-body",
+    "group": "Body",
+    "metaphor": "Shared figure with torso, shoulders, and arms filled in accent.",
+    "caption": "UPPER"
+  },
+  {
+    "name": "lower-body",
+    "group": "Body",
+    "metaphor": "Shared figure with hips, pelvis, and full legs highlighted in accent (no skirt).",
+    "caption": "LOWER"
+  },
+  {
+    "name": "legs",
+    "group": "Body",
+    "metaphor": "Shared figure with thighs and shins highlighted below the hip line (no trousers).",
+    "caption": "LEGS"
+  },
+  {
+    "name": "body-measurements",
+    "group": "Body",
+    "metaphor": "Wrapping measuring tape with centimeter tick marks.",
+    "caption": "TAPE"
+  },
+  {
+    "name": "posture",
+    "group": "Body",
+    "metaphor": "Side-aligned vertical plumb line bisecting head, torso, and ankle.",
+    "caption": "POSTURE"
+  },
+  {
+    "name": "height",
+    "group": "Body",
+    "metaphor": "Vertical stature ruler beside the anatomical figure.",
+    "caption": "HEIGHT"
+  },
+  {
+    "name": "muscle-groups",
+    "group": "Muscles",
+    "metaphor": "Shared figure with 4 major muscle zones highlighted as a map.",
+    "caption": "MUSCLES"
+  },
+  {
+    "name": "chest",
+    "group": "Muscles",
+    "metaphor": "Shared figure with pectoral zone filled in accent.",
+    "caption": "CHEST"
+  },
+  {
+    "name": "back-muscles",
+    "group": "Muscles",
+    "metaphor": "Shared figure with V-tapered latissimus wings filled in accent.",
+    "caption": "LATS"
+  },
+  {
+    "name": "shoulders",
+    "group": "Muscles",
+    "metaphor": "Shared figure with left and right deltoid caps filled in accent.",
+    "caption": "DELTS"
+  },
+  {
+    "name": "biceps",
+    "group": "Muscles",
+    "metaphor": "Flexed arm silhouette with raised forearm and accent bicep peak.",
+    "caption": "BICEPS"
+  },
+  {
+    "name": "triceps",
+    "group": "Muscles",
+    "metaphor": "Shared figure with posterior upper-arm outer edge highlighted.",
+    "caption": "TRICEPS"
+  },
+  {
+    "name": "core",
+    "group": "Muscles",
+    "metaphor": "Shared figure with abdominal grid highlighted in accent.",
+    "caption": "CORE"
+  },
+  {
+    "name": "quads",
+    "group": "Muscles",
+    "metaphor": "Shared figure with anterior upper-thigh zones filled in accent.",
+    "caption": "QUADS"
+  },
+  {
+    "name": "hamstrings-glutes",
+    "group": "Muscles",
+    "metaphor": "Shared figure with posterior glute and hamstring zone filled.",
+    "caption": "GLUTES"
+  },
+  {
+    "name": "calves",
+    "group": "Muscles",
+    "metaphor": "Shared figure with lower-leg calf bellies highlighted in accent.",
+    "caption": "CALVES"
+  },
+  {
+    "name": "grip",
+    "group": "Muscles",
+    "metaphor": "Open hand gripping a horizontal bar with finger contact ticks.",
+    "caption": "GRIP"
+  },
+  {
+    "name": "forearms",
+    "group": "Muscles",
+    "metaphor": "Shared figure with lower-arm segments highlighted in accent.",
+    "caption": "FOREARM"
+  },
+  {
+    "name": "workout",
+    "group": "Training types",
+    "metaphor": "Clipboard training log with checkmarked set rows.",
+    "caption": "WORKOUT"
+  },
+  {
+    "name": "program",
+    "group": "Training types",
+    "metaphor": "3-phase stacked block cards connected by progression arrow.",
+    "caption": "PROGRAM"
+  },
+  {
+    "name": "push",
+    "group": "Training types",
+    "metaphor": "Shared torso pressing outward with twin forward force arrows.",
+    "caption": "PUSH"
+  },
+  {
+    "name": "pull",
+    "group": "Training types",
+    "metaphor": "Shared torso pulling inward with twin inward force arrows.",
+    "caption": "PULL"
+  },
+  {
+    "name": "resistance",
+    "group": "Training types",
+    "metaphor": "Coiled tension spring between two anchor plates.",
+    "caption": "RESIST"
+  },
+  {
+    "name": "calisthenics",
+    "group": "Training types",
+    "metaphor": "Figure suspended on a horizontal bar (classic bodyweight pull).",
+    "caption": "CALI"
+  },
+  {
+    "name": "gymnastics",
+    "group": "Training types",
+    "metaphor": "Figure holding an iron cross between two suspended rings.",
+    "caption": "GYMNAST"
+  },
+  {
+    "name": "climbing",
+    "group": "Training types",
+    "metaphor": "Climber figure gripping staggered wall holds on an overhang.",
+    "caption": "CLIMB"
+  },
+  {
+    "name": "skills",
+    "group": "Training types",
+    "metaphor": "Ascending 4-step skill ladder with star/diamond peak.",
+    "caption": "SKILLS"
+  },
+  {
+    "name": "freestyle",
+    "group": "Training types",
+    "metaphor": "Open unscripted lightning/motion path with free endpoints.",
+    "caption": "FREE"
+  },
+  {
+    "name": "fit-my-time",
+    "group": "Training types",
+    "metaphor": "Stopwatch dial with highlighted 25-minute slice.",
+    "caption": "TIMEBOX"
+  },
+  {
+    "name": "upper-lower-mix",
+    "group": "Training types",
+    "metaphor": "Shared figure split diagonally with alternating upper + lower accent.",
+    "caption": "MIX"
+  },
+  {
+    "name": "hypertrophy",
+    "group": "Training types",
+    "metaphor": "Expanding outward arrows around a muscle block.",
+    "caption": "HYPER"
+  },
+  {
+    "name": "strength-focus",
+    "group": "Training types",
+    "metaphor": "Heavy barbell under peak-force upward triangle.",
+    "caption": "MAX STR"
+  },
+  {
+    "name": "endurance",
+    "group": "Training types",
+    "metaphor": "Continuous loop infinity/lap track with directional arrow.",
+    "caption": "ENDUR"
+  },
+  {
+    "name": "power",
+    "group": "Training types",
+    "metaphor": "Sharp electric bolt inside vertical launch ticks.",
+    "caption": "POWER"
+  },
+  {
+    "name": "rings",
+    "group": "Equipment",
+    "metaphor": "Two gymnastic rings hanging from parallel vertical straps.",
+    "caption": "RINGS"
+  },
+  {
+    "name": "pull-up-bar",
+    "group": "Equipment",
+    "metaphor": "Horizontal pull-up bar supported by two upright posts.",
+    "caption": "BAR"
+  },
+  {
+    "name": "parallettes",
+    "group": "Equipment",
+    "metaphor": "Twin low parallettes in perspective with floor bases.",
+    "caption": "P-BARS"
+  },
+  {
+    "name": "floor",
+    "group": "Equipment",
+    "metaphor": "Flat training mat / ground plane with perspective grid ticks.",
+    "caption": "FLOOR"
+  },
+  {
+    "name": "bands",
+    "group": "Equipment",
+    "metaphor": "Stretched elastic resistance loop band under tension.",
+    "caption": "BANDS"
+  },
+  {
+    "name": "weights",
+    "group": "Equipment",
+    "metaphor": "Paired iron weight stack / plate rack (not a target).",
+    "caption": "WEIGHTS"
+  },
+  {
+    "name": "dumbbell",
+    "group": "Equipment",
+    "metaphor": "Horizontal handle with twin square-chamfered end weights.",
+    "caption": "DUMBBELL"
+  },
+  {
+    "name": "barbell",
+    "group": "Equipment",
+    "metaphor": "Long Olympic bar with dual outer and inner plates.",
+    "caption": "BARBELL"
+  },
+  {
+    "name": "kettlebell",
+    "group": "Equipment",
+    "metaphor": "Flat-bottomed iron kettlebell with arched top handle.",
+    "caption": "K-BELL"
+  },
+  {
+    "name": "cable",
+    "group": "Equipment",
+    "metaphor": "Overhead pulley wheel with vertical cable and single grip handle.",
+    "caption": "CABLE"
+  },
+  {
+    "name": "plate",
+    "group": "Equipment",
+    "metaphor": "Side-profile stack of 3 calibrated bumper plates.",
+    "caption": "PLATE"
+  },
+  {
+    "name": "machine",
+    "group": "Equipment",
+    "metaphor": "Weight-stack tower with selector pin and lever arm.",
+    "caption": "MACHINE"
+  },
+  {
+    "name": "fingerboard",
+    "group": "Equipment",
+    "metaphor": "Mounted hangboard with 2-row deep and shallow edge slots.",
+    "caption": "HANGBD"
+  },
+  {
+    "name": "pull-up",
+    "group": "Moves",
+    "metaphor": "Figure pulling chin above bar with upward arrow.",
+    "caption": "PULL-UP"
+  },
+  {
+    "name": "push-up",
+    "group": "Moves",
+    "metaphor": "Side-view straight-body figure pressing off the floor.",
+    "caption": "PUSH-UP"
+  },
+  {
+    "name": "dip",
+    "group": "Moves",
+    "metaphor": "Figure supported between parallel dip bars.",
+    "caption": "DIP"
+  },
+  {
+    "name": "squat",
+    "group": "Moves",
+    "metaphor": "Side-view figure in deep bent-knee squat stance.",
+    "caption": "SQUAT"
+  },
+  {
+    "name": "lunge",
+    "group": "Moves",
+    "metaphor": "Side-view split-stance figure with front knee bent 90 degrees.",
+    "caption": "LUNGE"
+  },
+  {
+    "name": "plank",
+    "group": "Moves",
+    "metaphor": "Side-view rigid horizontal figure on forearms.",
+    "caption": "PLANK"
+  },
+  {
+    "name": "handstand",
+    "group": "Moves",
+    "metaphor": "Inverted vertical figure balanced on hands.",
+    "caption": "H-STAND"
+  },
+  {
+    "name": "muscle-up",
+    "group": "Moves",
+    "metaphor": "Figure transitioning above the bar with curved upward arc.",
+    "caption": "M-UP"
+  },
+  {
+    "name": "front-lever",
+    "group": "Moves",
+    "metaphor": "Horizontal straight-body hold suspended face-up under a bar.",
+    "caption": "F-LEVER"
+  },
+  {
+    "name": "planche",
+    "group": "Moves",
+    "metaphor": "Horizontal straight-body hold balanced over straight arms.",
+    "caption": "PLANCHE"
+  },
+  {
+    "name": "l-sit",
+    "group": "Moves",
+    "metaphor": "Seated 90-degree L-shape hold supported on hands.",
+    "caption": "L-SIT"
+  },
+  {
+    "name": "human-flag",
+    "group": "Moves",
+    "metaphor": "Horizontal body extended sideways from a vertical pole.",
+    "caption": "H-FLAG"
+  },
+  {
+    "name": "hang",
+    "group": "Moves",
+    "metaphor": "Dead-hang figure suspended straight below a bar.",
+    "caption": "HANG"
+  },
+  {
+    "name": "weight",
+    "group": "Goals and metrics",
+    "metaphor": "Calibrated iron kettlebell/weight block (replaces target look).",
+    "caption": "WEIGHT"
+  },
+  {
+    "name": "strength",
+    "group": "Goals and metrics",
+    "metaphor": "Loaded barbell with upward power chevron.",
+    "caption": "STRENGTH"
+  },
+  {
+    "name": "stats",
+    "group": "Goals and metrics",
+    "metaphor": "Ascending 3-bar chart on L-axes with trend line.",
+    "caption": "STATS"
+  },
+  {
+    "name": "target",
+    "group": "Goals and metrics",
+    "metaphor": "Concentric crosshair reticle reserved strictly for goals/targets.",
+    "caption": "TARGET"
+  },
+  {
+    "name": "set",
+    "group": "Goals and metrics",
+    "metaphor": "Row of 4 set tiles with 3 logged (filled) and 1 pending.",
+    "caption": "SET"
+  },
+  {
+    "name": "reps",
+    "group": "Goals and metrics",
+    "metaphor": "Circular repeat cycle arrows indicating rep count.",
+    "caption": "REPS"
+  },
+  {
+    "name": "hold-timer",
+    "group": "Goals and metrics",
+    "metaphor": "Stopwatch with vertical isometric hold bar inside.",
+    "caption": "HOLD"
+  },
+  {
+    "name": "rest",
+    "group": "Goals and metrics",
+    "metaphor": "Pause twin bars inside a square rest-timer frame.",
+    "caption": "REST"
+  },
+  {
+    "name": "superset",
+    "group": "Goals and metrics",
+    "metaphor": "Paired A/B bracket linking two alternating exercises.",
+    "caption": "SUPER"
+  },
+  {
+    "name": "tempo",
+    "group": "Goals and metrics",
+    "metaphor": "Metronome triangle with swinging beat arm.",
+    "caption": "TEMPO"
+  },
+  {
+    "name": "rep-range",
+    "group": "Goals and metrics",
+    "metaphor": "Horizontal scale bar with highlighted min-to-max bracket.",
+    "caption": "RANGE"
+  },
+  {
+    "name": "progressive-overload",
+    "group": "Goals and metrics",
+    "metaphor": "Stepped ascending blocks with +1 upward arrow.",
+    "caption": "OVERLD"
+  },
+  {
+    "name": "deload",
+    "group": "Goals and metrics",
+    "metaphor": "Downward stepped wave indicating planned recovery reduction.",
+    "caption": "DELOAD"
+  },
+  {
+    "name": "personal-record",
+    "group": "Goals and metrics",
+    "metaphor": "Ribbon medal with star center for verified personal best.",
+    "caption": "PR"
+  },
+  {
+    "name": "volume",
+    "group": "Goals and metrics",
+    "metaphor": "Stacked 3D/layered tonnage bars showing total load moved.",
+    "caption": "VOLUME"
+  },
+  {
+    "name": "intensity",
+    "group": "Goals and metrics",
+    "metaphor": "Tachometer dial needle pointing into the redline zone.",
+    "caption": "INTENS"
+  },
+  {
+    "name": "one-rep-max",
+    "group": "Goals and metrics",
+    "metaphor": "Peak crown triangle above a single heavy bar.",
+    "caption": "1RM"
+  },
+  {
+    "name": "rpe",
+    "group": "Goals and metrics",
+    "metaphor": "5-level vertical effort meter filled to level 4.",
+    "caption": "RPE"
+  },
+  {
+    "name": "mobility",
+    "group": "Recovery and context",
+    "metaphor": "Arc of joint range-of-motion with angle ticks.",
+    "caption": "MOBIL"
+  },
+  {
+    "name": "flexibility",
+    "group": "Recovery and context",
+    "metaphor": "Seated forward-fold stretch figure reaching toward toes.",
+    "caption": "FLEX"
+  },
+  {
+    "name": "warm-up",
+    "group": "Recovery and context",
+    "metaphor": "Rising heat waves above baseline floor.",
+    "caption": "WARMUP"
+  },
+  {
+    "name": "cool-down",
+    "group": "Recovery and context",
+    "metaphor": "Descending step-down pulse curve settling to flat baseline.",
+    "caption": "COOLDN"
+  },
+  {
+    "name": "recovery",
+    "group": "Recovery and context",
+    "metaphor": "Battery cell charging with internal power bars.",
+    "caption": "RECOV"
+  },
+  {
+    "name": "sleep",
+    "group": "Recovery and context",
+    "metaphor": "Crescent moon with quiet horizontal rest bars.",
+    "caption": "SLEEP"
+  },
+  {
+    "name": "nutrition",
+    "group": "Recovery and context",
+    "metaphor": "Clean macro pie ring divided into 3 protein/carb/fat segments.",
+    "caption": "NUTRIT"
+  },
+  {
+    "name": "running",
+    "group": "Recovery and context",
+    "metaphor": "Striding runner figure leaning forward in motion.",
+    "caption": "RUN"
+  },
+  {
+    "name": "cardio",
+    "group": "Recovery and context",
+    "metaphor": "Sharp ECG heartbeat waveform across a baseline.",
+    "caption": "CARDIO"
+  },
+  {
+    "name": "outdoor",
+    "group": "Recovery and context",
+    "metaphor": "Twin mountain peaks / park horizon with sun dot.",
+    "caption": "OUTDR"
+  },
+  {
+    "name": "gym",
+    "group": "Recovery and context",
+    "metaphor": "Building roof framing a loaded barbell.",
+    "caption": "GYM"
+  },
+  {
+    "name": "home",
+    "group": "Recovery and context",
+    "metaphor": "Simple pitched-roof house silhouette with doorway.",
+    "caption": "HOME"
+  },
+  {
+    "name": "travel",
+    "group": "Recovery and context",
+    "metaphor": "Compact duffel/suitcase with top carry handle.",
+    "caption": "TRAVEL"
+  },
+  {
+    "name": "brain",
+    "group": "Brain",
+    "metaphor": "Anatomical two-hemisphere brain outline with neural folds.",
+    "caption": "BRAIN"
+  },
+  {
+    "name": "ai-brain",
+    "group": "Brain",
+    "metaphor": "Brain outline with circuit nodes and corner HUD brackets.",
+    "caption": "AI BRN"
+  },
+  {
+    "name": "coach",
+    "group": "Brain",
+    "metaphor": "Whistle silhouette for coaching cues and guidance.",
+    "caption": "COACH"
+  },
+  {
+    "name": "guided-chat",
+    "group": "Brain",
+    "metaphor": "Structured Q&A speech box with 3 checklist bars (no free chat).",
+    "caption": "GUIDED"
+  },
+  {
+    "name": "program-builder",
+    "group": "Brain",
+    "metaphor": "Modular grid blocks with a + slot being inserted.",
+    "caption": "BUILDER"
+  },
+  {
+    "name": "insights",
+    "group": "Brain",
+    "metaphor": "Signal spark / radar diamond flagging a detected pattern.",
+    "caption": "INSIGHT"
+  },
+  {
+    "name": "crew",
+    "group": "Social",
+    "metaphor": "Three side-by-side human busts forming a training squad.",
+    "caption": "CREW"
+  },
+  {
+    "name": "leaderboard",
+    "group": "Social",
+    "metaphor": "3-tier podium (2nd, 1st, 3rd) with 1st highlighted.",
+    "caption": "RANK"
+  },
+  {
+    "name": "challenge",
+    "group": "Social",
+    "metaphor": "Crossed pennants / finish flag for timed challenges.",
+    "caption": "CHALLNG"
+  },
+  {
+    "name": "badge",
+    "group": "Social",
+    "metaphor": "Hexagonal shield emblem with inner chevron.",
+    "caption": "BADGE"
+  },
+  {
+    "name": "streak-flame",
+    "group": "Social",
+    "metaphor": "Crisp geometric flame marking active training streak.",
+    "caption": "STREAK"
+  },
+  {
+    "name": "share",
+    "group": "Social",
+    "metaphor": "Box with upward export arrow for shareable cards.",
+    "caption": "SHARE"
+  },
+  {
+    "name": "history-log",
+    "group": "App",
+    "metaphor": "Chronological log lines with clock indicator.",
+    "caption": "HISTORY"
+  },
+  {
+    "name": "calendar",
+    "group": "App",
+    "metaphor": "Grid calendar page with active training day square.",
+    "caption": "CALENDR"
+  },
+  {
+    "name": "template",
+    "group": "App",
+    "metaphor": "Blueprint document with structured layout blocks.",
+    "caption": "TEMPL"
+  },
+  {
+    "name": "import-export",
+    "group": "App",
+    "metaphor": "Twin opposite arrows for JSON program import and export.",
+    "caption": "IO JSON"
+  },
+  {
+    "name": "sync",
+    "group": "App",
+    "metaphor": "Two opposing refresh arrows for server sync.",
+    "caption": "SYNC"
+  },
+  {
+    "name": "offline",
+    "group": "App",
+    "metaphor": "Cloud outline crossed with diagonal slash.",
+    "caption": "OFFLINE"
+  },
+  {
+    "name": "backup",
+    "group": "App",
+    "metaphor": "Stacked database cylinders with check/lock tick.",
+    "caption": "BACKUP"
+  },
+  {
+    "name": "notification",
+    "group": "App",
+    "metaphor": "Bell outline with active alert pip.",
+    "caption": "NOTIFY"
+  },
+  {
+    "name": "settings",
+    "group": "App",
+    "metaphor": "Three horizontal slider tracks with adjustable knobs.",
+    "caption": "PREFS"
+  },
+  {
+    "name": "notes",
+    "group": "App",
+    "metaphor": "Ruled notepad sheet with diagonal pen stroke.",
+    "caption": "NOTES"
+  },
+  {
+    "name": "theme",
+    "group": "App",
+    "metaphor": "Four-quadrant colour token swatch square.",
+    "caption": "THEME"
+  },
+  {
+    "name": "language",
+    "group": "App",
+    "metaphor": "Globe with latitude/longitude wireframe lines.",
+    "caption": "LANG"
+  },
+  {
+    "name": "units",
+    "group": "App",
+    "metaphor": "Balance beam scale toggling metric and imperial units.",
+    "caption": "KG/LB"
+  },
+  {
+    "name": "privacy",
+    "group": "App",
+    "metaphor": "Padlock housing with keyhole slot.",
+    "caption": "PRIVACY"
+  },
+  {
+    "name": "admin",
+    "group": "App",
+    "metaphor": "Terminal prompt (>_) inside an access-shield border.",
+    "caption": "ADMIN"
+  },
+  {
+    "name": "logo",
+    "group": "App",
+    "metaphor": "Bold geometric G emblem with accent crossbar.",
+    "caption": "GRAVVA"
+  },
+  {
+    "name": "abs",
+    "group": "Muscles",
+    "metaphor": "Shared figure with the six-pack blocks filled in accent.",
+    "caption": "ABS"
+  },
+  {
+    "name": "lats",
+    "group": "Muscles",
+    "metaphor": "Shared figure with the wide latissimus wings flaring down from the armpits in accent.",
+    "caption": "LATS"
+  },
+  {
+    "name": "upper-back",
+    "group": "Muscles",
+    "metaphor": "Shared figure with the trapezius and rhomboid diamond between the shoulder blades in accent.",
+    "caption": "UPPER BACK"
+  },
+  {
+    "name": "lower-back",
+    "group": "Muscles",
+    "metaphor": "Shared figure with the lumbar erectors beside the spine in accent.",
+    "caption": "LOWER BACK"
+  },
+  {
+    "name": "glutes",
+    "group": "Muscles",
+    "metaphor": "Shared figure with the two glute blobs at the hips in accent.",
+    "caption": "GLUTES"
+  },
+  {
+    "name": "hamstrings",
+    "group": "Muscles",
+    "metaphor": "Shared figure with the back of the thighs in accent.",
+    "caption": "HAMSTRINGS"
+  },
+  {
+    "name": "neck",
+    "group": "Muscles",
+    "metaphor": "Shared figure with the neck between head and shoulders in accent.",
+    "caption": "NECK"
+  },
+  {
+    "name": "male",
+    "group": "Body",
+    "metaphor": "Mars symbol: ring with an accent arrow pointing up and right.",
+    "caption": "MALE"
+  },
+  {
+    "name": "female",
+    "group": "Body",
+    "metaphor": "Venus symbol: ring over an accent cross.",
+    "caption": "FEMALE"
+  },
+  {
+    "name": "search",
+    "group": "UI",
+    "metaphor": "Magnifying glass lens with accent handle.",
+    "caption": "SEARCH"
+  },
+  {
+    "name": "menu",
+    "group": "UI",
+    "metaphor": "Three parallel navigation bars with accent centre bar.",
+    "caption": "MENU"
+  },
+  {
+    "name": "close",
+    "group": "UI",
+    "metaphor": "Crisp diagonal cross for dismissing panels or sheets.",
+    "caption": "CLOSE"
+  },
+  {
+    "name": "arrow-back",
+    "group": "UI",
+    "metaphor": "Left-pointing navigation arrow with accent head.",
+    "caption": "BACK"
+  },
+  {
+    "name": "arrow-forward",
+    "group": "UI",
+    "metaphor": "Right-pointing navigation arrow with accent head.",
+    "caption": "FWD"
+  },
+  {
+    "name": "chevron-left",
+    "group": "UI",
+    "metaphor": "Left-pointing chevron for step-back navigation.",
+    "caption": "PREV"
+  },
+  {
+    "name": "chevron-right",
+    "group": "UI",
+    "metaphor": "Right-pointing chevron for drill-down disclosure.",
+    "caption": "NEXT"
+  },
+  {
+    "name": "chevron-up",
+    "group": "UI",
+    "metaphor": "Upward chevron for collapsing a section.",
+    "caption": "UP"
+  },
+  {
+    "name": "chevron-down",
+    "group": "UI",
+    "metaphor": "Downward chevron for expanding a section or menu.",
+    "caption": "DOWN"
+  },
+  {
+    "name": "more-horiz",
+    "group": "UI",
+    "metaphor": "Three horizontal overflow dots with accent centre.",
+    "caption": "MORE"
+  },
+  {
+    "name": "more-vert",
+    "group": "UI",
+    "metaphor": "Three vertical overflow dots with accent centre.",
+    "caption": "MORE V"
+  },
+  {
+    "name": "add",
+    "group": "UI",
+    "metaphor": "Orthogonal plus sign for creating a new item.",
+    "caption": "ADD"
+  },
+  {
+    "name": "remove",
+    "group": "UI",
+    "metaphor": "Horizontal minus bar for decrementing or removing.",
+    "caption": "MINUS"
+  },
+  {
+    "name": "edit",
+    "group": "UI",
+    "metaphor": "Angled pencil outline with accent ferrule line.",
+    "caption": "EDIT"
+  },
+  {
+    "name": "delete",
+    "group": "UI",
+    "metaphor": "Trash bin outline with accent inner ribs.",
+    "caption": "DELETE"
+  },
+  {
+    "name": "check",
+    "group": "UI",
+    "metaphor": "Accent checkmark confirming completion or selection.",
+    "caption": "CHECK"
+  },
+  {
+    "name": "filter",
+    "group": "UI",
+    "metaphor": "Three centred stepped bars narrowing a result set.",
+    "caption": "FILTER"
+  },
+  {
+    "name": "sort",
+    "group": "UI",
+    "metaphor": "Three left-aligned descending bars indicating sort order.",
+    "caption": "SORT"
+  },
+  {
+    "name": "clock",
+    "group": "UI",
+    "metaphor": "Circular clock face with accent hour and minute hands.",
+    "caption": "CLOCK"
+  },
+  {
+    "name": "bell",
+    "group": "UI",
+    "metaphor": "Clean bell outline with accent clapper for alerts.",
+    "caption": "BELL"
+  },
+  {
+    "name": "user",
+    "group": "UI",
+    "metaphor": "Single profile bust with accent head ring.",
+    "caption": "USER"
+  },
+  {
+    "name": "play",
+    "group": "UI",
+    "metaphor": "Optically centred right-pointing play triangle.",
+    "caption": "PLAY"
+  },
+  {
+    "name": "pause",
+    "group": "UI",
+    "metaphor": "Twin vertical pause bars.",
+    "caption": "PAUSE"
+  },
+  {
+    "name": "info",
+    "group": "UI",
+    "metaphor": "Circular badge with accent i glyph.",
+    "caption": "INFO"
+  },
+  {
+    "name": "warning",
+    "group": "UI",
+    "metaphor": "Caution triangle with accent exclamation mark.",
+    "caption": "WARN"
+  },
+  {
+    "name": "error",
+    "group": "UI",
+    "metaphor": "Circular alert ring with accent exclamation mark.",
+    "caption": "ERROR"
+  },
+  {
+    "name": "download",
+    "group": "UI",
+    "metaphor": "Open tray receiving a downward accent arrow.",
+    "caption": "DOWNLD"
+  },
+  {
+    "name": "upload",
+    "group": "UI",
+    "metaphor": "Open tray sending an upward accent arrow.",
+    "caption": "UPLOAD"
+  },
+  {
+    "name": "copy",
+    "group": "UI",
+    "metaphor": "Two overlapping sheets for clipboard copy.",
+    "caption": "COPY"
+  },
+  {
+    "name": "refresh",
+    "group": "UI",
+    "metaphor": "Open circular arrow with accent arrowhead for reload.",
+    "caption": "REFRSH"
+  },
+  {
+    "name": "eye",
+    "group": "UI",
+    "metaphor": "Open eye outline with accent iris for visibility.",
+    "caption": "SHOW"
+  },
+  {
+    "name": "eye-off",
+    "group": "UI",
+    "metaphor": "Eye outline crossed with an accent diagonal slash.",
+    "caption": "HIDE"
+  },
+  {
+    "name": "star",
+    "group": "UI",
+    "metaphor": "Five-point star outline for favourites or ratings.",
+    "caption": "STAR"
+  },
+  {
+    "name": "external-link",
+    "group": "UI",
+    "metaphor": "Square frame with accent arrow exiting top-right.",
+    "caption": "OPEN"
+  },
+  {
+    "name": "mail",
+    "group": "UI",
+    "metaphor": "Rectangular envelope with accent V-flap.",
+    "caption": "MAIL"
+  }
+]

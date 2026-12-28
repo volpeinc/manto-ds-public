@@ -1,0 +1,14 @@
+.ds-omenu { position: relative; display: inline-block; align-self: center; }
+/* Same model as the popover: placed below the button, scale 0.9 to 1 and opacity from the
+   button's centre (--ds-origin-x/y, set by JS), same tokens for enter and exit. Visibility is
+   released only after the fade-out has run (the delay is longer than the exit). */
+.ds-omenu__list { position: absolute; top: calc(100% + var(--space-8)); left: 0; z-index: var(--z-sheet); display: flex; flex-direction: column; min-width: max(100%, calc(var(--size-row) * 3.5)); padding: var(--space-4); background: var(--s2); border: var(--border-hairline) solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float); opacity: 0; visibility: hidden; transform: scale(0.9); transform-origin: var(--ds-origin-x, 50%) var(--ds-origin-y, 0); transition: transform var(--dur-exit) var(--ease-out), opacity var(--dur-exit) var(--ease-out), visibility 0s linear var(--dur-enter); }
+.ds-omenu__list.is-open { opacity: 1; visibility: visible; transform: scale(1); transition: transform var(--dur-enter) var(--ease-out), opacity var(--dur-enter) var(--ease-out), visibility 0s; }
+.ds-omenu__list.is-instant { transition: none; }
+.ds-omenu__item { min-height: var(--size-hit); padding: 0 var(--space-12); text-align: left; white-space: nowrap; color: var(--tp); border-radius: max(0px, calc(var(--r) - var(--space-4))); }
+.ds-omenu__item:focus-visible { background: var(--s3); outline-offset: calc(var(--border-focus) * -1); }
+@media (hover: hover) and (pointer: fine) { .ds-omenu__item:hover { background: var(--s3); } }
+@media (prefers-reduced-motion: reduce) {
+  .ds-omenu__list { transform: none; transition: opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast); }
+  .ds-omenu__list.is-open { transition: opacity var(--dur-fast) var(--ease-out), visibility 0s; }
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" shape-rendering="crispEdges" role="img" aria-label="Gravva mark">
+  <style>
+    .gm-w { fill: var(--tp, #c0caf5); }
+    .gm-h { fill: var(--ac, #449dab); }
+    .gm-g { fill: var(--line, #383e5a); opacity: 0.45; }
+  </style>
+  <rect class="gm-g" x="10.9" y="10.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="20.9" y="10.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="30.9" y="10.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="40.9" y="10.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="10.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="20.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="30.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="40.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="10.9" y="30.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="20.9" y="30.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="30.9" y="30.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="40.9" y="30.9" width="8.2" height="8.2" />
+  <rect class="gm-g" x="40.9" y="40.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="0.9" y="0.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="10.9" y="0.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="20.9" y="0.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="30.9" y="0.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="40.9" y="0.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="0.9" y="10.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="0.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-h gm-h4" x="20.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-h gm-h3" x="30.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-h gm-h2" x="40.9" y="20.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="0.9" y="30.9" width="8.2" height="8.2" />
+  <rect class="gm-h gm-h1" x="40.9" y="30.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="0.9" y="40.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="10.9" y="40.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="20.9" y="40.9" width="8.2" height="8.2" />
+  <rect class="gm-w" x="30.9" y="40.9" width="8.2" height="8.2" />
+  <rect class="gm-h gm-h0" x="40.9" y="40.9" width="8.2" height="8.2" />
+</svg>

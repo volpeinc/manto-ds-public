@@ -1,0 +1,10 @@
+/* card.css: flat tonal surfaces. Borders separate, shadows do not. */
+.ds-card { background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); padding: var(--space-14); }
+.ds-card--raised { background: var(--s2); }
+.ds-card--today { border-color: var(--pop); }
+.ds-card--dashed { background: transparent; border-style: dashed; color: var(--ts); }
+.ds-card__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-8); }
+.ds-card + .ds-card { margin-top: var(--space-10); }
+.ds-card-group { display: flex; flex-direction: column; gap: var(--space-10); }
+/* Nested boxes use a top hairline, never a second border */
+.ds-card > .ds-card { border: 0; border-top: var(--border-hairline) solid var(--line); border-radius: 0; padding-inline: 0; background: transparent; margin-top: var(--space-10); }

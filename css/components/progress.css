@@ -1,0 +1,29 @@
+/* progress.css: bar, segmented gauge, ring. Terminal ring is square (r-full is 0). */
+.ds-bar { height: var(--size-bar); background: var(--s3); border-radius: var(--r-full); overflow: hidden; }
+.ds-bar > i { display: block; height: 100%; width: calc(var(--v, 0) * 1%); background: var(--ac); border-radius: inherit; transform-origin: left; transition: width var(--dur-step) var(--ease-ui); /* ds-lint-allow: motion-props */ }
+.ds-bar--pop > i { background: var(--pop); }
+.ds-bar--ok > i { background: var(--ok); }
+.ds-bar--thick { height: var(--size-bar-thick); }
+.ds-bar.is-empty { background: transparent; border: var(--border-hairline) dashed var(--line); }
+
+/* Segmented gauge: N discrete cells, readable without colour (count is also printed) */
+.ds-gauge { display: grid; grid-template-columns: repeat(var(--n, 10), 1fr); gap: var(--space-2); height: var(--size-gauge); }
+.ds-gauge > i { background: var(--s3); border-radius: calc(var(--r-full) * 0); }
+.ds-gauge > i.on { background: var(--ac); }
+.ds-gauge--pop > i.on { background: var(--pop); }
+
+/* Balance gauge: two sides, centre tick (push/pull, left/right) */
+.ds-balance { position: relative; display: flex; height: var(--size-bar-thick); background: var(--s3); border-radius: var(--r-full); overflow: hidden; }
+.ds-balance > i { display: block; height: 100%; width: calc(var(--v, 50) * 1%); background: var(--ac); }
+.ds-balance::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--tp); }
+.ds-balance.is-off > i { background: var(--edit); }
+
+/* Ring: conic sweep with a hole. Terminal = square hole (padding mask), Material = round hole (skins.css) */
+.ds-ring-wrap { position: relative; display: inline-grid; place-items: center; }
+.ds-ring-wrap > * { grid-area: 1 / 1; }
+.ds-ring { --size: var(--size-ring); --stroke: var(--size-ring-stroke); width: var(--size); height: var(--size); padding: var(--stroke);
+  border-radius: var(--r-full); background: conic-gradient(var(--pop) calc(var(--v, 0) * 1%), var(--s3) 0);
+  -webkit-mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+  -webkit-mask-composite: xor; mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0); mask-composite: exclude; }
+.ds-ring-wrap > .ds-num { font-size: var(--text-headline); }
+.ds-ring-wrap > .ds-num { text-box: trim-both cap alphabetic; } /* digits centred on their shape, not on the font box */

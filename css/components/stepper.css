@@ -1,0 +1,7 @@
+/* stepper.css: plus and minus number entry. Wheels live in the wheel-dial recipe. */
+.ds-stepper { display: inline-flex; align-items: center; gap: var(--space-4); }
+.ds-stepper__btn { width: var(--size-stepper); height: var(--size-stepper); display: grid; place-items: center; background: var(--s2); border: var(--border-hairline) solid var(--line); border-radius: var(--r);
+  font-size: var(--text-headline); transition: transform var(--dur-press) var(--ease-ui); }
+.ds-stepper__btn:active, .ds-stepper__btn.is-pressed { transform: scale(var(--press-scale)); }
+.ds-stepper__btn:disabled { color: var(--tm); transform: none; }
+.ds-stepper__val { min-width: var(--size-stepper-val); text-align: center; font-size: var(--text-display); }

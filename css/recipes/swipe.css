@@ -1,0 +1,11 @@
+/* swipe: Edit sits under the left edge, Delete under the right (D-019). Each side shows only while the row moves its way. */
+.ds-swipe { position: relative; overflow: hidden; border-radius: var(--r); flex: none; }
+.ds-swipe__content { position: relative; touch-action: pan-y; user-select: none; background: var(--s2); min-height: var(--size-row); display: flex; align-items: center; padding: var(--space-8) var(--space-14); }
+.ds-swipe__side { position: absolute; inset: 0; display: flex; opacity: 0; pointer-events: none; }
+.ds-swipe__side--start { justify-content: flex-start; background: var(--s3); }
+.ds-swipe__side--end { justify-content: flex-end; background: var(--err); }
+.ds-swipe.is-start .ds-swipe__side--start, .ds-swipe.is-end .ds-swipe__side--end { opacity: 1; pointer-events: auto; }
+.ds-swipe__act { width: var(--size-swipe-action); min-height: var(--size-hit); color: var(--tp); font-size: var(--text-small); transition: transform var(--dur-fast) var(--ease-out); }
+.ds-swipe__side--end .ds-swipe__act { color: var(--bg); }
+.ds-swipe.is-armed .ds-swipe__act { font-weight: var(--weight-title); }
+@media (prefers-reduced-motion: reduce) { .ds-swipe__act { transition: none; } }

@@ -1,0 +1,8 @@
+/* App CSS is unlayered, so it beats every ds.* layer. Keep it to layout and app-specific composition.
+   Rule: no literals. Colours, sizes, times and easings come from tokens (var(--...)). */
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tp); font: var(--weight-regular) var(--text-body)/var(--leading-normal) var(--font-ui); }
+.app { position: relative; overflow: hidden; display: flex; flex-direction: column; height: 100dvh; max-width: var(--layout-medium); margin: 0 auto; }
+.app__bar { padding: calc(var(--space-16) + env(safe-area-inset-top)) var(--space-16) var(--space-8); }
+.app__view { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-8) var(--space-16) var(--space-24); outline: none; }
+.app__view > * + * { margin-top: var(--space-16); }
+.app__about { display: grid; gap: var(--space-8); }

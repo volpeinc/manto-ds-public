@@ -1,0 +1,29 @@
+/* button.css: primary (the one action), ghost, danger ghost. 44px floor, 56px primary. */
+.ds-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  min-height: var(--size-control); padding: 0 var(--space-16);
+  background: var(--s2); color: var(--tp);
+  border: var(--border-hairline) solid var(--line); border-radius: var(--r);
+  font: var(--weight-title) var(--text-body)/1 var(--font-ui);
+  transition: transform var(--dur-press) var(--ease-ui), background-color var(--dur-press) var(--ease-ui),
+    color var(--dur-press) var(--ease-ui), border-color var(--dur-press) var(--ease-ui), filter var(--dur-press) var(--ease-ui);
+}
+.ds-btn:active, .ds-btn.is-pressed { transform: scale(var(--press-scale)); transition-duration: var(--dur-press); }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] { color: var(--tm); background: var(--s1); border-color: var(--line); transform: none; }
+
+.ds-btn--primary {
+  min-height: var(--size-control-lg); width: 100%; font-size: var(--text-title);
+  background: var(--pop); color: var(--pop-text); border-color: var(--pop);
+}
+.ds-btn--primary:active, .ds-btn--primary.is-pressed { filter: brightness(1.1); }
+.ds-btn--primary:disabled, .ds-btn--primary[aria-disabled="true"] { background: var(--s2); color: var(--tm); border-color: var(--line); filter: none; }
+
+.ds-btn--ghost { background: transparent; color: var(--ts); }
+.ds-btn--danger { background: transparent; color: var(--err); border-color: var(--line); }
+.ds-btn--block { width: 100%; }
+.ds-btn--icon { width: var(--size-control); padding: 0; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-btn:not(:disabled):hover { border-color: var(--ac); }
+  .ds-btn--primary:not(:disabled):hover { filter: brightness(1.08); }
+}

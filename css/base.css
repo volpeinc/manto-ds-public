@@ -1,0 +1,74 @@
+/* base.css: reset, type roles, focus. Token-only. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--tp);
+  font: var(--weight-regular) var(--text-body)/1.4 var(--font-ui);
+  font-optical-sizing: auto;
+}
+button, input, select, textarea { color: inherit; font: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+button:disabled { cursor: default; }
+::selection { background: var(--popd); color: var(--tp); }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+
+/* Type roles. Numbers are heavy, labels are small and light. */
+.ds-display  { font: var(--weight-display) var(--text-display)/1.05 var(--font-display); letter-spacing: var(--tracking-display); }
+.ds-headline { font: var(--weight-display) var(--text-headline)/1.15 var(--font-display); }
+.ds-title    { font: var(--weight-title) var(--text-title)/1.25 var(--font-ui); }
+.ds-body     { font: var(--weight-regular) var(--text-body)/1.4 var(--font-ui); }
+.ds-small    { font-size: var(--text-small); color: var(--ts); }
+.ds-label    { font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ts); }
+.ds-num      { font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-stretch: var(--num-stretch, 100%); font-weight: var(--num-weight, 800); line-height: 1; }
+.ds-num--hero { font-size: var(--text-hero); }
+.ds-num--lg   { font-size: var(--text-display); }
+.ds-num--md   { font-size: var(--text-headline); }
+.ds-muted    { color: var(--tm); }   /* decoration and disabled only, never readable content */
+.ds-up { color: var(--ok); } .ds-down { color: var(--err); }
+
+/* Section header */
+.ds-sec { display: flex; align-items: baseline; justify-content: space-between; margin: var(--space-18) 0 var(--space-8); }
+.ds-sec .ds-label { color: var(--ts); }
+
+/* Layout helpers */
+.ds-stack { display: flex; flex-direction: column; gap: var(--space-10); }
+.ds-row-flex { display: flex; align-items: center; gap: var(--space-8); }
+.ds-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.ds-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.ds-scroll-x { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.ds-scroll-x::-webkit-scrollbar { display: none; }
+/* Craft: wrapping. Headings balance, prose avoids orphans. */
+h1, h2, h3, h4, .ds-display, .ds-headline, .ds-title { text-wrap: balance; }
+p, li, .ds-body, .ds-small { text-wrap: pretty; }
+
+/* Craft: a figure that changes never shifts its neighbours. */
+.ds-num, .ds-tnum, .ds-badge, .ds-metric, .ds-set, .ds-stepper__val, .ds-rowitem__meta, .ds-heat__foot, .ds-toast, output, time, [role="timer"], [role="status"] { font-variant-numeric: tabular-nums; }
+
+/* Craft: optical centring. A triangle or chevron centred by its box looks off, so lean it towards its point. */
+.ds-optical-play, .ds-optical-next { translate: 8% 0; }
+.ds-optical-prev { translate: -8% 0; }
+
+/* Craft: nested radius, inner = outer - padding. Set --ds-nest-pad to change both at once. */
+.ds-nest { --ds-nest-pad: var(--space-8); padding: var(--ds-nest-pad); border-radius: var(--r-lg); }
+.ds-nest > * { border-radius: max(0px, calc(var(--r-lg) - var(--ds-nest-pad))); }
+
+/* Craft: scrollers fade their contents, never their box. .ds-fadebox holds border and background, the scroller inside holds the mask.
+   Add .ds-fade-bar to keep a visible scrollbar: it sits in a strip the mask leaves solid. */
+.ds-fadebox { border: var(--border-hairline) solid var(--line); border-radius: var(--r); overflow: hidden; }
+.ds-fade-x, .ds-fade-y { --ds-sb: 0px; scrollbar-width: none; min-width: 0; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.ds-fade-x { overflow-x: auto; padding-inline: var(--space-16);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black var(--space-16), black calc(100% - var(--space-16)), transparent), linear-gradient(black, black);
+  mask-image: linear-gradient(90deg, transparent, black var(--space-16), black calc(100% - var(--space-16)), transparent), linear-gradient(black, black);
+  -webkit-mask-size: 100% calc(100% - var(--ds-sb)), 100% var(--ds-sb); mask-size: 100% calc(100% - var(--ds-sb)), 100% var(--ds-sb);
+  -webkit-mask-position: left top, left bottom; mask-position: left top, left bottom; }
+.ds-fade-y { overflow-y: auto; padding-block: var(--space-16);
+  -webkit-mask-image: linear-gradient(transparent, black var(--space-16), black calc(100% - var(--space-16)), transparent), linear-gradient(black, black);
+  mask-image: linear-gradient(transparent, black var(--space-16), black calc(100% - var(--space-16)), transparent), linear-gradient(black, black);
+  -webkit-mask-size: calc(100% - var(--ds-sb)) 100%, var(--ds-sb) 100%; mask-size: calc(100% - var(--ds-sb)) 100%, var(--ds-sb) 100%;
+  -webkit-mask-position: left top, right top; mask-position: left top, right top; }
+.ds-fade-bar { --ds-sb: var(--space-16); scrollbar-width: thin; }
+
+.ds-safe-top { padding-top: env(safe-area-inset-top); }
+.ds-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.ds-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en" data-theme="tokyo-night" data-style="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MANTO by VOLPE: design system</title>
+<link rel="stylesheet" href="../css/index.css">
+<link rel="stylesheet" href="../logo/gmark.css">
+<style>
+/* Review page chrome. Uses the kit's own tokens only. */
+html { scroll-padding-top: 120px; }
+body { overflow-x: hidden; }
+.pg { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-16) 96px; }
+.top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); padding: var(--space-10) var(--space-16); }
+.top__in { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-8); }
+.top__brand { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
+#b-word > .volpe:not([width]) { height: var(--size-hit); }
+.top__ctl { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; padding: var(--space-6) 0; }
+.top__ctl .ds-seg { flex-wrap: wrap; max-width: 100%; }
+.top__ctl .ds-seg__opt { flex: 1 0 auto; }
+#themes { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+@media (max-width: 700px) { .top { position: static; } }
+.ds-row-flex { flex-wrap: wrap; }
+.dot { width: 10px; height: 10px; border-radius: var(--r-pip, 0); background: var(--c); }
+.toc { display: flex; flex-wrap: wrap; column-gap: var(--space-12); font-size: var(--text-small); }
+.toc a { color: var(--ts); text-decoration: none; white-space: nowrap; padding: var(--space-4) 0; }
+.toc a:hover { color: var(--tp); }
+section.doc { padding: var(--space-24) 0 var(--space-8); border-bottom: 1px solid var(--line); }
+section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--font-display); margin-bottom: var(--space-4); }
+.rx-grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.rx { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.rx__stage { position: relative; overflow: hidden; height: 360px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-8); }
+#rx-popover .rx__stage, #rx-origin-menu .rx__stage { justify-content: flex-start; }
+section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-width: 70ch; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-24); align-items: start; }
+.why { border-left: 2px solid var(--ac); padding: var(--space-4) 0 var(--space-4) var(--space-12); font-size: var(--text-small); color: var(--ts); }
+.why b { display: block; color: var(--tp); font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: var(--space-4); }
+.why code, code { font-family: var(--font-ui); color: var(--ac); }
+.sub { font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ts); margin: var(--space-20) 0 var(--space-8); }
+.demo { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); padding: var(--space-14); }
+.cell { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; min-width: 0; }
+.cell > .st { font-size: var(--text-label); color: var(--ts); font-family: var(--font-ui); }
+.states { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-16) var(--space-12); }
+.states.wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+/* swatches */
+.sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-8); }
+.sw { border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--s1); }
+.sw__c { height: 44px; background: var(--c); display: flex; align-items: flex-end; padding: var(--space-4) var(--space-6); font: var(--weight-title) var(--text-label)/1 var(--font-ui); color: var(--on); }
+.sw__m { padding: var(--space-6) var(--space-8); font-size: var(--text-label); line-height: 1.5; color: var(--ts); }
+.sw__m b { color: var(--tp); font-size: var(--text-small); }
+.ok-b { color: var(--ok); font-weight: 700; } .no-b { color: var(--err); font-weight: 700; } .gr-b { color: var(--edit); font-weight: 700; }
+/* type */
+.trow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-12); align-items: baseline; padding: var(--space-10) 0; border-bottom: 1px solid var(--line); }
+.trow .meta { font-size: var(--text-label); color: var(--ts); }
+.trow .smp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* spacing/radius */
+.sp { display: flex; align-items: center; gap: var(--space-10); font-size: var(--text-label); color: var(--ts); margin: var(--space-4) 0; }
+.sp i { display: block; height: 10px; background: var(--ac); }
+.sp span:first-child { width: 80px; }
+.rad { display: flex; gap: var(--space-12); flex-wrap: wrap; }
+.rad div { width: 72px; height: 72px; background: var(--s2); border: 1px solid var(--line); display: grid; place-items: center; font-size: var(--text-label); color: var(--ts); }
+.elev { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-16); padding: var(--space-8); }
+.elev div { height: 84px; display: grid; place-items: center; text-align: center; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); font-size: var(--text-label); color: var(--ts); padding: var(--space-8); }
+/* motion */
+.lane { position: relative; height: 28px; margin: var(--space-6) 0; background: var(--s2); border-radius: var(--r-sm); }
+.lane i { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; background: var(--pop); border-radius: var(--r-pip, 0); transition: transform 900ms var(--c, linear); }
+.lane.go i { transform: translateX(var(--run)); }
+.lane__n { position: absolute; right: var(--space-8); top: 6px; font-size: var(--text-label); color: var(--ts); }
+.dur { display: flex; align-items: center; gap: var(--space-8); font-size: var(--text-label); color: var(--ts); margin: 3px 0; }
+.dur i { display: block; height: 8px; background: var(--pop); }
+/* phones */
+.phones { display: flex; gap: var(--space-24); flex-wrap: wrap; justify-content: center; }
+.phone-cap { font-size: var(--text-small); color: var(--ts); width: 360px; max-width: 100%; margin: 0 0 var(--space-6); }
+.ds-scope.phone { position: relative; width: 360px; max-width: 100%; height: 640px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.phone__hd { display: flex; justify-content: space-between; align-items: center; padding: var(--space-12) var(--space-16); border-bottom: 1px solid var(--line); }
+.phone__body { flex: 1; overflow-y: auto; padding: var(--space-12) var(--space-14) 92px; scrollbar-width: none; }
+.phone__body::-webkit-scrollbar { display: none; }
+.frame { position: relative; width: 100%; max-width: 360px; height: 360px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+/* audit */
+.au { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.au table { border-collapse: collapse; width: 100%; font-size: var(--text-label); min-width: 560px; }
+.au th, .au td { padding: var(--space-6) var(--space-8); text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.au th:first-child, .au td:first-child { text-align: left; position: sticky; left: 0; background: var(--bg); }
+.au th { color: var(--ts); font-weight: var(--weight-label); }
+.au td.f { color: var(--err); font-weight: 700; } .au td.i { color: var(--edit); }
+.note { font-size: var(--text-small); color: var(--ts); margin-top: var(--space-8); }
+@media (max-width: 860px) { .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-12); } .why { order: -1; } }
+@media (max-width: 420px) { .trow { grid-template-columns: 1fr; gap: var(--space-4); } .pg { padding-inline: var(--space-12); } }
+.craft { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.craft .demo { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.ring-demo { width: var(--size-ring); height: var(--size-ring); display: grid; place-items: center; border: var(--border-strong) solid var(--ac); border-radius: 50%; }
+.nest-demo { background: var(--s2); border: var(--border-hairline) solid var(--line); }
+.nest-demo > * { background: var(--s3); min-height: var(--size-hit); display: grid; place-items: center; }
+.fade-demo { height: calc(var(--size-row) * 2.5); padding-inline: var(--space-12); }
+.shadow-demo { height: var(--size-row); background: var(--s2); border-radius: var(--r); box-shadow: var(--shadow-float); }
+.dtab{width:100%;border-collapse:collapse;font-size:var(--text-small)}.dtab th,.dtab td{text-align:left;padding:var(--space-8) var(--space-12);border-bottom:var(--border-thin) solid var(--line)}.dtab th{color:var(--ts);font-weight:var(--weight-semibold)}.dtab td:first-child{white-space:nowrap;color:var(--ac)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top__in">
+    <div class="top__brand"><span id="brand-top"></span><span class="ds-small">design system v0.2.0 | review page | reference app: Gravva</span></div>
+    <div class="top__ctl" role="toolbar" aria-label="Theme and skin">
+      <div class="ds-seg" id="skin" role="group" aria-label="Skin">
+        <button class="ds-seg__opt is-on" data-style="terminal" aria-pressed="true">Terminal</button>
+        <button class="ds-seg__opt" data-style="material" aria-pressed="false">Material</button>
+      </div>
+      <div class="ds-seg" id="axis-type" role="group" aria-label="Type preset">
+        <button class="ds-seg__opt is-on" data-v="" aria-pressed="true">Type: skin</button><button class="ds-seg__opt" data-v="mono">Mono</button><button class="ds-seg__opt" data-v="flex">Flex</button><button class="ds-seg__opt" data-v="soft">Soft</button><button class="ds-seg__opt" data-v="editorial">Editorial</button>
+      </div>
+      <div class="ds-seg" id="axis-motion" role="group" aria-label="Motion personality">
+        <button class="ds-seg__opt is-on" data-v="" aria-pressed="true">Motion: skin</button><button class="ds-seg__opt" data-v="crisp">Crisp</button><button class="ds-seg__opt" data-v="expressive">Expressive</button><button class="ds-seg__opt" data-v="soft">Soft</button><button class="ds-seg__opt" data-v="calm">Calm</button>
+      </div>
+      <div class="ds-seg" id="axis-density" role="group" aria-label="Density">
+        <button class="ds-seg__opt" data-v="compact">Compact</button><button class="ds-seg__opt is-on" data-v="" aria-pressed="true">Regular</button><button class="ds-seg__opt" data-v="comfortable">Comfortable</button>
+      </div>
+      <span id="themes"></span>
+    </div>
+    <nav class="toc" aria-label="Sections">
+      <a href="#system">System</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#elev">Elevation</a><a href="#motion">Motion</a><a href="#craft">Craft</a><a href="#interactions">Interactions</a><a href="#components">Components</a><a href="#brand">Brand</a><a href="#decisions">Decisions</a><a href="#logo">Logo</a><a href="#icons">Iconography</a><a href="#screens">Screens</a><a href="#audit">Contrast audit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="pg">
+
+<section class="doc" id="system">
+  <h2>System</h2>
+  <p class="lead">An app-agnostic recipe for phone interfaces: five independent axes, one token source, lint-enforced rules. Gravva is the reference app, not the subject. MANTO is the design system of the VOLPE studio.</p>
+  <div class="split"><div>
+    <div class="sub">Five axes (HTML attributes on the root)</div>
+    <div class="states wide">
+      <div class="demo"><b class="ds-title">data-theme</b><p class="ds-small">Palette. 6 themes, one hue each, 27 role tokens. Never more than six.</p></div>
+      <div class="demo"><b class="ds-title">data-style</b><p class="ds-small">Skin: terminal, material. Corners, depth, surfaces. Never layout.</p></div>
+      <div class="demo"><b class="ds-title">data-type</b><p class="ds-small">Font preset: mono, flex, soft, editorial. Four roles: display, ui, read, num.</p></div>
+      <div class="demo"><b class="ds-title">data-motion</b><p class="ds-small">Personality: crisp, expressive, soft, calm. Scales time, picks the curve and the press.</p></div>
+      <div class="demo"><b class="ds-title">data-density</b><p class="ds-small">Compact, regular, comfortable. Scales space only. Hit targets stay 44.</p></div>
+    </div>
+    <div class="sub">Layers (order is a rule)</div>
+    <div class="demo"><code>tokens &lt; base &lt; components &lt; patterns &lt; skins &lt; motion</code><p class="ds-small" style="margin-top:8px">Declared with <code>@layer</code> in <code>css/index.css</code>. App CSS is unlayered and wins, so it may only position kit parts.</p></div>
+    <div class="sub">Enforcement</div>
+    <div class="demo"><p class="ds-small"><code>npm run check</code> builds tokens, lints <code>css/**</code>, verifies <code>components.json</code> and audits contrast in both skins. Lint rules: token-only colour, easing, time, z-index, radius, type; no <code>transition: all</code>, no <code>ease-in</code>, hover gated, skin selectors only in <code>css/skins/</code>, <code>ds-</code> prefix, known tokens only, sizing literals ratcheted to a baseline of 0.</p></div>
+  </div>
+  <aside class="why"><b>Decisions</b>
+    <p>Skins are exactly the places two apps could differ without a new component. A screen is built once from <code>ds-</code> classes and re-skinned by one attribute. The two skins share one silhouette: same size, padding, hit area.</p></aside></div>
+</section>
+
+<section class="doc" id="colour">
+  <h2>Colour</h2>
+  <p class="lead">Roles, not values. Every theme defines the same 27 role tokens. Components read roles only.</p>
+  <div class="split"><div>
+    <div class="sub">Neutral ladder and ink</div><div class="sw-grid" id="sw-neutral"></div>
+    <div class="sub">Action, chrome, status</div><div class="sw-grid" id="sw-accent"></div>
+    <p class="note">Ratio is the token against <code>--bg</code> (ink-on tokens against their fill). AA text needs 4.5. "graphic" means 3 to 4.5, fine for icons and fills but not for text. <code>--tm</code> failing is expected: decoration and disabled only.</p>
+  </div>
+  <aside class="why"><b>Decisions</b>
+    <p><code>--pop</code> is the only saturated colour on a working screen (One Action Colour). <code>--ac</code> is chrome and is never a button fill. <code>--edit</code> is separate from the action so "edit this" never reads as "done". <code>--star</code> is a reward, never an action.</p>
+    <p style="margin-top:8px">Tints use <code>color-mix(in oklab, ...)</code>, never a literal (Token-Only). Anything the user must read is <code>--ts</code> or stronger, 4.5:1 (Muted-Ink Floor).</p></aside></div>
+</section>
+
+<section class="doc" id="type">
+  <h2>Type</h2>
+  <p class="lead">Terminal: Geist for names, JetBrains Mono for the rest. Material: Roboto Flex, wide and heavy numerals. Sizes are shared.</p>
+  <div class="split"><div>
+    <div class="trow"><div class="meta">hero 32 / 800<br>--text-hero</div><div class="smp"><span class="ds-num ds-num--hero">1,284.5</span> <span class="ds-small">kg</span></div></div>
+    <div class="trow"><div class="meta">display 26 / 800</div><div class="smp ds-display">Pull-up e1RM 106.7</div></div>
+    <div class="trow"><div class="meta">headline 19 / 800</div><div class="smp ds-headline">Weighted Pull-up</div></div>
+    <div class="trow"><div class="meta">title 15 / 700</div><div class="smp ds-title">Start workout</div></div>
+    <div class="trow"><div class="meta">body 13 / 500</div><div class="smp ds-body">3 x 8 at 12.5 kg, last time 3 x 7. Rest 90s.</div></div>
+    <div class="trow"><div class="meta">small 12 / 500</div><div class="smp ds-small">Updated 2 days ago</div></div>
+    <div class="trow"><div class="meta">label 11 / 600<br>tracked .1em</div><div class="smp ds-label">Active phase</div></div>
+    <div class="trow"><div class="meta">numerals</div><div class="smp ds-num ds-num--lg">0123456789 5x5 02:45</div></div>
+  </div>
+  <aside class="why"><b>Decisions</b>
+    <p><b style="display:inline;color:var(--tp)">Numbers are heavy.</b> Reps, loads and timers sit at the top of their local hierarchy; the label that describes a number is smaller and lighter.</p>
+    <p style="margin-top:8px"><b style="display:inline;color:var(--tp)">Eleven pixel floor.</b> No text under 11px is meant to be read. The app allowed 10px nav labels; the kit raises them to 11.</p></aside></div>
+</section>
+
+<section class="doc" id="space">
+  <h2>Spacing and radius</h2>
+  <p class="lead">A 2px-step scale named by literal px. Radius belongs to the skin.</p>
+  <div class="split"><div>
+    <div class="sub">Space</div><div id="space-demo"></div>
+    <div class="sub">Radius (current skin)</div>
+    <div class="rad"><div style="border-radius:var(--r-sm)">--r-sm</div><div style="border-radius:var(--r)">--r</div><div style="border-radius:var(--r-lg)">--r-lg</div><div style="border-radius:var(--r-full)">--r-full</div></div>
+  </div>
+  <aside class="why"><b>Decisions</b>
+    <p>Terminal is 0px everywhere, no exceptions inside a skin. Material uses the M3 scale 8/12/16/28 and full. Components only reference <code>--r</code>, <code>--r-sm</code>, <code>--r-lg</code>, so a skin swap changes corners and nothing else (Shared-Silhouette). Gutters 14 to 16, cards 10 apart.</p></aside></div>
+</section>
+
+<section class="doc" id="elev">
+  <h2>Elevation</h2>
+  <p class="lead">Flat by default. Depth is the tone ladder s1, s2, s3.</p>
+  <div class="split"><div>
+    <div class="elev">
+      <div style="background:var(--s1)">card on --s1<br>no shadow</div>
+      <div style="background:var(--s2)">raised --s2</div>
+      <div style="background:var(--s3)">raised --s3</div>
+      <div style="box-shadow:var(--shadow-float);background:var(--s2)">float<br>sheet, toast</div>
+      <div style="background:var(--glass);backdrop-filter:blur(24px)">glass<br>nav, sheet only</div>
+    </div></div>
+  <aside class="why"><b>Decisions</b>
+    <p><b style="display:inline;color:var(--tp)">Flat Log.</b> If it does not float above content (sheet, toast, rest bar) it gets no shadow and no blur. Glass is allowed on exactly two things: the nav and sheets. Terminal replaces cards' shadow with the hairline.</p></aside></div>
+</section>
+
+<section class="doc" id="motion">
+  <h2>Motion</h2>
+  <p class="lead">One house curve. Frequent actions get a colour change or a .97 press, nothing more.</p>
+  <div class="split"><div>
+    <div class="sub">Easing, 900ms (press Play)</div>
+    <div class="demo">
+      <button class="ds-btn" id="play">Play</button>
+      <div id="lanes" style="margin-top:12px"></div>
+    </div>
+    <div class="sub">Duration budget</div>
+    <div class="demo" id="durs"></div>
+    <div class="sub">Press feedback (touch or click and hold)</div>
+    <div class="demo ds-row-flex" style="flex-wrap:wrap">
+      <button class="ds-btn">Button .97</button><button class="ds-chip">Chip .97</button><button class="ds-set" style="margin-bottom:0">5</button><button class="ds-stepper__btn">+</button>
+    </div>
+    <div class="sub">Reduced motion</div>
+    <div class="demo"><span class="ds-body" id="rm"></span></div>
+  </div>
+  <aside class="why"><b>Decisions</b>
+    <p><code>--ease-out</code> (expo-out, no bounce) is the default for everything. Overshoot (<code>--ease-bold</code>) is for celebrations only. Exits are faster than entrances: sheet 250 in, 180 out. List entrances use transitions with <code>@starting-style</code> so they can be interrupted.</p>
+    <p style="margin-top:8px">Not allowed: count-ups on stats, chart line-draw on every visit, skeleton shimmer, bounce on Insights (docs 05). Reduced motion keeps fades, drops movement.</p></aside></div>
+</section>
+
+<section class="doc" id="craft">
+  <h2>Craft</h2>
+  <p class="lead">Small rules that nobody names and everybody feels. All of them ship in the kit.</p>
+  <div class="craft">
+    <div class="demo"><b class="ds-title">Tabular figures</b><output class="ds-num ds-num--lg" id="craft-num">00:00.0</output><p class="ds-small">A changing figure keeps its width. <code>.ds-num</code>, <code>.ds-tnum</code>, badges, meters, timers.</p></div>
+    <div class="demo"><b class="ds-title">Optical centring</b><div class="ds-row-flex"><span class="ring-demo" aria-hidden="true">&#9654;</span><span class="ring-demo" aria-hidden="true"><span class="ds-optical-play">&#9654;</span></span></div><p class="ds-small">Left is box centred, right is nudged with <code>.ds-optical-play</code>. Rings and their figures share one centre.</p></div>
+    <div class="demo"><b class="ds-title">Nested radius</b><div class="ds-nest nest-demo"><div>inner = outer - padding</div></div><p class="ds-small"><code>.ds-nest</code>, segmented control, nav. Terminal stays square; switch to Material to see it.</p></div>
+    <div class="demo"><b class="ds-title">Alpha borders</b><div class="ds-row-flex"><span class="ds-chip">on --s1</span><span class="ds-card ds-card--raised">on --s2</span></div><p class="ds-small"><code>--line</code> is ink at low alpha, so one token sits right on every surface.</p></div>
+    <div class="demo"><b class="ds-title">Layered shadows</b><div class="shadow-demo"></div><p class="ds-small">Three small layers, not one big blur: <code>--shadow-card</code>, <code>--shadow-float</code>.</p></div>
+    <div class="demo"><b class="ds-title">Wrapping</b><h3 class="ds-headline">A heading that balances its two lines evenly</h3><p class="ds-small">Headings use <code>text-wrap: balance</code>, prose uses <code>pretty</code> so no single word is left behind.</p></div>
+    <div class="demo"><b class="ds-title">Faded edges</b><div class="ds-fadebox"><div class="fade-demo ds-fade-y ds-fade-bar" tabindex="0" aria-label="Scrolling list"><p>Ring dips</p><p>Pull-ups</p><p>Pike push-ups</p><p>Ring rows</p><p>L-sit</p><p>Chin-ups</p><p>Skin the cat</p><p>Support hold</p></div></div><p class="ds-small">Contents fade, the box and scrollbar stay solid: <code>.ds-fadebox</code> around <code>.ds-fade-y</code> or <code>.ds-fade-x</code>.</p></div>
+  </div>
+</section>
+
+<section class="doc" id="interactions">
+  <h2>Interactions</h2>
+  <p class="lead">Touch and drag recipes (D-014): one CSS file, one classic script, one live demo each. While the finger is down the UI is the finger, on release physics finishes. Every gesture has a key or button equivalent. Haptics: tap, select, hold, success, warn.</p>
+  <div class="rx-grid" id="recipes"></div>
+</section>
+
+<section class="doc" id="components">
+  <h2>Components</h2>
+  <p class="lead">Every state, both skins, all themes. Use the switchers above.</p>
+
+  <div class="split"><div>
+  <div class="sub">Button</div>
+  <div class="states">
+    <div class="cell"><button class="ds-btn">Default</button><span class="st">default</span></div>
+    <div class="cell"><button class="ds-btn is-pressed">Pressed</button><span class="st">pressed (.97)</span></div>
+    <div class="cell"><button class="ds-btn" disabled>Disabled</button><span class="st">disabled</span></div>
+    <div class="cell"><button class="ds-btn ds-btn--ghost">Ghost</button><span class="st">ghost</span></div>
+    <div class="cell"><button class="ds-btn ds-btn--danger">Discard</button><span class="st">danger ghost</span></div>
+  </div>
+  <div class="states wide" style="margin-top:12px">
+    <div class="cell" style="width:100%"><button class="ds-btn ds-btn--primary">Let's go</button><span class="st">primary 56px, default</span></div>
+    <div class="cell" style="width:100%"><button class="ds-btn ds-btn--primary is-pressed">Let's go</button><span class="st">primary, pressed</span></div>
+    <div class="cell" style="width:100%"><button class="ds-btn ds-btn--primary" disabled>Let's go</button><span class="st">primary, disabled</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>One primary per screen, low on the screen (Thumb-Zone). Destructive actions are ghosts below the primary, never beside it as an equal. Press is a scale, never a lift. Hover is gated to fine pointers.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Chip, pip, badge</div>
+  <div class="states">
+    <div class="cell"><button class="ds-chip">Pull</button><span class="st">default</span></div>
+    <div class="cell"><button class="ds-chip is-pressed">Pull</button><span class="st">pressed</span></div>
+    <div class="cell"><button class="ds-chip is-on" aria-pressed="true">Pull</button><span class="st">active</span></div>
+    <div class="cell"><button class="ds-chip" disabled>Pull</button><span class="st">disabled</span></div>
+    <div class="cell"><span class="ds-row-flex"><span class="ds-pip ds-pip--ok"></span>balanced <span class="ds-pip ds-pip--warn"></span>drifting <span class="ds-pip ds-pip--err"></span>stalled <span class="ds-pip ds-pip--live"></span>live</span><span class="st">pips, always with text</span></div>
+    <div class="cell"><span class="ds-badge">3</span><span class="st">badge</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Chips are 32px tall with the hit area expanded to 44 (no 44px chip walls). Status is never colour alone: the pip sits next to a word. Square pip in Terminal, round in Material.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Segmented bar</div>
+  <div class="states wide">
+    <div class="cell" style="width:100%"><div class="ds-seg" style="width:100%"><button class="ds-seg__opt is-on">Log</button><button class="ds-seg__opt">Progress</button><button class="ds-seg__opt">Insights</button></div><span class="st">3 options, default / active</span></div>
+    <div class="cell" style="width:100%"><div class="ds-seg" style="width:100%"><button class="ds-seg__opt">Log</button><button class="ds-seg__opt is-pressed">Progress</button><button class="ds-seg__opt" disabled>Insights</button></div><span class="st">pressed / disabled</span></div>
+    <div class="cell" style="width:100%"><div class="ds-seg ds-seg--scroll" style="width:100%"><div class="ds-fade-x"><button class="ds-seg__opt is-on">Overview</button><button class="ds-seg__opt">Strength</button><button class="ds-seg__opt">Skills</button><button class="ds-seg__opt">Body</button><button class="ds-seg__opt">Volume</button><button class="ds-seg__opt">Recovery</button></div></div><span class="st">more than 4: scrolls, never shrinks</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Over four options the bar scrolls horizontally. The pane under it fades 140ms with opacity only: segment switches are high frequency.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Card</div>
+  <div class="states wide">
+    <div class="ds-card"><div class="ds-card__head"><span class="ds-label">Default</span></div>Surface s1, hairline, no shadow.</div>
+    <div class="ds-card ds-card--raised"><div class="ds-card__head"><span class="ds-label">Raised</span></div>Step up the tone ladder.</div>
+    <div class="ds-card ds-card--today"><div class="ds-card__head"><span class="ds-label">Today</span></div>Action-coloured border.</div>
+    <div class="ds-card ds-card--dashed"><div class="ds-card__head"><span class="ds-label">Placeholder</span></div>Dashed, no fill.</div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Borders separate. Nested boxes use a top hairline, never a second border. Dashed means "nothing here yet".</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Metric Card</div>
+  <div class="states wide">
+    <div class="cell" style="width:100%"><button class="ds-metric">
+      <span class="ds-metric__head"><span class="ds-metric__label">Pull-up e1RM</span><span class="ds-metric__delta is-up">&#9650; 2.4%</span></span>
+      <span class="ds-metric__value ds-num">106.7<small>kg</small></span>
+      <span class="ds-metric__viz"><span class="ds-spark" data-spark="6,6,7,7,8,8,9,9,10,10,11,12"></span></span>
+      <span class="ds-metric__foot"><span>12 wks</span><span>best 108.0</span></span></button><span class="st">default (tappable)</span></div>
+    <div class="cell" style="width:100%"><button class="ds-metric ds-metric--hero is-pressed">
+      <span class="ds-metric__head"><span class="ds-metric__label">Streak</span><span class="ds-metric__delta is-flat">= 0</span></span>
+      <span class="ds-metric__value ds-num">14<small>days</small></span>
+      <span class="ds-metric__viz"><span class="ds-spark" data-spark="3,4,2,5,6,4,7,8,6,8,7,8"></span></span>
+      <span class="ds-metric__foot"><span>hero + pressed</span><span>best 21</span></span></button><span class="st">hero (the one per screen), pressed</span></div>
+    <div class="cell" style="width:100%"><button class="ds-metric">
+      <span class="ds-metric__head"><span class="ds-metric__label">Body weight</span><span class="ds-metric__delta is-down">&#9660; 0.8 kg</span></span>
+      <span class="ds-metric__value ds-num">74.2<small>kg</small></span>
+      <span class="ds-metric__viz"><span class="ds-glyph" role="img" aria-label="Body weight trend, falling slowly">&#9608;&#9607;&#9607;&#9606;&#9606;&#9605;&#9605;&#9604;&#9604;&#9603;</span></span>
+      <span class="ds-metric__foot"><span>30 d</span><span>goal 72</span></span></button><span class="st">glyph sparkline, delta down</span></div>
+    <div class="cell" style="width:100%"><button class="ds-metric is-empty" disabled>
+      <span class="ds-metric__head"><span class="ds-metric__label">Planche hold</span><span class="ds-metric__delta is-flat">no data</span></span>
+      <span class="ds-metric__value ds-num"><span class="ds-muted">--</span></span>
+      <span class="ds-metric__foot"><span>Log 2 sessions to see a trend</span></span></button><span class="st">empty / disabled</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Every metric has the same four slots: label, value, trend, context. Missing data is shown as a dashed card with the reason, never hidden. Delta carries an arrow glyph and a sign, not only colour. One hero per screen (One Action Colour). The whole card is the 44px+ target.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Set tile</div>
+  <div class="states">
+    <div class="cell"><div class="ds-sets" style="padding:0 0 18px"><button class="ds-set">8<span class="ds-set__w">12.5</span></button></div><span class="st">pending</span></div>
+    <div class="cell"><div class="ds-sets" style="padding:0 0 18px"><button class="ds-set is-pressed">8<span class="ds-set__w">12.5</span></button></div><span class="st">pressed (.94)</span></div>
+    <div class="cell"><div class="ds-sets" style="padding:0 0 18px"><button class="ds-set is-done" aria-pressed="true">8<span class="ds-set__w">12.5</span></button></div><span class="st">logged</span></div>
+    <div class="cell"><div class="ds-sets" style="padding:0 0 18px"><button class="ds-set" disabled>8<span class="ds-set__w">12.5</span></button></div><span class="st">disabled</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Logged differs from pending by shape as well as colour: notched square in Terminal, circle to rounded square in Material. Same 56px box in both skins. Tap logs, never un-logs; long-press edits.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Stepper (keyboard-free number entry; the wheel is in Interactions)</div>
+  <div class="states wide">
+    <div class="cell"><div class="ds-stepper"><button class="ds-stepper__btn">&minus;</button><span class="ds-stepper__val ds-num">12.5</span><button class="ds-stepper__btn is-pressed">+</button></div><span class="st">stepper, + pressed</span></div>
+    <div class="cell"><div class="ds-stepper"><button class="ds-stepper__btn" disabled>&minus;</button><span class="ds-stepper__val ds-num">0</span><button class="ds-stepper__btn">+</button></div><span class="st">stepper at minimum</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>No-Keyboard-In-Sheets: the Android keyboard hides the Save button, so sheets never contain number or text inputs. Wheels and steppers have 44 to 48px targets and are keyboard accessible.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Sheet, modal, toast (live)</div>
+  <div class="states wide">
+    <div class="cell" style="width:100%"><div class="frame ds-scope" id="fr1">
+      <div style="padding:16px"><button class="ds-btn" id="open-sheet">Open sheet</button> <button class="ds-btn" id="open-modal">Open modal</button> <button class="ds-btn" id="show-toast">Toast</button></div>
+      <div class="ds-scrim" id="scrim"></div>
+      <div class="ds-sheet" id="sheet" role="dialog" aria-label="Reps"><div class="ds-sheet__handle"></div><div class="ds-sheet__title">Reps, set 3</div>
+        <div class="ds-stepper" style="display:flex;justify-content:center"><button class="ds-stepper__btn">&minus;</button><span class="ds-stepper__val ds-num">8</span><button class="ds-stepper__btn">+</button></div>
+        <div class="ds-sheet__actions"><button class="ds-btn ds-btn--primary" data-close>Save</button><button class="ds-btn ds-btn--danger ds-btn--block" data-close>Cancel</button></div></div>
+      <div class="ds-modal" id="modal" role="dialog" aria-label="Name"><div class="ds-sheet__title">Name this program</div><input class="ds-field" value="Rings A" aria-label="Name" enterkeyhint="done"><div class="ds-sheet__actions" style="flex-direction:row"><button class="ds-btn ds-btn--primary" style="flex:1" data-close>Save</button></div></div>
+      <div id="toasts"></div>
+    </div><span class="st">sheet 250 in / 180 out. Modal is top-anchored for the keyboard case.</span></div>
+    <div class="cell" style="width:100%"><div class="ds-toast ds-toast--static">Set logged <button class="ds-toast__act">Undo</button></div><span class="st">toast, resting state</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Sheets are bottom-anchored and glass; the scrim dims, no blur on cards. The modal exists only for names and notes, anchored in the top half, Enter saves. Toasts use transitions so back-to-back toasts retarget instead of stacking keyframes.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Navigation and list rows</div>
+  <div class="states wide">
+    <div class="cell" style="width:100%"><nav class="ds-nav ds-nav--flush" style="width:100%" aria-label="Demo">
+      <button class="ds-nav__item is-on"><span class="ds-nav__icon">&#9632;</span><span class="ds-nav__label">Workout</span></button>
+      <button class="ds-nav__item"><span class="ds-nav__icon">&#9776;</span><span class="ds-nav__label">Plans</span></button>
+      <button class="ds-nav__item"><span class="ds-nav__icon">&#9700;<span class="ds-badge">2</span></span><span class="ds-nav__label">History</span></button>
+      <button class="ds-nav__item"><span class="ds-nav__icon">&#9650;</span><span class="ds-nav__label">Stats</span></button></nav><span class="st">tab bar: active, default, badge. Switch = colour only.</span></div>
+    <div class="cell" style="width:100%"><div class="ds-list" style="width:100%">
+      <div class="ds-rowwrap"><button class="ds-rowitem"><span class="ds-rowitem__main"><div class="ds-rowitem__name">Pull day A</div><div class="ds-rowitem__meta">Tue, 9 sets, 48 min</div></span><span class="ds-rowitem__end">4,120 kg</span></button></div>
+      <div class="ds-rowwrap"><button class="ds-rowitem is-pressed"><span class="ds-rowitem__main"><div class="ds-rowitem__name">Push day B</div><div class="ds-rowitem__meta">pressed</div></span><span class="ds-rowitem__end">3,800 kg</span></button></div>
+      <div class="ds-rowwrap is-swiped"><span class="ds-rowaction">Edit</span><button class="ds-rowitem"><span class="ds-rowitem__main"><div class="ds-rowitem__name">Legs</div><div class="ds-rowitem__meta">swiped open: edit action</div></span><span class="ds-rowitem__end">6,010 kg</span></button></div>
+      <div class="ds-rowwrap"><button class="ds-rowitem is-disabled" disabled><span class="ds-rowitem__main"><div class="ds-rowitem__name">Skipped</div><div class="ds-rowitem__meta">disabled</div></span></button></div>
+    </div><span class="st">list row: default, pressed, swiped, disabled</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Five tabs maximum, icon over an 11px label. Switching a tab is the highest-frequency action: colour only. The swipe reveal uses the edit colour so it never looks like "done". Rows are 56px+.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Progress, gauge, ring</div>
+  <div class="states wide">
+    <div class="cell" style="width:100%"><div class="ds-bar" style="width:100%"><i style="--v:62"></i></div><div class="ds-bar ds-bar--pop ds-bar--thick" style="width:100%"><i style="--v:35"></i></div><div class="ds-bar ds-bar--wavy" style="width:100%"><i style="--v:55"></i></div><div class="ds-bar is-empty" style="width:100%"></div><span class="st">bar chrome / pop thick / wavy (Material only) / empty</span></div>
+    <div class="cell" style="width:100%"><div class="ds-gauge" style="width:100%;--n:10"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><span class="st">segmented gauge 7/10 (count printed beside it in use)</span>
+      <div class="ds-balance is-off" style="width:100%;margin-top:8px"><i style="--v:62"></i></div><span class="st">balance: push 62 / pull 38, off-centre = edit colour</span></div>
+    <div class="cell"><span class="ds-ring-wrap"><span class="ds-ring" style="--v:72"></span><span class="ds-num">72</span></span><span class="st">ring (square in Terminal)</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Gauges are discrete cells so the value reads without colour. Terminal keeps the square ring and flat bar; Material gets the wavy bar, static at 0, at 100 and under reduced motion.</p></aside></div>
+
+  <div class="split"><div>
+  <div class="sub">Heat grid, glyph bars, status strip</div>
+  <div class="states wide">
+    <div class="cell" style="width:100%"><div class="ds-heat" style="width:100%" id="heat"></div><div class="ds-heat__foot" style="width:100%"><span>12 weeks, 41 sessions</span><span class="ds-heat__legend">less <span class="ds-heat__c"></span><span class="ds-heat__c" data-l="1"></span><span class="ds-heat__c" data-l="2"></span><span class="ds-heat__c" data-l="3"></span><span class="ds-heat__c" data-l="4"></span> more</span></div></div>
+    <div class="cell" style="width:100%"><div class="ds-gbars" id="gbars" style="width:100%"></div><span class="st">glyph bars; hollow cells = untrained gap</span></div>
+    <div class="cell" style="width:100%"><div class="ds-status" style="width:100%"><div><span class="ds-label">Span</span><b>30D</b></div><div><span class="ds-label">Sets</span><b>198</b></div><div><span class="ds-label">P:P</span><b>0.64</b></div><div><span class="ds-label">State</span><b><span class="ds-pip ds-pip--ok"></span> ok</b></div></div><span class="st">status strip (Waybar style)</span></div>
+  </div></div>
+  <aside class="why"><b>Decisions</b><p>Five discrete heat steps built with color-mix, never continuous opacity (washes out on the light theme). Today is an outline, not a colour. A cell that carries no measured value does not exist: no scanlines, no fake prompts (docs 04).</p></aside></div>
+</section>
+
+<section class="doc" id="brand">
+  <h2>Brand: VOLPE</h2>
+  <p class="lead">Fox in Italian. The studio and ecosystem behind every app built on MANTO. One lockup rule everywhere: <b>&lt;element&gt; by VOLPE</b>. Verified, Opinionated, Local-first, Private, Ethical.</p>
+  <div class="split"><div>
+    <div class="sub">Wordmark, monogram (a V that reads as a fox head, ears in the accent), nine tails</div>
+    <div class="states wide">
+      <div class="demo" style="font-size:28px" id="b-word"></div>
+      <div class="demo" style="font-size:44px" id="b-mono"></div>
+      <div class="demo" style="font-size:36px" id="b-tails"></div>
+    </div>
+    <div class="sub">Lockup: inline, stacked, large, with fox fire (ears light once, reload to replay)</div>
+    <div class="states wide">
+      <div class="demo" id="b-l1"></div><div class="demo" id="b-l2"></div><div class="demo" id="b-l3"></div><div class="demo" id="b-l4"></div>
+    </div>
+    <div class="sub">The family (fox anatomy, Italian)</div>
+    <div class="states wide" id="b-family"></div>
+  </div>
+  <aside class="why"><b>Decisions</b>
+    <p>The lockup is the only way the studio appears: name first, small "by", dot-matrix VOLPE on the same 5x5 grid as the Gravva G. Ink is <code>currentColor</code>, ears are <code>--ac</code>, so every theme and skin re-colours it. Never outline, shade, stretch or set VOLPE in a font. Fox fire runs once and is skipped for reduced motion.</p>
+    <p style="margin-top:8px">Tails are maturity, not decoration: 1 embryo, 2 to 3 prototype, 4 to 5 shared, 6 to 7 stable, 8 to 9 mature. Source: the <code>volpe</code> repo (<code>docs/NAMING.md</code>); this repo only syncs the assets (<code>npm run brand</code>).</p>
+  </aside></div>
+</section>
+
+<section class="doc" id="decisions">
+  <h2>Decisions</h2>
+  <p class="lead">Every choice in this system has a number. Reviews cite them. Full text and rationale in the <code>volpe</code> repo, <code>docs/DECISIONS.md</code>.</p>
+  <table class="dtab"><thead><tr><th>#</th><th>Decision</th><th>Where it shows</th></tr></thead><tbody>
+  <tr><td>D-001</td><td>The studio is VOLPE (fox)</td><td>Brand section, top bar</td></tr>
+  <tr><td>D-002</td><td>Lockup is always "&lt;element&gt; by VOLPE"</td><td><code>ds-byline</code>, About screens, README headers</td></tr>
+  <tr><td>D-003</td><td>Family: MANTO, TANA, CODA, TRACCIA, FIUTO</td><td>Brand section, repo names</td></tr>
+  <tr><td>D-004</td><td>TRACCIA keeps its name, said TRAH-chah</td><td>Brand section</td></tr>
+  <tr><td>D-005</td><td>VOLPE: Verified, Opinionated, Local-first, Private, Ethical</td><td>Starter app, About</td></tr>
+  <tr><td>D-006</td><td>Nine tails = maturity scale</td><td><code>VOLPE.tails(n)</code></td></tr>
+  <tr><td>D-007</td><td>MANTO is app-agnostic; Quattro (Omarchy) is the base</td><td>README, DESIGN.md</td></tr>
+  <tr><td>D-008</td><td>Skins and five axes (neumorphic since removed, see log)</td><td>Switchers above, System section</td></tr>
+  <tr><td>D-009</td><td>Tokens are the only source of values; lint enforces</td><td><code>npm run lint</code></td></tr>
+  <tr><td>D-010</td><td>Fonts self-hosted from a catalog</td><td>Type section, <code>fonts/</code></td></tr>
+  <tr><td>D-011</td><td>Brand source of truth is the volpe repo</td><td><code>scripts/sync-brand.mjs</code></td></tr>
+  <tr><td>D-012</td><td>Repos live under the GitHub organisation volpeinc</td><td>Studio level, no UI</td></tr>
+  <tr><td>D-013</td><td>Legal form stays a B.V., "Inc." is logo styling only</td><td>Studio level, no UI</td></tr>
+  <tr><td>D-014</td><td>Motion recipes: CSS plus classic script, one gesture contract</td><td>Interactions section, <code>js/</code>, starter app</td></tr>
+  <tr><td>D-015</td><td>Neumorphic skin removed, two skins</td><td>Switchers above</td></tr>
+  <tr><td>D-016</td><td>Craft rules for surfaces and motion</td><td>Craft and Interactions sections</td></tr>
+  <tr><td>D-017</td><td>The element's name leads the lockup, small marks are pixel-snapped</td><td>Brand section, top bar</td></tr>
+  <tr><td>D-018</td><td>Missing icons adapted from Material Design Icons</td><td>Iconography, <code>icons/NOTICE.md</code></td></tr>
+  <tr><td>D-019</td><td>Swipe rows: Edit left, Delete right, full swipe acts</td><td>Interactions, starter app</td></tr>
+  <tr><td>D-020</td><td>Apps adopt MANTO's non-colour tokens as a generated block</td><td><code>tokens/</code></td></tr>
+  <tr><td>D-021</td><td>z-index gains a takeover step at 90, above toasts</td><td><code>--z-takeover</code></td></tr>
+  <tr><td>D-022</td><td>A public copy, manto-ds-public, is generated from manto; all rights reserved</td><td>This page on GitHub Pages</td></tr>
+  </tbody></table>
+</section>
+
+<section class="doc" id="logo">
+  <h2>Logo</h2>
+  <p class="lead">Dot-matrix 5x5 G mark (the rep hook in <code>--ac</code>) paired with the 5x7 dot-matrix <code>GRAVVA</code> wordmark. Dot-matrix is reserved for the logo and chrome; UI glyphs use the 24x24 HUD icon set below.</p>
+  <div class="split"><div>
+    <div class="sub">Mark, monochrome, wordmark, lockup</div>
+    <div class="states wide">
+      <div class="cell">
+        <div style="padding:14px;background:var(--s1);border:1px solid var(--line);display:inline-flex">
+          <svg class="gmark gmark-static" viewBox="0 0 50 50" width="60" height="60" shape-rendering="crispEdges" role="img" aria-label="Gravva mark static">
+            <rect class="gm-g" x="10.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="10.9" width="8.2" height="8.2" />
+            <rect class="gm-g" x="10.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="20.9" width="8.2" height="8.2" />
+            <rect class="gm-g" x="10.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="30.9" width="8.2" height="8.2" />
+            <rect class="gm-g" x="40.9" y="40.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="10.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="20.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="30.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="40.9" y="0.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="10.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-h gm-h4" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-h gm-h3" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-h gm-h2" x="40.9" y="20.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-h gm-h1" x="40.9" y="30.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-w" x="10.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-w" x="20.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-w" x="30.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-h gm-h0" x="40.9" y="40.9" width="8.2" height="8.2" />
+          </svg>
+        </div>
+        <span class="st">mark (static, <code>logo/gravva-mark.svg</code>)</span>
+      </div>
+      <div class="cell">
+        <div style="padding:14px;background:var(--s1);border:1px solid var(--line);display:inline-flex">
+          <svg class="gmark gmark-loop" viewBox="0 0 50 50" width="60" height="60" shape-rendering="crispEdges" role="img" aria-label="Gravva mark loading animation">
+            <rect class="gm-g" x="10.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="10.9" width="8.2" height="8.2" />
+            <rect class="gm-g" x="10.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="20.9" width="8.2" height="8.2" />
+            <rect class="gm-g" x="10.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="30.9" width="8.2" height="8.2" />
+            <rect class="gm-g" x="40.9" y="40.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="10.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="20.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="30.9" y="0.9" width="8.2" height="8.2" /><rect class="gm-w" x="40.9" y="0.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="10.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-h gm-h4" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-h gm-h3" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-h gm-h2" x="40.9" y="20.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="30.9" width="8.2" height="8.2" /><rect class="gm-h gm-h1" x="40.9" y="30.9" width="8.2" height="8.2" />
+            <rect class="gm-w" x="0.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-w" x="10.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-w" x="20.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-w" x="30.9" y="40.9" width="8.2" height="8.2" /><rect class="gm-h gm-h0" x="40.9" y="40.9" width="8.2" height="8.2" />
+          </svg>
+        </div>
+        <span class="st">rep-hook loop (<code>gmark.css</code>, static on reduced motion)</span>
+      </div>
+      <div class="cell">
+        <div style="padding:14px;background:var(--s1);border:1px solid var(--line);display:inline-flex;align-items:center;gap:14px">
+          <img src="../logo/gravva-mark-mono.svg" width="44" height="44" alt="Gravva monochrome mark" style="display:block">
+          <img src="../logo/app-icon-512.png" width="44" height="44" alt="Gravva 512px app icon" style="display:block;border-radius:10px">
+        </div>
+        <span class="st">mono mark + 512px app icon</span>
+      </div>
+      <div class="cell" style="width:100%">
+        <div style="padding:14px;background:var(--s1);border:1px solid var(--line);display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+          <img src="../logo/gravva-lockup.svg" height="36" alt="Gravva horizontal lockup" style="display:block">
+          <img src="../logo/gravva-wordmark.svg" height="24" alt="GRAVVA dot-matrix wordmark" style="display:block">
+        </div>
+        <span class="st">lockup (<code>logo/gravva-lockup.svg</code>) and wordmark (<code>logo/gravva-wordmark.svg</code>)</span>
+      </div>
+    </div>
+
+    <div class="sub">Minimum sizes and clear space</div>
+    <div class="states">
+      <div class="cell"><div style="padding:8px;border:1px dashed var(--line);display:inline-flex"><img src="../logo/gravva-mark.svg" width="16" height="16" alt="16px mark"></div><span class="st">16px min (favicon / inline)</span></div>
+      <div class="cell"><div style="padding:12px;border:1px dashed var(--line);display:inline-flex"><img src="../logo/gravva-mark.svg" width="24" height="24" alt="24px mark"></div><span class="st">24px min (UI / header)</span></div>
+      <div class="cell"><div style="padding:12px;border:1px dashed var(--line);display:inline-flex"><img src="../logo/adaptive-fg.svg" width="54" height="54" alt="Adaptive icon safe zone"></div><span class="st">adaptive-fg (66% safe zone)</span></div>
+    </div>
+
+    <div class="sub">Do and do not</div>
+    <ul style="font-size:var(--text-small);color:var(--ts);padding-left:18px;line-height:1.6">
+      <li><b>Do</b> keep clear space of at least 1 cell (20% of mark width) on all four sides.</li>
+      <li><b>Do</b> render with <code>shape-rendering="crispEdges"</code> and respect <code>prefers-reduced-motion: reduce</code> (static lit hook).</li>
+      <li><b>Do not</b> colour the hook with <code>--pop</code> or a literal hex outside theme tokens; the hook reads <code>--ac</code>.</li>
+      <li><b>Do not</b> drop the mark below 16px (24px for standard UI) or apply blur, drop-shadow, or dithering.</li>
+    </ul>
+  </div>
+  <aside class="why"><b>Decisions</b>
+    <p>The 5-cell hook (bottom-right, up, then left along the crossbar) lights sequentially like a set filling up. <code>gmark-once</code> plays on splash/login; <code>gmark-loop</code> doubles as the app loader; reduced motion holds all 5 cells lit.</p>
+    <p style="margin-top:8px">Files in <code>logo/</code>: <code>gravva-mark.svg</code>, <code>gravva-mark-mono.svg</code>, <code>gravva-wordmark.svg</code>, <code>gravva-lockup.svg</code>, <code>adaptive-fg.svg</code>, <code>app-icon-512.png</code>, <code>gmark.css</code>.</p>
+  </aside></div>
+</section>
+
+<section class="doc" id="icons">
+  <h2>Iconography</h2>
+  <p class="lead">165 literal, HUD-compatible SVG symbols (<code>gi-&lt;name&gt;</code>) on a 24x24 grid using <code>currentColor</code> and <code>var(--ac)</code> only. Shared anatomical silhouette across Body and Muscles. Switch theme or skin in the header above to verify.</p>
+  <div id="ico-filters" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px"></div>
+  <div id="ico-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px"></div>
+  <p class="note">Source of truth: <code>icons/gravva-icons.svg</code> (combined sprite), <code>icons/svg/&lt;name&gt;.svg</code> (individual files), <code>icons/hero/*.svg</code> (6 standalone hero graphs), and <code>icons/index.json</code>. Regenerate with <code>npm run build:icons</code>.</p>
+</section>
+
+<section class="doc" id="screens">
+  <h2>Composed screens</h2>
+  <p class="lead">Three 360x640 screens built only from the kit. Follow the switchers.</p>
+  <div class="phones">
+
+  <div><p class="phone-cap">1. Workout log. Thumb zone: primary action low, sets are the largest targets.</p>
+    <div class="ds-scope phone">
+      <div class="phone__hd"><span class="ds-headline">Pull day A</span><span class="ds-num ds-num--md">32:10</span></div>
+      <div class="phone__body ds-fade-y">
+        <div class="ds-bar ds-bar--pop" style="margin-bottom:14px"><i style="--v:42"></i></div>
+        <div class="ds-card" style="margin-bottom:10px"><div class="ds-card__head"><span class="ds-title">Weighted Pull-up</span><span class="ds-small">target 8</span></div>
+          <div class="ds-sets"><button class="ds-set is-done">8<span class="ds-set__w">12.5</span></button><button class="ds-set is-done">8<span class="ds-set__w">12.5</span></button><button class="ds-set">8<span class="ds-set__w">12.5</span></button><button class="ds-set">8<span class="ds-set__w">12.5</span></button><button class="ds-set" disabled>8<span class="ds-set__w">12.5</span></button></div>
+          <div class="ds-small">Last time 3 x 7. PR at 14 kg.</div></div>
+        <div class="ds-card" style="margin-bottom:10px"><div class="ds-card__head"><span class="ds-title">Ring Row</span><span class="ds-small">target 10</span></div>
+          <div class="ds-sets"><button class="ds-set">10</button><button class="ds-set">10</button><button class="ds-set">10</button></div></div>
+        <div class="ds-card ds-card--dashed">Next: Archer Pull-up</div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center">
+        <span class="ds-ring-wrap"><span class="ds-ring" style="--size:48px;--v:60"></span><span class="ds-num" style="font-size:var(--text-body)">54</span></span>
+        <button class="ds-btn ds-btn--primary" style="flex:1">Finish</button></div>
+    </div></div>
+
+  <div><p class="phone-cap">2. Stats. One hero, status first, all metrics have the same four slots.</p>
+    <div class="ds-scope phone">
+      <div class="phone__hd"><span class="ds-headline">Stats</span><span class="ds-chip is-on">12W</span></div>
+      <div class="phone__body ds-fade-y">
+        <div class="ds-status" style="margin-bottom:10px"><div><span class="ds-label">Span</span><b>12W</b></div><div><span class="ds-label">Sets</span><b>198</b></div><div><span class="ds-label">P:P</span><b>0.64</b></div></div>
+        <div class="ds-seg ds-seg--scroll" style="margin-bottom:10px"><div class="ds-fade-x"><button class="ds-seg__opt is-on">Overview</button><button class="ds-seg__opt">Strength</button><button class="ds-seg__opt">Skills</button><button class="ds-seg__opt">Body</button><button class="ds-seg__opt">Volume</button></div></div>
+        <div class="ds-card-group">
+        <button class="ds-metric ds-metric--hero"><span class="ds-metric__head"><span class="ds-metric__label">Pull-up e1RM</span><span class="ds-metric__delta is-up">&#9650; 2.4%</span></span><span class="ds-metric__value ds-num">106.7<small>kg</small></span><span class="ds-metric__viz"><span class="ds-spark ds-spark--tall" data-spark="5,5,6,6,6,7,7,8,8,9,10,11"></span></span><span class="ds-metric__foot"><span>12 wks</span><span>best 108.0</span></span></button>
+        <div class="ds-grid2">
+          <button class="ds-metric"><span class="ds-metric__head"><span class="ds-metric__label">Volume</span></span><span class="ds-metric__value ds-num ds-num--lg">4.1<small>t</small></span><span class="ds-metric__delta is-down">&#9660; 6%</span></button>
+          <button class="ds-metric"><span class="ds-metric__head"><span class="ds-metric__label">Sessions</span></span><span class="ds-metric__value ds-num ds-num--lg">41</span><span class="ds-metric__delta is-flat">= 0</span></button>
+        </div>
+        <div class="ds-card"><div class="ds-card__head"><span class="ds-label">Training days</span></div><div class="ds-heat" id="heat2"></div></div>
+        <div class="ds-card"><div class="ds-card__head"><span class="ds-label">Push / pull</span><span class="ds-small">62 / 38</span></div><div class="ds-balance is-off"><i style="--v:62"></i></div></div>
+        <div class="ds-card"><div class="ds-card__head"><span class="ds-label">Sets per muscle</span></div><div class="ds-gbars" id="gbars2"></div></div>
+        </div>
+      </div>
+      <nav class="ds-nav"><button class="ds-nav__item"><span class="ds-nav__icon">&#9632;</span><span class="ds-nav__label">Workout</span></button><button class="ds-nav__item"><span class="ds-nav__icon">&#9776;</span><span class="ds-nav__label">Plans</span></button><button class="ds-nav__item"><span class="ds-nav__icon">&#9700;</span><span class="ds-nav__label">History</span></button><button class="ds-nav__item is-on"><span class="ds-nav__icon">&#9650;</span><span class="ds-nav__label">Stats</span></button></nav>
+    </div></div>
+
+  <div><p class="phone-cap">3. Wizard. Targets by chip, numbers by stepper, one primary, direction-aware step motion.</p>
+    <div class="ds-scope phone">
+      <div class="phone__hd"><span class="ds-headline">New program</span><span class="ds-small">2 / 4</span></div>
+      <div class="phone__body ds-fade-y" id="wiz" style="padding-bottom:150px">
+        <div class="ds-bar" style="margin-bottom:16px"><i style="--v:50"></i></div>
+        <div class="ds-step">
+        <div class="ds-label" style="margin-bottom:8px">Targets</div>
+        <div class="ds-chips" style="margin-bottom:16px"><button class="ds-chip is-on">Back</button><button class="ds-chip is-on">Biceps</button><button class="ds-chip">Core</button><button class="ds-chip">Shoulders</button><button class="ds-chip">Legs</button></div>
+        <div class="ds-label" style="margin-bottom:8px">Skill</div>
+        <div class="ds-chips" style="margin-bottom:16px"><button class="ds-chip is-on">Front lever</button><button class="ds-chip">Planche</button><button class="ds-chip">Muscle-up</button><button class="ds-chip" disabled>Handstand</button></div>
+        <div class="ds-card" style="margin-bottom:10px"><div class="ds-card__head"><span class="ds-label">Days per week</span></div><div class="ds-stepper" style="display:flex;justify-content:center"><button class="ds-stepper__btn">&minus;</button><span class="ds-stepper__val ds-num">4</span><button class="ds-stepper__btn">+</button></div></div>
+        <div class="ds-card"><div class="ds-card__head"><span class="ds-label">Preview</span><span class="ds-small">why: back + biceps = 2 pull days</span></div><div class="ds-gbars" id="gbars3"></div></div>
+        </div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 14px;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px">
+        <button class="ds-btn ds-btn--primary">Next</button><button class="ds-btn ds-btn--ghost ds-btn--block">Back</button></div>
+    </div></div>
+  </div>
+  <div class="split" style="margin-top:20px"><div></div><aside class="why"><b>Decisions</b><p>All three screens use only <code>ds-*</code> classes and tokens. The one screen-specific style is the position of the footer bar. If a screen needs more, the kit is missing a component.</p></aside></div>
+</section>
+
+<section class="doc" id="audit">
+  <h2>Contrast audit</h2>
+  <p class="lead">Live, computed from the rendered tokens of the current skin, for all six themes. Failures are shown, not hidden.</p>
+  <div id="audit-out"></div>
+  <p class="note">Gating pairs need 4.5:1 (text) or 3:1 (graphics). Informational: <code>--tm</code> (decoration only by rule) and hairline-vs-ground. Node version of the same audit: <code>node scripts/contrast.mjs</code> (raw tokens, Terminal).</p>
+</section>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const THEMES = [['tokyo-night','Tokyo Night'],['gruvbox','Gruvbox'],['osaka-jade','Osaka Jade'],['tsukuyomi','Tsukuyomi'],['jet-grind-radio','Jet Grind Radio'],['flexoki-light','Flexoki Light']];
+
+/* colour helpers: resolve any CSS colour (incl. color-mix) via canvas */
+const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); cv.canvas.width = cv.canvas.height = 1;
+function rgbOf(css) { cv.clearRect(0,0,1,1); cv.fillStyle = '#000'; cv.fillStyle = css; cv.fillRect(0,0,1,1); const d = cv.getImageData(0,0,1,1).data; return [d[0], d[1], d[2]]; }
+const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
+function tok(name) { probe.style.background = `var(--${name})`; probe.style.color = ''; return rgbOf(getComputedStyle(probe).backgroundColor); }
+const lin = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
+const Lum = ([r,g,b]) => .2126*lin(r) + .7152*lin(g) + .0722*lin(b);
+const ratio = (a, b) => { const [x,y] = [Lum(a), Lum(b)].sort((p,q) => q-p); return (x+.05)/(y+.05); };
+const hex = ([r,g,b]) => '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+
+/* swatches */
+const NEUTRAL = [['bg','ground'],['s1','sunk'],['s2','surface'],['s3','raised'],['line','hairline'],['tp','ink'],['ts','ink secondary'],['tm','ink muted']];
+const ACCENT = [['pop','action'],['popd','action deep'],['popl','action light'],['pop-text','ink on action','pop'],['ac','chrome'],['acd','chrome deep'],['acl','chrome light'],['ac-text','ink on chrome','ac'],['ok','success'],['ok-text','ink on success','ok'],['err','danger'],['edit','edit'],['star','medal']];
+function swatches() {
+  const mk = (list, el) => { el.innerHTML = list.map(([n, d, on]) => {
+    const c = tok(n), against = on ? tok(on) : tok('bg'), r = ratio(c, against);
+    const isSurface = ['s1','s2','s3','popd','acd','okd','editd','line'].includes(n);
+    let b;
+    if (n === 'bg') b = '<span class="gr-b">ground</span>'; else if (isSurface) b = '<span class="gr-b">surface</span>';
+    else if (n === 'tm') b = r >= 4.5 ? '<span class="ok-b">AA</span>' : '<span class="gr-b">decoration only</span>';
+    else b = r >= 4.5 ? '<span class="ok-b">AA text</span>' : r >= 3 ? '<span class="gr-b">graphic only</span>' : '<span class="no-b">FAIL</span>';
+    const onc = Lum(c) > .4 ? 'black' : 'white';
+    return `<div class="sw"><div class="sw__c" style="--c:var(--${n});--on:${onc}">${n}</div><div class="sw__m"><b>${d}</b><br>${hex(c)}<br>${r.toFixed(2)}:1 vs ${on || 'bg'} ${b}</div></div>`; }).join(''); };
+  mk(NEUTRAL, $('#sw-neutral')); mk(ACCENT, $('#sw-accent'));
+}
+
+/* audit across all themes, current skin */
+const PAIRS = [['tp','bg',4.5,1],['tp','s2',4.5,1],['ts','bg',4.5,1],['ts','s1',4.5,1],['ts','s2',4.5,1],['ts','s3',4.5,1],['tm','bg',4.5,0],['tm','s1',4.5,0],['pop','bg',4.5,1],['ac','bg',4.5,1],['ok','bg',4.5,1],['err','bg',4.5,1],['edit','bg',4.5,1],['star','bg',4.5,1],['pop-text','pop',4.5,1],['ac-text','ac',4.5,1],['bg','err',4.5,1],['pop','popd',4.5,1],['ac','s3',3,1],['line','bg',1.5,0]];
+function audit() {
+  const cur = root.dataset.theme, rows = []; let fails = [];
+  const res = THEMES.map(([id]) => { root.dataset.theme = id; return [id, PAIRS.map(([f,b,min,gate]) => { const r = ratio(tok(f), tok(b)); return { f, b, min, gate, r, ok: r >= min }; })]; });
+  root.dataset.theme = cur;
+  let h = `<div class="au"><table><thead><tr><th>pair (min)</th>${THEMES.map(t => `<th>${t[1]}</th>`).join('')}</tr></thead><tbody>`;
+  PAIRS.forEach(([f,b,min,gate], i) => { h += `<tr><td>${f} on ${b} (${min})${gate ? '' : ' *'}</td>` + res.map(([id, rs]) => { const x = rs[i]; if (!x.ok) fails.push(`${id}: ${f} on ${b} ${x.r.toFixed(2)}${gate ? '' : ' (info)'}`); return `<td class="${x.ok ? '' : gate ? 'f' : 'i'}">${x.r.toFixed(2)}${x.ok ? '' : gate ? ' FAIL' : ' info'}</td>`; }).join('') + '</tr>'; });
+  h += `</tbody></table></div><p class="note">* informational. Skin shown: <b>${root.dataset.style}</b>. ${fails.filter(x=>!x.includes('(info)')).length} gating failures in this skin.</p>`;
+  $('#audit-out').innerHTML = h; window.__auditFails = fails;
+}
+
+/* controls */
+function setTheme(id) { root.dataset.theme = id; $$('#themes .ds-chip').forEach(b => { const on = b.dataset.t === id; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); refresh(); }
+function setStyle(s) { root.dataset.style = s; $$('#skin .ds-seg__opt').forEach(b => { const on = b.dataset.style === s; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); refresh(); }
+function refresh() { requestAnimationFrame(() => { swatches(); audit(); durs(); history.replaceState(null, '', `#theme=${root.dataset.theme}&style=${root.dataset.style}&type=${root.dataset.type || ''}&motion=${root.dataset.motion || ''}&density=${root.dataset.density || ''}`); }); }
+$('#themes').innerHTML = THEMES.map(([id, l]) => { const p = document.createElement('i'); return `<button class="ds-chip" data-t="${id}" aria-pressed="false"><i class="dot" style="--c:${id}"></i>${l}</button>`; }).join('');
+$$('#themes .ds-chip').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+$$('#skin .ds-seg__opt').forEach(b => b.onclick = () => setStyle(b.dataset.style));
+function setAxis(axis, v) { v ? root.setAttribute('data-' + axis, v) : root.removeAttribute('data-' + axis); $$(`#axis-${axis} .ds-seg__opt`).forEach(b => { const on = b.dataset.v === (v || ''); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); refresh(); }
+['type', 'motion', 'density'].forEach(a => $$(`#axis-${a} .ds-seg__opt`).forEach(b => b.onclick = () => setAxis(a, b.dataset.v)));
+/* theme dot colours: read pop of each theme */
+(function dots() { const cur = root.dataset.theme; $$('#themes .dot').forEach(d => { root.dataset.theme = d.style.getPropertyValue('--c').trim(); d.dataset.c = hex(tok('pop')); }); root.dataset.theme = cur; $$('#themes .dot').forEach(d => d.style.setProperty('--c', d.dataset.c)); })();
+
+/* sparklines, heat, gbars, spacing */
+$$('[data-spark]').forEach(el => el.innerHTML = el.dataset.spark.split(',').map(n => `<i style="--l:${n}"></i>`).join(''));
+function heat(el, seed) { let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647; let h = '<div class="ds-heat__days" aria-hidden="true"><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span><span>S</span></div><div class="ds-heat__grid" role="img" aria-label="12 week training heat grid">';
+  for (let w = 0; w < 12; w++) for (let d = 0; d < 7; d++) { const last = w === 11, fut = last && d > 3; const v = Math.floor(rnd() * 5 * (d === 6 ? .4 : 1)); h += `<span class="ds-heat__c${fut ? ' is-future' : ''}${last && d === 3 ? ' is-today' : ''}" data-l="${fut ? 0 : v}"></span>`; }
+  el.innerHTML = h + '</div>'; }
+heat($('#heat'), 7); heat($('#heat2'), 11);
+function gbars(el, rows) { el.innerHTML = rows.map(([l, n, hero, gap]) => `<div class="ds-gbar${hero ? ' is-hero' : ''}${gap ? ' is-gap' : ''}"><span class="ds-gbar__label">${l}</span><span class="ds-gbar__cells" role="img" aria-label="${l} ${n} of 10">${Array.from({length:10}, (_, i) => `<i${i < n ? ' class="on"' : ''}></i>`).join('')}</span><span class="ds-gbar__v">${n * 3}</span></div>`).join(''); }
+gbars($('#gbars'), [['Back', 9, 1], ['Biceps', 7], ['Chest', 5], ['Core', 4], ['Legs', 0, 0, 1]]);
+gbars($('#gbars2'), [['Back', 9, 1], ['Chest', 6], ['Shoulders', 5], ['Core', 3], ['Legs', 0, 0, 1]]);
+gbars($('#gbars3'), [['Pull', 8, 1], ['Push', 4], ['Core', 3]]);
+$('#space-demo').innerHTML = [2,4,6,8,10,12,14,16,18,20,24].map(n => `<div class="sp"><span>--space-${n}</span><i style="width:${n*4}px"></i><span>${n}px</span></div>`).join('');
+
+/* motion demos */
+const CURVES = [['ease-ui (personality)', 'var(--ease-ui)'], ['ease-out', 'var(--ease-out)'], ['in-out', 'var(--ease-in-out)'], ['drawer', 'var(--ease-drawer)'], ['spring snappy', 'var(--ease-spring-snappy)'], ['spring soft', 'var(--ease-spring-soft)'], ['spring bouncy (celebrations)', 'var(--ease-spring-bouncy)'], ['bold (celebrations only)', 'var(--ease-bold)'], ['linear (never)', 'linear']];
+$('#lanes').innerHTML = CURVES.map(([n, c]) => `<div class="lane" style="--c:${c}"><i></i><span class="lane__n">${n}</span></div>`).join('');
+const runDist = () => `${($('#lanes').clientWidth - 28) / 1.1}px`; // the spare tenth is for overshoot
+$('#play').onclick = () => { $$('.lane').forEach(l => { l.style.setProperty('--run', runDist()); l.classList.remove('go'); void l.offsetWidth; requestAnimationFrame(() => l.classList.add('go')); }); setTimeout(() => $$('.lane').forEach(l => l.classList.remove('go')), 1400); };
+function durs() { const cs = getComputedStyle(root); const row = ([n, k]) => { probe.style.transitionDuration = `var(--dur-${k})`; const v = Math.round(parseFloat(getComputedStyle(probe).transitionDuration) * 1000); return `<div class="dur"><span style="width:96px">${n}</span><i style="width:${v/500*50}%"></i><span>${v}ms</span></div>`; }; $('#durs').innerHTML = [['tick','tick'],['press in','press'],['press out','press-out'],['segment fade','fast'],['wizard step','step'],['sheet in','enter'],['sheet out','exit'],['page','page'],['celebrate','slow']].map(row).join(''); } durs();
+const mq = matchMedia('(prefers-reduced-motion: reduce)'); const rmUpd = () => $('#rm').textContent = mq.matches ? 'Your system requests reduced motion: transforms are off, opacity fades only (120ms linear).' : 'Your system allows motion. With prefers-reduced-motion: reduce, press scale, sheet slides, list rises and the wavy bar are disabled and only opacity fades remain.'; rmUpd(); mq.onchange = rmUpd;
+
+/* sheet / modal / toast */
+const sh = $('#sheet'), sc = $('#scrim'), md = $('#modal');
+const open = el => { sc.classList.add('is-open'); el.classList.add('is-open'); }, close = () => { sc.classList.remove('is-open'); sh.classList.remove('is-open'); md.classList.remove('is-open'); };
+$('#open-sheet').onclick = () => open(sh); $('#open-modal').onclick = () => open(md); sc.onclick = close; $$('[data-close]').forEach(b => b.onclick = close);
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+$('#show-toast').onclick = () => { const t = document.createElement('div'); t.className = 'ds-toast'; t.innerHTML = 'Set logged <button class="ds-toast__act">Undo</button>'; $('#toasts').appendChild(t); setTimeout(() => t.classList.add('is-leaving'), 1800); setTimeout(() => t.remove(), 2050); };
+
+/* init from hash */
+const hp = new URLSearchParams(location.hash.slice(1));
+['type','motion','density'].forEach(a => hp.get(a) && setAxis(a, hp.get(a)));
+setStyle(['terminal','material'].includes(hp.get('style')) ? hp.get('style') : 'terminal'); setTheme(THEMES.some(t => t[0] === hp.get('theme')) ? hp.get('theme') : 'tokyo-night');
+document.fonts && document.fonts.ready.then(refresh);
+</script>
+<script src="../js/core.js"></script>
+<script src="../js/sheet-drag.js"></script>
+<script src="../js/swipe.js"></script>
+<script src="../js/toggle.js"></script>
+<script src="../js/tab-indicator.js"></script>
+<script src="../js/long-press.js"></script>
+<script src="../js/hold-confirm.js"></script>
+<script src="../js/pull-refresh.js"></script>
+<script src="../js/reorder.js"></script>
+<script src="../js/popover.js"></script>
+<script src="../js/scroll-header.js"></script>
+<script src="../js/view-morph.js"></script>
+<script src="../js/wheel-dial.js"></script>
+<script src="../js/button-progress.js"></script>
+<script src="../js/origin-menu.js"></script>
+<script src="../js/search-expand.js"></script>
+<script src="../js/liquid-fill.js"></script>
+<script>
+// Each docs/recipes/<name>.js registers one live demo.
+window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
+  const card = document.createElement('article');
+  card.className = 'rx'; card.id = 'rx-' + id;
+  card.innerHTML = `<div class="sub">${title}</div><div class="demo rx__stage">${html}</div><p class="ds-small"><b>${rule}</b></p><p class="ds-small">${hint}</p>`;
+  document.getElementById('recipes').appendChild(card);
+  init(card.querySelector('.rx__stage'));
+};
+</script>
+<script src="recipes/sheet-drag.js"></script>
+<script src="recipes/swipe.js"></script>
+<script src="recipes/toggle.js"></script>
+<script src="recipes/tab-indicator.js"></script>
+<script src="recipes/long-press.js"></script>
+<script src="recipes/hold-confirm.js"></script>
+<script src="recipes/pull-refresh.js"></script>
+<script src="recipes/reorder.js"></script>
+<script src="recipes/popover.js"></script>
+<script src="recipes/scroll-header.js"></script>
+<script src="recipes/view-morph.js"></script>
+<script src="recipes/wheel-dial.js"></script>
+<script src="recipes/button-progress.js"></script>
+<script src="recipes/origin-menu.js"></script>
+<script src="recipes/search-expand.js"></script>
+<script src="recipes/liquid-fill.js"></script>
+<script>
+// Craft: a running clock proves the figures do not jitter.
+(() => { const o = document.getElementById('craft-num'), t0 = performance.now();
+  setInterval(() => { const t = (performance.now() - t0) / 1000; o.textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${(t % 60).toFixed(1).padStart(4, '0')}`; }, 100); })();
+</script>
+<script src="../brand/volpe.js"></script>
+<link rel="stylesheet" href="../brand/volpe.css">
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  $('brand-top').innerHTML=VOLPE.byline('MANTO',{ds:true});
+  $('b-word').innerHTML=VOLPE.wordmark('ds-volpe')+'<p>'+VOLPE.wordmark('ds-volpe','md')+'</p><p>'+VOLPE.wordmark('ds-volpe','sm')+'</p>';
+  $('b-mono').innerHTML=VOLPE.monogram('ds-volpe')+' '+VOLPE.monogram('ds-volpe','md')+' '+VOLPE.monogram('ds-volpe','sm');
+  $('b-tails').innerHTML=[1,3,5,9].map(n=>VOLPE.tails(n,'ds-volpe')).join('&nbsp;&nbsp;');
+  $('b-l1').innerHTML=VOLPE.byline('GRAVVA',{ds:true});
+  $('b-l2').innerHTML=VOLPE.byline('SP404 MANAGER',{ds:true,stack:true});
+  $('b-l3').innerHTML=VOLPE.byline('SERIGRAPH',{ds:true,lg:true});
+  $('b-l4').innerHTML=VOLPE.byline('MANTO',{ds:true,fire:true});
+  const fam=[['VOLPE','VOL-peh','the studio and ecosystem'],['MANTO','MAN-toh','design system'],['TANA','TAH-nah','apps platform: accounts, sync'],['CODA','KOH-dah','codebase, changelog, tracking'],['TRACCIA','TRAH-chah','logs, telemetry, data'],['FIUTO','FYOO-toh','AI integration']];
+  $('b-family').innerHTML=fam.map(f=>'<div class="demo">'+VOLPE.byline(f[0],{ds:true})+'<p class="ds-small">'+f[1]+' | '+f[2]+'</p></div>').join('');
+})();
+</script>
+<script src="../icons/manifest.js"></script>
+<script>
+(function renderIconsDoc() {
+  if (!window.GRAVVA_ICONS || !window.GRAVVA_SPRITE) return;
+  const host = document.createElement('div');
+  host.innerHTML = window.GRAVVA_SPRITE;
+  document.body.appendChild(host.firstElementChild);
+
+  const list = window.GRAVVA_ICONS;
+  const groups = ['All', ...new Set(list.map(i => i.group))];
+  let cur = 'All';
+  const fEl = document.getElementById('ico-filters');
+  const gEl = document.getElementById('ico-grid');
+
+  function draw() {
+    fEl.innerHTML = groups.map(g => {
+      const n = g === 'All' ? list.length : list.filter(i => i.group === g).length;
+      return `<button class="ds-chip${g === cur ? ' is-on' : ''}" data-g="${g}">${g} (${n})</button>`;
+    }).join('');
+    fEl.querySelectorAll('button').forEach(b => { b.onclick = () => { cur = b.dataset.g; draw(); }; });
+
+    const items = cur === 'All' ? list : list.filter(i => i.group === cur);
+    gEl.innerHTML = items.map(i => `
+      <div style="border:1px solid var(--line);background:var(--s1);padding:10px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;font-family:var(--font-ui);font-size:11px">
+          <b style="color:var(--tp)">${i.name}</b><span style="color:var(--ac)">${i.caption}</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-around;padding:6px 0;color:var(--tp)">
+          <svg class="ds-icon ds-icon--48" viewBox="0 0 24 24" aria-label="${i.name}"><use href="#gi-${i.name}" /></svg>
+          <svg class="ds-icon ds-icon--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#gi-${i.name}" /></svg>
+          <svg class="ds-icon ds-icon--16" viewBox="0 0 24 24" aria-hidden="true"><use href="#gi-${i.name}" /></svg>
+        </div>
+        <div style="font-size:11px;color:var(--ts);line-height:1.3">${i.metaphor}</div>
+      </div>
+    `).join('');
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

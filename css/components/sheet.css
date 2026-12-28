@@ -1,0 +1,27 @@
+/* sheet.css: bottom sheet and top-anchored modal. 250ms in, 180ms out. No number inputs inside. */
+.ds-scrim { position: absolute; inset: 0; background: color-mix(in oklab, black var(--opacity-scrim), transparent); opacity: 0; pointer-events: none;
+  transition: opacity var(--dur-exit) var(--ease-ui); z-index: var(--z-scrim); }
+.ds-scrim.is-open { opacity: 1; pointer-events: auto; transition-duration: var(--dur-enter); }
+
+.ds-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: var(--z-sheet);
+  background: var(--glass); backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate)); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate));
+  border-top: var(--border-hairline) solid var(--glass-line); border-radius: var(--r-lg) var(--r-lg) 0 0;
+  padding: var(--space-24) var(--space-20) calc(var(--space-24) + env(safe-area-inset-bottom));
+  transform: translateY(100%); box-shadow: none; visibility: hidden;
+  transition: transform var(--dur-exit) var(--ease-drawer), box-shadow var(--dur-exit) var(--ease-drawer), visibility 0s linear var(--dur-exit);
+}
+.ds-sheet.is-open { transform: none; visibility: visible; box-shadow: var(--shadow-float); transition-duration: var(--dur-enter), var(--dur-enter), 0s; transition-delay: 0s; }
+.ds-sheet__handle { display: none; width: var(--size-handle-w); height: var(--size-handle-h); margin: calc(var(--space-12) * -1) auto var(--space-14); background: var(--line); border-radius: var(--r-full); }
+.ds-sheet__title { font: var(--weight-title) var(--text-title)/1.25 var(--font-ui); margin-bottom: var(--space-14); }
+.ds-sheet__actions { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-16); }
+
+/* Modal: for the rare keyboard case (names, notes). Anchored to the TOP half so the Android keyboard never hides it. */
+.ds-modal { position: absolute; left: var(--space-16); right: var(--space-16); top: var(--space-16); z-index: var(--z-sheet);
+  background: var(--s2); border: var(--border-hairline) solid var(--line); border-radius: var(--r-lg); padding: var(--space-16);
+  box-shadow: var(--shadow-float); opacity: 0; transform: translateY(-8px); pointer-events: none;
+  transition: opacity var(--dur-exit) var(--ease-ui), transform var(--dur-exit) var(--ease-ui); }
+.ds-modal.is-open { opacity: 1; transform: none; pointer-events: auto; transition-duration: var(--dur-enter); }
+.ds-field { width: 100%; min-height: var(--size-field); padding: 0 var(--space-12); background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm);
+  color: var(--tp); font-size: var(--text-field); }
+.ds-field:focus-visible { outline: 0; border-color: var(--ac); }
