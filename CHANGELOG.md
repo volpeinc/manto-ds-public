@@ -2,6 +2,10 @@
 
 Generated from docs/changelog.js.
 
+## 0.7.0, 2026-12-28
+
+- Breaking: The rounded style is now called studio. data-style="material" still shows it; rename it in apps, and rename any --m3-* variable to --studio-*.
+
 ## 0.6.0, 2026-12-28
 
 - Better: The rounded style is subtly rounded everywhere: switches, chips, avatars and bars lose their pill shapes, and no box stays square.

@@ -14,7 +14,7 @@
 .ds-chip:disabled { color: var(--tm); border-style: dashed; transform: none; }
 .ds-chips { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 
-/* Status pip: 6px square (Terminal) / circle (Material) via --r-pip. Always paired with text. */
+/* Status pip: 6px square (Terminal) / circle (Studio) via --r-pip. Always paired with text. */
 .ds-pip { display: inline-block; width: var(--size-pip); height: var(--size-pip); background: var(--ts); border-radius: var(--r-pip, 0); flex: none; }
 .ds-pip--ok { background: var(--ok); } .ds-pip--warn { background: var(--edit); }
 .ds-pip--err { background: var(--err); } .ds-pip--live { background: var(--pop); }

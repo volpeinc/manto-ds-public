@@ -23,7 +23,7 @@
    "a11y": "native button, 44px min, aria-disabled mirrors disabled",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "One Action Colour: one primary per screen"
   },
@@ -45,7 +45,7 @@
    "a11y": "aria-pressed on toggle chips, hit area expanded to 44px",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Forty Four"
   },
@@ -66,7 +66,7 @@
    "a11y": "role=tablist/tab or radiogroup, arrow keys move",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Scroll, Never Shrink beyond four options"
   },
@@ -86,7 +86,7 @@
    "a11y": "landmark only when it is a region",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Flat Log"
   },
@@ -107,7 +107,7 @@
    "a11y": "button when tappable, value and unit in one text run",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Numbers Are Heavy"
   },
@@ -128,7 +128,7 @@
    "a11y": "role=dialog, aria-modal, Escape closes, focus returns to trigger",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "No Keyboard In Sheets"
   },
@@ -148,7 +148,7 @@
    "a11y": "nav landmark, aria-current=page on the active item",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Five destinations max, colour change only on switch"
   },
@@ -169,7 +169,7 @@
    "a11y": "swipe action has a non-gesture equivalent",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Long-Press Edits"
   },
@@ -194,7 +194,7 @@
    "a11y": "role=progressbar with value, or text twin",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Colour Is Never Alone"
   },
@@ -212,7 +212,7 @@
    "a11y": "role=img with a summary label",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Five discrete steps, never continuous opacity"
   },
@@ -234,7 +234,7 @@
    "a11y": "role=img with value in the label",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Data-Only Decoration"
   },
@@ -254,7 +254,7 @@
    "a11y": "role=status, action reachable for the full dwell",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Exit Faster"
   },
@@ -272,7 +272,7 @@
    "a11y": "two native buttons around the value, 44px min",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "No Keyboard In Sheets"
   },
@@ -291,7 +291,7 @@
    "a11y": "aria-pressed, done differs by shape",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Shared Silhouette",
    "domain": "training"
@@ -312,7 +312,7 @@
    "a11y": "the mark is role=img with label VOLPE; the name is real text",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "D-002: always '<element> by VOLPE'"
   },
@@ -332,7 +332,7 @@
    "a11y": "header landmark, nav with aria-label, aria-current, slash opens search",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "One Frame: built by MANTO.shell from data"
   },
@@ -351,7 +351,7 @@
    "a11y": "footer landmark, version button with dialog popup, live status",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "One Frame: one line, version from the changelog"
   },
@@ -368,7 +368,7 @@
    "a11y": "native modal dialog, Escape and backdrop close, labelled",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Release notes live behind the version tag"
   },
@@ -387,7 +387,7 @@
    "a11y": "dots are buttons with aria-label per page, Back and Next are 44px native buttons, the last-page Next is labelled Close",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Carousel Control"
   },
@@ -414,7 +414,7 @@
    "a11y": "real table with th scope, sort is a native button with aria-sort, selection is native checkboxes with aria-selected on the row",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "A sticky-headed table with numbers right under their header and units after the value; under 600px each row becomes a card with its label beside each value."
   },
@@ -433,7 +433,7 @@
    "a11y": "one row with its actions as native buttons; the lead glyph is decorative",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "One row anatomy for lists: lead, title over meta, trail and actions; on a phone the meta drops in the dense variant and the actions stay in the thumb zone."
   },
@@ -464,7 +464,7 @@
    "a11y": "status is text with a pip, a filter is aria-pressed, the remove control is its own 44px button labelled with the value",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Chips carry a job with a tone: status and filter, a removable input, an action or a count; on a phone the remove control keeps its 44px target."
   },
@@ -482,7 +482,7 @@
    "a11y": "each bar row reads as label then value; colour is never the only cue",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "A bar list with label, bar and value per row, series coloured in a fixed order; on a phone the labels truncate before the bars shrink."
   },
@@ -500,7 +500,7 @@
    "a11y": "role img with a label that states the trend in words",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "A one-line sparkline in the first series colour, drawn with a non-scaling stroke, the same on a phone and on desktop."
   },
@@ -517,7 +517,7 @@
    "a11y": "linked to its control by aria-describedby, glyph plus words",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "One line under its field on a phone and a desktop."
   },
@@ -537,7 +537,7 @@
    "a11y": "role=status, role=alert for errors, glyph plus words",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Action wraps under the text on a phone, sits at the end on a desktop."
   },
@@ -559,7 +559,7 @@
    "a11y": "polite live region, errors are alerts and stay, timers pause on hover and focus",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Full width at the bottom on a phone, a column bottom right from 600px; three at most."
   },
@@ -577,7 +577,7 @@
    "a11y": "role=status or alert",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Wraps to two lines on a phone, one centred line on a desktop."
   },
@@ -593,7 +593,7 @@
    "a11y": "plain visible text",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "One truncated line on a phone and a desktop."
   },
@@ -612,7 +612,7 @@
    "a11y": "role=status with a loading label",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Still shapes at the size of the content on any width, no shimmer."
   },
@@ -628,7 +628,7 @@
    "a11y": "heading, sentence and one action",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Centred block with its action in thumb reach on a phone."
   },
@@ -647,7 +647,7 @@
    "a11y": "native form, submit on Enter, first invalid field focused",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Fields stack on a phone with the primary on top of the actions; from 600px rows pair up and actions align right."
   },
@@ -667,7 +667,7 @@
    "a11y": "wrapping label or fieldset with legend, error linked by aria-describedby",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Label above the control on a phone and on a desktop, checked on blur and then on every input."
   },
@@ -689,7 +689,7 @@
    "a11y": "native input, select, textarea with a label",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Full width and 16px text so a phone never zooms; 44px tall for touch, 32px for a fine pointer."
   },
@@ -709,7 +709,7 @@
    "a11y": "unit is visible text inside the field label",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "The unit stays inside the box on a phone, with a decimal keyboard."
   },
@@ -728,7 +728,7 @@
    "a11y": "type=search, labelled clear button, Escape clears",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Full width on a phone with a search key; the clear button keeps a 44px hit area."
   },
@@ -744,7 +744,7 @@
    "a11y": "fieldset with legend, From and To labels, order enforced by min and max",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "The two native date pickers stack on a phone and sit side by side from 600px."
   },
@@ -766,7 +766,7 @@
    "a11y": "native checkbox or radio inside its label, radios in a fieldset",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "The whole row is the target, 44px on a phone."
   },
@@ -786,7 +786,7 @@
    "a11y": "role=switch (.ds-toggle) named by the row text",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Text left, switch right, 44px row on a phone and a desktop."
   },
@@ -805,7 +805,7 @@
    "a11y": "native range, aria-valuetext carries the unit",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Value beside the track; a phone drags horizontally without scrolling the page sideways."
   },
@@ -825,7 +825,7 @@
    "a11y": "h1 for the title, actions are native buttons in one group, primary is the only ds-btn--primary",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Title, facts and one primary action: on a phone the primary takes the thumb zone full width at the top of the actions, on desktop it sits last in one row."
   },
@@ -843,7 +843,7 @@
    "a11y": "heading text in the title, one optional action button with a visible label",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "A section's label and at most one action on one line; on a phone the action stays at the right edge, never wrapping under the label."
   },
@@ -862,7 +862,7 @@
    "a11y": "plain text and native buttons; the foot is a region of the card, not a link",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "The card's head names the object and the foot holds its quiet actions behind a hairline; on a phone the foot wraps its actions to the next line rather than squeezing them."
   },
@@ -884,7 +884,7 @@
    "a11y": "each figure is one text unit: value then label; delta colour is paired with its sign",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Three to five figures on one hairline band: two columns on a phone, one row of equal figures when the container is wide."
   },
@@ -904,7 +904,7 @@
    "a11y": "native buttons with aria-current on the current one; a group labelled by its purpose",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "A quieter second level under the primary tabs, as text with a hairline underline, never a second pill; on a phone it scrolls sideways inside its own box only."
   },
@@ -923,7 +923,7 @@
    "a11y": "search is a native search field with a label, chips are toggle buttons with aria-pressed",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "A filter bar sits flush on top of its list with no gap; on a phone the search takes the full first line and the chips wrap beneath it."
   },
@@ -943,7 +943,7 @@
    "a11y": "each tile is a native button with its label as text; the icon is decorative",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "A grid of large icon tiles: three across on a phone, as many as fit on desktop."
   },
@@ -965,7 +965,7 @@
    "a11y": "focus-visible ring uses --border-focus, disabled suppresses overlay and pointer events, hover gated to fine pointers",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "One translucent currentColor state overlay (8% hover, 12% pressed/selected, 16% dragged) on any surface; on a phone hover is gated off and pressed/selected feedback stays crisp."
   },
@@ -981,7 +981,7 @@
    "a11y": "native kbd element, no motion, decorative hints paired with visible controls",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Keycap for visible shortcuts with zero animation; on a phone every shortcut stays reachable from a button."
   },
@@ -998,7 +998,7 @@
    "a11y": "native dialog with aria-labelledby, opens on ?, Escape closes and returns focus, no animation",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Centred shortcut dialog on desktop triggered by ? or a button; on a phone it becomes a bottom sheet."
   },
@@ -1020,7 +1020,7 @@
    "a11y": "role=listbox aria-multiselectable=true, role=option aria-selected, Shift+click range, Ctrl+A, Escape, Delete, live count",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Multi-select list with inline bulk bar on wide containers; on a phone long press enters selection mode and the bulk bar docks at the bottom."
   },
@@ -1039,7 +1039,7 @@
    "a11y": "native dialog with showModal, labelled, Escape closes, focus returns",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Bottom sheet on a phone (top sheet if it holds a text field), centred dialog or right drawer from 600px."
   },
@@ -1060,7 +1060,7 @@
    "a11y": "popover with role=menu, arrows, Home, End, Escape",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Action sheet on a phone, popover at the trigger from 600px."
   },
@@ -1077,7 +1077,7 @@
    "a11y": "role=tooltip via aria-describedby, control keeps its own name",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Never shown on touch; a phone relies on visible labels."
   },
@@ -1095,7 +1095,7 @@
    "a11y": "combobox with listbox, / or Ctrl+K, arrows and Enter",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Full screen search on a phone, palette near the top from 600px."
   },
@@ -1112,7 +1112,7 @@
    "a11y": "labelled button opening the account menu",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "The account menu is an action sheet on a phone and a popover on a desktop."
   },
@@ -1129,7 +1129,7 @@
    "a11y": "native form with autocomplete username and current-password",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Full width on a phone, a narrow centred card on a desktop."
   },
@@ -1149,7 +1149,7 @@
    "a11y": "no semantics of its own, use landmarks",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Width decides layout, pointer decides control size; one column on a phone"
   },
@@ -1168,7 +1168,7 @@
    "a11y": "progress element or role progressbar with a label",
    "skins": [
     "terminal",
-    "material"
+    "studio"
    ],
    "rule": "Say what is progressing; full width on a phone"
   }

@@ -9,12 +9,12 @@ Independent HTML attributes on the root element. A screen is written once from `
 | Attribute | Chooses | Values | Default |
 |---|---|---|---|
 | `data-theme` | palette (27 role tokens) | tokyo-night, gruvbox, osaka-jade, tsukuyomi, jet-grind-radio, flexoki-light | tokyo-night |
-| `data-style` | skin: corners, depth, surfaces | terminal, material | material (anything unknown) |
+| `data-style` | skin: corners, depth, surfaces | terminal, studio | studio (anything unknown) |
 | `data-type` | font preset (display, ui, read, num) | mono, flex, soft, editorial | the skin's preset |
 | `data-motion` | motion personality | crisp, expressive, soft, calm | the skin's personality |
 | `data-density` | space scale | compact (.85), regular, comfortable (1.15) | regular |
 
-Skins carry defaults: terminal = mono + crisp, material = flex + expressive. An explicit `data-type` or `data-motion` wins. `data-theme`, `data-type`, `data-motion` and `data-density` may re-scope on any element (previews nest); `data-style` is a root attribute only.
+Skins carry defaults: terminal = mono + crisp, studio = flex + expressive. An explicit `data-type` or `data-motion` wins. `data-theme`, `data-type`, `data-motion` and `data-density` may re-scope on any element (previews nest); `data-style` is a root attribute only.
 
 ## 2. Layers
 
@@ -27,7 +27,7 @@ fonts/               GENERATED self-hosted woff2 + fonts.css (scripts/fetch-font
 css/base.css icons.css          foundation
 css/components/*.css            one file per component, skin-agnostic, tokens only
 css/patterns/*.css              composed structures (text, calendar, chart, changelog, routine, menu): planned
-css/skins/{terminal,material}.css   the ONLY place skins differ
+css/skins/{terminal,studio}.css   the ONLY place skins differ
 css/motion.css                  press, entrances, reduced motion
 components.json      registry: class, variants, states, a11y, skins, governing rule
 scripts/             build-tokens, build-icons, fetch-fonts, lint, check-manifest, contrast
@@ -63,7 +63,7 @@ Each rule has a name so a review can cite it ("breaks Flat Log").
 - **Layout Classes.** compact < 600, medium 600 to 839, expanded >= 840 (`--layout-*`). Design at 360 first.
 
 ### Surfaces and shape
-- **Flat Log.** Terminal and Material: if it does not float (sheet, toast, rest bar) it has no shadow or blur. Depth is the tone ladder `--s1` to `--s3`.
+- **Flat Log.** Terminal and Studio: if it does not float (sheet, toast, rest bar) it has no shadow or blur. Depth is the tone ladder `--s1` to `--s3`.
 - **Shared Silhouette.** Size, padding and hit area are identical in all skins. A component that needs another layout per skin is badly designed. Skin differences live in `css/skins/` only (lint).
 - **No Mixed Corners.** Corners come from `--r`, `--r-sm`, `--r-lg`, `--r-xl`, `--r-full`; never a literal.
 - **Data-Only Decoration.** A graphic that carries no value or action does not ship.

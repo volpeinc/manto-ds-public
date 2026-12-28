@@ -1,6 +1,9 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.7.0', date: '2026-12-28', items: [
+      { type: 'breaking', text: 'The rounded style is now called studio. data-style="material" still shows it; rename it in apps, and rename any --m3-* variable to --studio-*.' },
+    ] },
     { version: '0.6.0', date: '2026-12-28', items: [
       { type: 'better', text: 'The rounded style is subtly rounded everywhere: switches, chips, avatars and bars lose their pill shapes, and no box stays square.' },
     ] },

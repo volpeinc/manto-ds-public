@@ -5,7 +5,7 @@
 
 ```html
 <!doctype html>
-<html lang="en" data-theme="tokyo-night" data-style="material">
+<html lang="en" data-theme="tokyo-night" data-style="studio">
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <link rel="stylesheet" href="css/index.css">
@@ -21,7 +21,7 @@
 | Attribute | Values |
 |---|---|
 | `data-theme` | tokyo-night (default), gruvbox, osaka-jade, tsukuyomi, jet-grind-radio, flexoki-light |
-| `data-style` | terminal, material (default) |
+| `data-style` | terminal, studio (default) |
 | `data-type` | mono, flex, soft, editorial |
 | `data-motion` | crisp, expressive, soft, calm |
 | `data-density` | compact, regular (default), comfortable |

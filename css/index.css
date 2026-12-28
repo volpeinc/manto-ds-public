@@ -46,7 +46,7 @@
 @import url("components/tooltip.css") layer(ds.components);
 @import url("components/user-menu.css") layer(ds.components);
 @import url("skins/terminal.css") layer(ds.skins);
-@import url("skins/material.css") layer(ds.skins);
+@import url("skins/studio.css") layer(ds.skins);
 @import url("motion.css") layer(ds.motion);
 @import url("recipes/sheet-drag.css") layer(ds.patterns);
 @import url("recipes/swipe.css") layer(ds.patterns);

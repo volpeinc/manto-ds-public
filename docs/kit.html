@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- The bench: every part and screen, at desktop and phone width side by side. Works from file://. -->
-<html lang="en" data-theme="tokyo-night" data-style="material">
+<html lang="en" data-theme="tokyo-night" data-style="studio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -46,7 +46,7 @@
 <script src="sections/manifest.js"></script>
 <script>
   const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.hash.slice(1));
-  const state = { s: q.get('s') || MANTO_KIT.sections[0][0], view: q.get('view') || 'both', style: q.get('style') || 'material', theme: q.get('theme') || 'tokyo-night' };
+  const state = { s: q.get('s') || MANTO_KIT.sections[0][0], view: q.get('view') || 'both', style: q.get('style') || 'studio', theme: q.get('theme') || 'tokyo-night' };
   const opt = (v, t) => new Option(t, v);
   MANTO_KIT.sections.forEach(([id, t]) => $('section').add(opt(id, t)));
   ['tokyo-night', 'gruvbox', 'osaka-jade', 'tsukuyomi', 'jet-grind-radio', 'flexoki-light'].forEach((t) => $('theme').add(opt(t, t)));
@@ -55,7 +55,7 @@
     b.onclick = () => { state[key] = v; draw(); }; $(host).append(b);
   });
   chips('views', 'view', ['both', 'desktop', 'phone']);
-  chips('skins', 'style', ['material', 'terminal']);
+  chips('skins', 'style', ['studio', 'terminal']);
   let shown = '';
   function draw() {
     document.documentElement.dataset.theme = state.theme; document.documentElement.dataset.style = state.style;

@@ -370,7 +370,7 @@
   --shadow-float:  0 1px 2px rgba(0, 0, 0, .45), 0 4px 8px rgba(0, 0, 0, .35), 0 8px 16px rgba(0, 0, 0, .3);
 }
 
-/* Skin: Material 3 Expressive. Active whenever data-style is not terminal. */
+/* Skin: Studio. Active whenever data-style is not terminal. */
 :root:not([data-style="terminal"]) {
   --r:             8px;
   --r-sm:          6px;
@@ -379,22 +379,22 @@
   --r-full:        999px;
   --type-default:  flex;
   --motion-default: expressive;
-  --m3-primary-container: color-mix(in oklab, var(--bg), var(--pop) 26%);
-  --m3-on-primary-container: color-mix(in oklab, var(--tp), var(--pop) 30%);
-  --m3-secondary-container: color-mix(in oklab, var(--bg), var(--ac) 22%);
-  --m3-on-secondary-container: color-mix(in oklab, var(--tp), var(--ac) 24%);
-  --m3-sc:         color-mix(in oklab, color-mix(in oklab, var(--bg), var(--tp) 7%), var(--pop) 3%);
-  --m3-sc-high:    color-mix(in oklab, color-mix(in oklab, var(--bg), var(--tp) 10%), var(--pop) 4%);
-  --m3-sc-highest: color-mix(in oklab, color-mix(in oklab, var(--bg), var(--tp) 14%), var(--pop) 5%);
-  --m3-outline-variant: color-mix(in srgb, var(--tp) 16%, transparent);
+  --studio-primary-container: color-mix(in oklab, var(--bg), var(--pop) 26%);
+  --studio-on-primary-container: color-mix(in oklab, var(--tp), var(--pop) 30%);
+  --studio-secondary-container: color-mix(in oklab, var(--bg), var(--ac) 22%);
+  --studio-on-secondary-container: color-mix(in oklab, var(--tp), var(--ac) 24%);
+  --studio-sc:     color-mix(in oklab, color-mix(in oklab, var(--bg), var(--tp) 7%), var(--pop) 3%);
+  --studio-sc-high: color-mix(in oklab, color-mix(in oklab, var(--bg), var(--tp) 10%), var(--pop) 4%);
+  --studio-sc-highest: color-mix(in oklab, color-mix(in oklab, var(--bg), var(--tp) 14%), var(--pop) 5%);
+  --studio-outline-variant: color-mix(in srgb, var(--tp) 16%, transparent);
 }
 /* Tonal remap: --s1..--s3 and --line step along the derived ladder. Reads resolved values, no cycle. */
 :root:not([data-style="terminal"]) body {
-  --s1:            var(--m3-sc);
-  --s2:            var(--m3-sc-high);
-  --s3:            var(--m3-sc-highest);
-  --line:          var(--m3-outline-variant);
-  --glass:         var(--m3-sc);
+  --s1:            var(--studio-sc);
+  --s2:            var(--studio-sc-high);
+  --s3:            var(--studio-sc-highest);
+  --line:          var(--studio-outline-variant);
+  --glass:         var(--studio-sc);
   --glass-line:    transparent;
   --shadow-card:   none;
   --shadow-float:  0 1px 3px rgba(0, 0, 0, .3), 0 4px 8px 3px rgba(0, 0, 0, .15);
@@ -461,7 +461,7 @@
   --ease-ui:       var(--ease-out);
   --press-scale:   .97;
 }
-/* expressive: Material: springy, shape morphs */
+/* expressive: Studio: springy, shape morphs */
 :root:not([data-style="terminal"]):not([data-motion]),
 :root[data-motion="expressive"],
 [data-motion="expressive"] {

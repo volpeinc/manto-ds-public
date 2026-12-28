@@ -18,7 +18,7 @@
 .ds-balance::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--tp); }
 .ds-balance.is-off > i { background: var(--edit); }
 
-/* Ring: conic sweep with a hole. Terminal = square hole (padding mask), Material = round hole (skins.css) */
+/* Ring: conic sweep with a hole. Terminal = square hole (padding mask), Studio = round hole (skins.css) */
 .ds-ring-wrap { position: relative; display: inline-grid; place-items: center; }
 .ds-ring-wrap > * { grid-area: 1 / 1; }
 .ds-ring { --size: var(--size-ring); --stroke: var(--size-ring-stroke); width: var(--size); height: var(--size); padding: var(--stroke);
