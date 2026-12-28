@@ -1,6 +1,10 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.9.1', date: '2026-12-28', items: [
+      { type: 'fixed', text: 'The jump rail ticks are visible.' },
+      { type: 'new', text: 'An interaction check clicks and types through the parts that only exist once used.' },
+    ] },
     { version: '0.9.0', date: '2026-12-28', items: [
       { type: 'new', text: 'Long-form text, a wrapping table and list row, an inline term, a disclosure section, a file picker, diagrams and a chapter jump rail.' },
       { type: 'new', text: 'A reading header: a screen title with its actions folded behind More.' },

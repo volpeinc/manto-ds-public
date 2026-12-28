@@ -2,6 +2,11 @@
 
 Generated from docs/changelog.js.
 
+## 0.9.1, 2026-12-28
+
+- Fixed: The jump rail ticks are visible.
+- New: An interaction check clicks and types through the parts that only exist once used.
+
 ## 0.9.0, 2026-12-28
 
 - New: Long-form text, a wrapping table and list row, an inline term, a disclosure section, a file picker, diagrams and a chapter jump rail.

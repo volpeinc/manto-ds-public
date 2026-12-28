@@ -41,9 +41,9 @@
   width: var(--space-group);
   height: var(--border-strong);
   border-radius: var(--r-xs, 0);
-  background: var(--line);
+  background: var(--tm);
   transform-origin: right center;
-  transform: scaleX(0.25);
+  transform: scaleX(0.5);
   transition: transform var(--dur-fast) var(--ease-ui), background-color var(--dur-fast) var(--ease-ui);
 }
 
