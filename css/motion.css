@@ -33,10 +33,3 @@
   .ds-bar--wavy > i { animation: none !important; }
   .ds-cursor::after { animation: none; }
 }
-
-/* Reactive Shows Itself (D-023): whatever responds to a pointer gets the accent outline on hover.
-   Wheel dials are the exception, their selection is shown by weight. */
-@media (hover: hover) and (pointer: fine) {
-  :where(button:not(:disabled), a[href], summary, select, input, textarea, [role="button"], [role="tab"], [role="switch"], [role="menuitem"], .ds-swipe__content, .ds-rowitem):where(:not(.ds-wheeldial *)):hover { outline: var(--border-focus) solid var(--ac); outline-offset: 0; }
-  :where(.ds-tab, .ds-seg__opt, .ds-nav__item, .ds-swipe__content, .ds-swipe__act, .ds-morph__head, .ds-actions__item, .ds-omenu__item, .ds-popover__item, .ds-rowitem):hover { outline-offset: calc(var(--border-focus) * -1); }
-}

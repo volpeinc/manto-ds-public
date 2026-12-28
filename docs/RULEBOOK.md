@@ -56,7 +56,6 @@ Each rule has a name so a review can cite it ("breaks Flat Log").
 - **Scroll, Never Shrink.** A segmented bar with more than four options scrolls horizontally.
 - **Forty Four.** Every hit target is 44px or more (`--size-hit`), whatever the density.
 - **Long-Press Edits.** Tap commits, long-press edits; guard the click that follows a long-press.
-- **Reactive Shows Itself (D-023).** Whatever responds to a pointer gets the `--ac` outline on hover (`css/motion.css`). Wheel dials are the exception: the current value is bolder.
 - **Hover Is Optional.** `:hover` only inside `@media (hover: hover) and (pointer: fine)`. Enforced by lint.
 - **Layout Classes.** compact < 600, medium 600 to 839, expanded >= 840 (`--layout-*`). Design at 360 first.
 
