@@ -1,0 +1,26 @@
+/* settings-list.css: grouped settings rows. One closed box per group; rows are split by a 1px gap, never by a rule.
+   A row is a button when it opens something (value, chevron) or a plain row when it holds a switch.
+   The action sheet at the bottom reuses .ds-dialog (dialog.css) for the box and only styles its items. */
+.ds-settings-group { display: flex; flex-direction: column; gap: var(--space-control); min-width: 0; }
+.ds-settings__title { font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ts); }
+.ds-settings { display: flex; flex-direction: column; gap: var(--border-hairline); background: var(--line); border: var(--border-hairline) solid var(--line); border-radius: var(--r); overflow: hidden; }
+.ds-settings__row { display: flex; align-items: center; gap: var(--space-related); width: 100%; min-height: var(--size-row); padding: var(--space-12) var(--space-16); background: var(--s1); color: var(--tp); text-align: left; font: var(--weight-regular) var(--text-body)/1.3 var(--font-ui); }
+button.ds-settings__row { border: 0; border-radius: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button.ds-settings__row:active, button.ds-settings__row.is-pressed { background: var(--s2); }
+button.ds-settings__row:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-settings__row:disabled, .ds-settings__row.is-disabled { color: var(--tm); }
+.ds-settings__label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ds-settings__value { max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ts); font-size: var(--text-small); text-align: right; }
+.ds-settings__chevron { flex: none; width: var(--size-icon-sm); height: var(--size-icon-sm); background: var(--ts); clip-path: polygon(26% 10%, 80% 50%, 26% 90%, 16% 80%, 62% 50%, 16% 20%); }
+@media (hover: hover) and (pointer: fine) { button.ds-settings__row:hover { background: var(--s2); } }
+
+/* Action sheet: a .ds-dialog that rises from the bottom on a phone and centres on a desktop. Items are full-width
+   boxes at touch size; the cancel button sits in the dialog's actions, as in every other dialog. */
+.ds-actionsheet .ds-dialog__body { gap: var(--space-control); }
+.ds-actionsheet__item { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-related); width: 100%; min-height: var(--size-ctl); padding: 0 var(--space-16); background: var(--s1); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-title) var(--text-body)/1 var(--font-ui); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ds-actionsheet__item:active, .ds-actionsheet__item.is-pressed { background: var(--s2); }
+.ds-actionsheet__item:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: var(--space-2); }
+.ds-actionsheet__item--danger { color: var(--err); }
+.ds-actionsheet__item:disabled { color: var(--tm); cursor: default; }
+@media (hover: hover) and (pointer: fine) { .ds-actionsheet__item:hover { background: var(--s2); } }
+@media (prefers-reduced-motion: reduce) { .ds-settings__row, .ds-actionsheet__item { transition: none; } }

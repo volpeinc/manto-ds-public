@@ -1496,6 +1496,218 @@
         "studio"
       ],
       "rule": "Edge chapter-tick scrub rail with title bubble and 44px touch target width; supports pointer scrubbing on phone and hover/arrows on desktop."
+    },
+    {
+      "id": "calendar",
+      "class": "ds-cal",
+      "file": "css/components/calendar.css",
+      "kind": "input",
+      "variants": [
+        "week"
+      ],
+      "states": [
+        "default",
+        "outside",
+        "today",
+        "selected",
+        "marked",
+        "disabled",
+        "focus"
+      ],
+      "a11y": "role=grid with roving tabindex, Arrow/Home/End/PageUp/PageDown/T keys, aria-current=date, aria-selected, instant keyboard moves",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Month grid, week strip and date picker with 44px touch cells; on a phone the day agenda stacks below the grid via ds-split."
+    },
+    {
+      "id": "agenda",
+      "class": "ds-agenda",
+      "file": "css/components/calendar.css",
+      "kind": "display",
+      "variants": [],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "a11y": "closed list with tabular times and empty state, paired with MANTO.calendar selection",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Day schedule list paired with the calendar; sits in the aside on wide screens and stacks below on a phone."
+    },
+    {
+      "id": "line-chart",
+      "class": "ds-linechart",
+      "file": "css/components/line-chart.css",
+      "kind": "chart",
+      "variants": [
+        "tall"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "a11y": "svg hidden from readers, the same numbers in a visually hidden table; series differ by dash, marker and colour",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Words are HTML around an SVG sized to its box; on a phone the legend wraps and only the end labels need room."
+    },
+    {
+      "id": "checklist",
+      "class": "ds-checklist",
+      "file": "css/components/routine.css",
+      "kind": "input",
+      "variants": [],
+      "states": [
+        "unchecked",
+        "checked"
+      ],
+      "a11y": "fieldset of native checkboxes with a live count; done rows are struck through",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Whole rows are the target on a phone and a desktop."
+    },
+    {
+      "id": "steps",
+      "class": "ds-steps",
+      "file": "css/components/routine.css",
+      "kind": "navigation",
+      "variants": [],
+      "states": [
+        "done",
+        "current",
+        "next"
+      ],
+      "a11y": "ordered list with aria-current=step, done shown by a check",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Wrap in .ds-steps-box; on a phone only the current step shows its name."
+    },
+    {
+      "id": "countdown",
+      "class": "ds-timer",
+      "file": "css/components/routine.css",
+      "kind": "feedback",
+      "variants": [],
+      "states": [
+        "idle",
+        "running",
+        "paused",
+        "done"
+      ],
+      "a11y": "role=timer, progressbar, end announced in a status region, native buttons",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "The time is centred and large with its buttons below on a phone and a desktop."
+    },
+    {
+      "id": "streak",
+      "class": "ds-streak",
+      "file": "css/components/routine.css",
+      "kind": "data",
+      "variants": [],
+      "states": [
+        "done",
+        "missed",
+        "today"
+      ],
+      "a11y": "each day is named in hidden text; done has a check, today a strong outline",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Seven days to a row on a phone and a desktop."
+    },
+    {
+      "id": "settings-list",
+      "class": "ds-settings",
+      "file": "css/components/settings-list.css",
+      "kind": "part",
+      "variants": [
+        "group title (.ds-settings__title)",
+        "switch row (plain div)",
+        "value and chevron row (button)"
+      ],
+      "states": [
+        "default",
+        "pressed (button)",
+        "hover (fine pointer)",
+        "focus-visible (button)",
+        "disabled"
+      ],
+      "a11y": "A switch row names its toggle with aria-labelledby. A button row is one control with its value read in the name; the chevron is aria-hidden.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One closed box per group; rows split by a 1px gap, never by a rule. Rows are at least the row size; the value truncates, the label wraps."
+    },
+    {
+      "id": "settings-chevron",
+      "class": "ds-settings__chevron",
+      "file": "css/components/settings-list.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "Decorative; aria-hidden.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A chevron drawn with clip-path in the secondary text colour, so it needs no border and no icon font."
+    },
+    {
+      "id": "actionsheet",
+      "class": "ds-actionsheet",
+      "file": "css/components/settings-list.css",
+      "kind": "modifier",
+      "variants": [
+        "danger item (ds-actionsheet__item--danger)"
+      ],
+      "states": [
+        "item default",
+        "item pressed",
+        "item focus-visible",
+        "item disabled"
+      ],
+      "a11y": "A native dialog (role dialog, aria-labelledby the title). Open with MANTO.dialog; Escape and the cancel button close it and return focus to the trigger.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A .ds-dialog that rises from the bottom on a phone and centres on a desktop. Items are full-width boxes at touch size; cancel is in the dialog actions."
+    },
+    {
+      "id": "callout",
+      "class": "ds-callout",
+      "file": "css/components/callout.css",
+      "kind": "part",
+      "variants": [
+        "warn (ds-callout--warn)",
+        "err (ds-callout--err)"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "A section with a heading; the tone is also carried by the words of the title.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A boxed block for long text: a title and a reading-width body with paragraphs. Four borders, no side bars, no rules."
     }
   ],
   "recipes": [

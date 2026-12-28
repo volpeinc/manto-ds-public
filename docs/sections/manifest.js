@@ -1,6 +1,6 @@
 // What the bench shows, in order. scripts: js/<name>.js loaded before a section.
 window.MANTO_KIT = {
-  scripts: ['core', 'app-shell', 'sheet-drag', 'swipe', 'toggle', 'tab-indicator', 'long-press', 'popover', 'forms', 'feedback', 'overlays', 'keys', 'data', 'stepper', 'place', 'term', 'jump-rail', 'keep-selected'],
+  scripts: ['core', 'app-shell', 'sheet-drag', 'swipe', 'toggle', 'tab-indicator', 'long-press', 'popover', 'forms', 'feedback', 'overlays', 'keys', 'data', 'stepper', 'place', 'term', 'jump-rail', 'keep-selected', 'calendar', 'line-chart', 'routine'],
   sections: [
     ['layout', 'Layout and composition'],
     ['furniture', 'Page furniture'],
@@ -16,6 +16,9 @@ window.MANTO_KIT = {
     ['field-a', 'Long-form text and wrapping rows'],
     ['field-b', 'Terms, disclosure and files'],
     ['field-c', 'Diagrams and jump rail'],
+    ['pat-cal', 'Calendar'],
+    ['pat-chart', 'Line chart and routine'],
+    ['pat-menus', 'Settings, action sheet, callout'],
     ['screen-home', 'Screen: home', '../template/screens/home.html'],
     ['screen-log', 'Screen: log', '../template/screens/log.html'],
     ['screen-list-detail', 'Screen: list and detail', '../template/screens/list-detail.html'],
@@ -24,5 +27,7 @@ window.MANTO_KIT = {
     ['screen-workspace', 'Screen: workspace', '../template/screens/workspace.html'],
     ['screen-empty', 'Screen: empty and loading', '../template/screens/empty.html'],
     ['screen-signin', 'Screen: sign in', '../template/screens/signin.html'],
+    ['screen-calendar', 'Screen: calendar', '../template/screens/calendar.html'],
+    ['screen-onboarding', 'Screen: onboarding', '../template/screens/onboarding.html'],
   ],
 };

@@ -124,6 +124,8 @@ Shown live in the review page, section Craft.
 
 ## Geometry
 
+A month grid, a settings list and a day agenda are joined parts, like a list: their cells and rows sit closer than 8px on purpose.
+
 Stacked cards take their spacing from a container (`ds-card-group`, `ds-stack`), never from the card. Custom properties starting `--ds-` belong to MANTO. An app must not ship unlayered element or `*` resets: they beat every layered MANTO rule.
 
 An app screen never scrolls as a whole: header and footer stay, `main` scrolls (rule `page-scroll`). (measured, D-030)

@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- MANTO screen recipe: Calendar. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Calendar, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../css/components/calendar.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page">
+  <header class="ds-pagehead">
+    <div class="ds-pagehead__top">
+      <h1 class="ds-headline">Calendar</h1>
+    </div>
+    <div class="ds-pagehead__facts"><span id="cal-fact">2026-12-28</span><span>4 scheduled</span></div>
+    <div class="ds-seg" role="group" aria-label="Calendar view" id="cal-view">
+      <button class="ds-seg__opt is-on" type="button" data-view="month" aria-pressed="true">Month</button>
+      <button class="ds-seg__opt" type="button" data-view="week" aria-pressed="false">Week</button>
+    </div>
+  </header>
+  <div class="ds-split">
+    <section id="cal-grid" aria-label="Calendar"></section>
+    <aside id="cal-agenda" aria-label="Day agenda"></aside>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="../../js/calendar.js"></script>
+<script src="screen.js"></script>
+<script>
+const toast = MANTO.toasts();
+SCREEN({ current: 'home', context: 'Schedule', actions: [{ label: 'New session', primary: true, onClick: () => toast.push({ text: 'Session added' }) }] });
+const fact = document.getElementById('cal-fact');
+const cal = MANTO.calendar(document.getElementById('cal-grid'), {
+  today: '2026-12-28',
+  value: '2026-12-28',
+  agenda: document.getElementById('cal-agenda'),
+  events: {
+    '2026-12-26': [{ time: '09:30', title: 'Pull day B', meta: '46 min, rings' }],
+    '2026-12-28': [
+      { time: '08:00', title: 'Push day A', meta: '4 sets ring dips, pike push-ups' },
+      { time: '18:30', title: 'Mobility session', meta: '20 min shoulders and hips' },
+    ],
+    '2026-12-30': [{ time: '10:00', title: 'Legs and core', meta: 'Front squat, L-sit' }],
+  },
+  onSelect: (iso) => { fact.textContent = iso; },
+});
+const viewSeg = document.getElementById('cal-view');
+viewSeg.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-view]');
+  if (!btn) return;
+  viewSeg.querySelectorAll('[data-view]').forEach((b) => {
+    const on = b === btn;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  cal.setView(btn.dataset.view);
+});
+</script>
+</body>
+</html>

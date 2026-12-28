@@ -54,6 +54,11 @@
 @import url("components/file.css") layer(ds.components);
 @import url("components/diagram.css") layer(ds.components);
 @import url("components/jump-rail.css") layer(ds.components);
+@import url("components/calendar.css") layer(ds.components);
+@import url("components/line-chart.css") layer(ds.components);
+@import url("components/routine.css") layer(ds.components);
+@import url("components/settings-list.css") layer(ds.components);
+@import url("components/callout.css") layer(ds.components);
 @import url("components/values.css") layer(ds.components);
 @import url("skins/studio.css") layer(ds.skins);
 @import url("motion.css") layer(ds.motion);

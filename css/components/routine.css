@@ -1,0 +1,44 @@
+/* routine.css: the parts of a routine. Checklist, steps indicator, countdown timer, streak.
+   Done is told by shape or words as well as colour. */
+
+/* Checklist: one closed box, rows split by a 1px gap. The whole row is the target. */
+.ds-checklist { display: flex; flex-direction: column; gap: var(--space-control); min-width: 0; border: 0; }
+.ds-checklist__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-related); }
+.ds-checklist__count { color: var(--ts); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.ds-checklist__items { display: flex; flex-direction: column; gap: var(--border-hairline); background: var(--line); border: var(--border-hairline) solid var(--line); border-radius: var(--r); overflow: hidden; list-style: none; }
+.ds-checklist__item { display: flex; align-items: center; gap: var(--space-related); min-height: var(--size-row); padding: var(--space-control) var(--space-group); background: var(--s1); cursor: pointer; }
+.ds-checklist__text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ds-checklist__item:has(:checked) .ds-checklist__text { color: var(--ts); text-decoration: line-through; }
+
+/* Steps: numbered marks; a done one shows a check. Under 600px only the current step is named. */
+.ds-steps-box { container-type: inline-size; min-width: 0; }
+.ds-steps { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-control) var(--space-group); list-style: none; counter-reset: ds-steps; }
+.ds-steps__item { display: flex; align-items: center; gap: var(--space-inline); min-width: 0; color: var(--ts); font-size: var(--text-small); counter-increment: ds-steps; }
+.ds-steps__item::before { content: counter(ds-steps); display: inline-grid; place-content: center; flex: none; min-width: var(--size-icon); min-height: var(--size-icon); background: var(--s2); border: var(--border-hairline) solid var(--line-control); border-radius: var(--r-xs); font: var(--weight-title) var(--text-label)/1 var(--font-num); }
+.ds-steps__item.is-done::before { content: "\2713"; border-color: var(--ok); color: var(--ok); }
+.ds-steps__item[aria-current="step"] { color: var(--tp); font-weight: var(--weight-title); }
+.ds-steps__item[aria-current="step"]::before { content: counter(ds-steps); background: var(--pop); border-color: var(--pop); color: var(--pop-text); }
+.ds-steps__label { min-width: 0; overflow-wrap: anywhere; }
+@container (max-width: 599px) {
+  .ds-steps { column-gap: var(--space-control); }
+  .ds-steps__item:not([aria-current="step"]) .ds-steps__label { position: absolute; width: var(--border-hairline); height: var(--border-hairline); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ds-steps__item { position: relative; }
+}
+
+/* Countdown: the time is the hero, the bar drains under it. */
+.ds-timer { display: flex; flex-direction: column; align-items: center; gap: var(--space-related); min-width: 0; padding: var(--space-group); background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
+.ds-timer__time { font: var(--weight-display) var(--text-hero)/var(--leading-tight) var(--font-num); font-variant-numeric: tabular-nums; max-width: 100%; overflow-wrap: anywhere; }
+.ds-timer > .ds-bar { align-self: stretch; }
+.ds-timer__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-control); }
+.ds-timer.is-done { border-color: var(--ok); }
+.ds-timer.is-done .ds-timer__time { color: var(--ok); }
+
+/* Streak: the count in words, then one cell per day. Done has a check, today a strong outline. */
+.ds-streak { display: flex; flex-direction: column; gap: var(--space-related); min-width: 0; }
+.ds-streak__count { display: flex; align-items: baseline; gap: var(--space-inline); }
+.ds-streak__num { font: var(--weight-display) var(--text-display)/var(--leading-tight) var(--font-num); font-variant-numeric: tabular-nums; }
+.ds-streak__days { display: grid; grid-template-columns: repeat(7, minmax(0, var(--size-ctl))); gap: var(--space-control); list-style: none; }
+.ds-streak__day { position: relative; display: grid; place-content: center; aspect-ratio: 1; min-width: 0; background: var(--bg); border: var(--border-hairline) solid var(--line-control); border-radius: var(--r-xs); font: var(--weight-title) var(--text-small)/1 var(--font-ui); }
+.ds-streak__day.is-done { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+.ds-streak__day.is-done::before { content: "\2713"; }
+.ds-streak__day.is-today { border: var(--border-strong) solid var(--pop); }

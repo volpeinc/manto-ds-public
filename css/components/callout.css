@@ -1,0 +1,9 @@
+/* callout.css: a boxed block for long text: a title and a reading-width body. Four borders, no side bars.
+   Tone is the border colour and the title colour; the words carry the meaning too. */
+.ds-callout { display: flex; flex-direction: column; gap: var(--space-control); max-width: var(--layout-compact); min-width: 0; padding: var(--space-16); background: var(--s1); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
+.ds-callout__title { font: var(--weight-title) var(--text-title)/var(--leading-snug) var(--font-ui); }
+.ds-callout__body { display: flex; flex-direction: column; gap: var(--space-control); color: var(--ts); font: var(--weight-regular) var(--text-read)/var(--leading-read) var(--font-read); text-wrap: pretty; overflow-wrap: anywhere; }
+.ds-callout--warn { border-color: var(--edit); }
+.ds-callout--warn .ds-callout__title { color: var(--edit); }
+.ds-callout--err { border-color: var(--err); }
+.ds-callout--err .ds-callout__title { color: var(--err); }

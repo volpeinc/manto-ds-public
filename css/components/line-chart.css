@@ -1,0 +1,25 @@
+/* line-chart.css: MANTO.lineChart. The SVG draws only lines and marks, sized to its box in real pixels;
+   every word is HTML, so data-scale grows it inside the grid and never past it. Each series has its own
+   dash, marker and colour, so colour is never the only cue. */
+.ds-linechart { display: flex; flex-direction: column; gap: var(--space-related); min-width: 0; margin: 0; }
+.ds-linechart__title { font: var(--weight-title) var(--text-title)/var(--leading-snug) var(--font-ui); overflow-wrap: anywhere; }
+.ds-linechart__plot { display: grid; grid-template-columns: fit-content(30%) minmax(0, 1fr); gap: var(--space-inline) var(--space-control); min-width: 0; }
+.ds-linechart__y { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; text-align: right; }
+.ds-linechart__x { grid-column: 2; display: flex; justify-content: space-between; gap: var(--space-control); min-width: 0; }
+.ds-linechart__y > span, .ds-linechart__x > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ts); font: var(--weight-label) var(--text-label)/var(--leading-snug) var(--font-num); font-variant-numeric: tabular-nums; }
+.ds-linechart__svg { display: block; width: 100%; height: calc(var(--size-row) * 3); overflow: visible; }
+.ds-linechart--tall .ds-linechart__svg { height: calc(var(--size-row) * 5); }
+.ds-linechart__grid { stroke: var(--line); stroke-width: var(--border-hairline); }
+.ds-linechart__line { fill: none; stroke: currentColor; stroke-width: var(--border-strong); stroke-linejoin: round; }
+.ds-linechart__mark { fill: var(--bg); stroke: currentColor; stroke-width: var(--border-strong); }
+.ds-linechart__series { color: var(--ac); }
+.ds-linechart__series--1 { color: var(--ok); }
+.ds-linechart__series--2 { color: var(--edit); }
+.ds-linechart__series--3 { color: var(--err); }
+.ds-linechart__series--4 { color: var(--pop); }
+.ds-linechart__series--5 { color: var(--star); }
+.ds-linechart__legend { display: flex; flex-wrap: wrap; gap: var(--space-control) var(--space-group); list-style: none; min-width: 0; }
+.ds-linechart__key { display: flex; align-items: center; gap: var(--space-inline); min-width: 0; font-size: var(--text-small); overflow-wrap: anywhere; }
+.ds-linechart__swatch { flex: none; width: var(--space-32); height: var(--space-16); overflow: visible; }
+.ds-linechart [hidden] { display: none; }
+.ds-linechart__none { color: var(--ts); font-size: var(--text-small); }

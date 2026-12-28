@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- MANTO screen recipe: Onboarding. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Onboarding, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page ds-page--reading">
+  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">Set up</h1></div><div class="ds-pagehead__facts"><span class="ds-small">Step 1 of 3</span></div></header>
+  <div class="ds-bar" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" data-v="33"><i></i></div>
+  <section class="ds-callout"><h2 class="ds-callout__title">Your data stays on this device</h2>
+    <div class="ds-callout__body">
+      <p>Sessions, plans and notes are saved on this phone. Sync is optional and can be turned off at any time.</p>
+    </div>
+  </section>
+  <div class="ds-settings-group"><span class="ds-settings__title">Start with</span>
+    <div class="ds-settings">
+      <div class="ds-settings__row"><span class="ds-settings__label" id="ob-rest">Rest timer</span><button type="button" class="ds-toggle" aria-labelledby="ob-rest" aria-checked="true"></button></div>
+      <div class="ds-settings__row"><span class="ds-settings__label" id="ob-vib">Vibrate on finish</span><button type="button" class="ds-toggle" aria-labelledby="ob-vib"></button></div>
+      <button type="button" class="ds-settings__row" id="ob-units"><span class="ds-settings__label">Units</span><span class="ds-settings__value" id="ob-units-v">Kilograms</span><span class="ds-settings__chevron" aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="ds-cluster ds-cluster--between">
+    <button type="button" class="ds-btn ds-btn--ghost" id="ob-skip">Skip</button>
+    <button type="button" class="ds-btn ds-btn--primary" id="ob-next">Continue</button>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+SCREEN({ current: 'home' });
+const toast = MANTO.toasts();
+document.querySelectorAll('.ds-toggle').forEach((t) => MANTO.toggle(t));
+document.getElementById('ob-units').onclick = () => {
+  const v = document.getElementById('ob-units-v');
+  v.textContent = v.textContent === 'Kilograms' ? 'Pounds' : 'Kilograms';
+};
+document.getElementById('ob-skip').onclick = () => toast.push({ text: 'Setup skipped, change it in Settings' });
+document.getElementById('ob-next').onclick = () => toast.push({ text: 'Setup saved' });
+</script>
+</body>
+</html>

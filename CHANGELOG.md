@@ -2,6 +2,11 @@
 
 Generated from docs/changelog.js.
 
+## 0.12.0, 2026-12-28
+
+- New: Calendar with week strip and agenda, line chart, routine parts, settings list, action sheet, callout, and calendar and onboarding screens.
+- New: A palette generator: one hue to a theme that passes the contrast audit.
+
 ## 0.11.1, 2026-12-28
 
 - Fixed: Diagram labels no longer overflow their boxes at larger text sizes.

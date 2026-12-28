@@ -1,0 +1,279 @@
+/* calendar.css: month grid, week strip, day agenda and date picker.
+   Tokens only. Closed four-sided borders or none. No pills, no drawn scrollbars, no inline styles. */
+
+.ds-cal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+  min-width: 0;
+  padding: var(--space-group);
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+}
+
+.ds-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control);
+  min-width: 0;
+}
+
+.ds-cal__title {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--tp);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-cal__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-control);
+  flex: none;
+}
+
+.ds-cal__btn {
+  min-width: var(--size-ctl);
+  min-height: var(--size-ctl);
+  padding: 0 var(--space-control);
+  display: inline-grid;
+  place-items: center;
+  background: var(--s2);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: var(--weight-label);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-ui);
+}
+
+.ds-cal__btn:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-inline);
+}
+
+.ds-cal__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-inline);
+}
+
+.ds-cal__weekday {
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: var(--weight-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ts);
+}
+
+.ds-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-inline);
+}
+
+.ds-cal__day {
+  position: relative;
+  min-width: 0;
+  min-height: var(--size-ctl);
+  padding: var(--space-inline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline);
+  background: var(--bg);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-ui), background-color var(--dur-fast) var(--ease-ui);
+}
+
+.ds-cal__day:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: calc(var(--border-focus) * -1);
+}
+
+.ds-cal__day.is-outside {
+  background: transparent;
+  border-color: transparent;
+  color: var(--tm);
+}
+
+.ds-cal__day.is-today {
+  border-color: var(--ac);
+  color: var(--ac);
+  font-weight: var(--weight-display);
+}
+
+.ds-cal__day.is-selected {
+  background: var(--pop);
+  color: var(--pop-text);
+  border-color: var(--pop);
+  font-weight: var(--weight-display);
+}
+
+.ds-cal__day:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+.ds-cal__dow {
+  font-size: var(--text-label);
+  font-weight: var(--weight-label);
+  color: var(--ts);
+  text-transform: uppercase;
+}
+
+.ds-cal__day.is-selected .ds-cal__dow {
+  color: var(--pop-text);
+}
+
+.ds-cal__mark {
+  width: var(--size-pip);
+  height: var(--size-pip);
+  border-radius: 50%;
+  background: var(--ac);
+  flex: none;
+}
+
+.ds-cal__day.is-selected .ds-cal__mark {
+  background: var(--pop-text);
+}
+
+/* Day agenda: closed box whose rows are split by a 1px gap. */
+.ds-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+  min-width: 0;
+  padding: var(--space-group);
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+}
+
+.ds-agenda__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-control);
+}
+
+.ds-agenda__title {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--text-title);
+  font-weight: var(--weight-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--tp);
+}
+
+.ds-agenda__count {
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts);
+}
+
+.ds-agenda__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--border-hairline);
+  background: var(--line);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.ds-agenda__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-related);
+  min-height: var(--size-ctl);
+  padding: var(--space-control) var(--space-related);
+  background: var(--bg);
+}
+
+.ds-agenda__time {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: var(--weight-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--ac);
+  flex: none;
+}
+
+.ds-agenda__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inline);
+}
+
+.ds-agenda__label {
+  font-size: var(--text-body);
+  font-weight: var(--weight-title);
+  color: var(--tp);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-agenda__meta {
+  font-size: var(--text-small);
+  color: var(--ts);
+}
+
+.ds-agenda__empty {
+  padding: var(--space-group);
+  background: var(--bg);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: var(--text-small);
+  color: var(--ts);
+}
+
+/* Date picker field wrapper */
+.ds-datepicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+  min-width: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-cal__btn:hover,
+  .ds-cal__day:hover:not(:disabled):not(.is-selected) {
+    border-color: var(--ac);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-cal__btn,
+  .ds-cal__day {
+    transition: none;
+  }
+}

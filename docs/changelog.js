@@ -1,6 +1,10 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.12.0', date: '2026-12-28', items: [
+      { type: 'new', text: 'Calendar with week strip and agenda, line chart, routine parts, settings list, action sheet, callout, and calendar and onboarding screens.' },
+      { type: 'new', text: 'A palette generator: one hue to a theme that passes the contrast audit.' },
+    ] },
     { version: '0.11.1', date: '2026-12-28', items: [
       { type: 'fixed', text: 'Diagram labels no longer overflow their boxes at larger text sizes.' },
     ] },
