@@ -8,7 +8,7 @@
 .ds-appfoot__links { display: flex; flex-wrap: wrap; column-gap: var(--space-16); align-content: start; }
 .ds-appfoot__link { display: inline-flex; align-items: center; min-height: var(--size-hit); color: var(--ts); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
 .ds-appfoot__meta { font-variant-numeric: tabular-nums; }
-.ds-appfoot__meta .ds-volpe { height: var(--size-icon); }
+.ds-appfoot__meta .ds-volpe { font-size: var(--size-icon); } /* the brand sheet sizes this mark as 1em */
 @media (hover: hover) and (pointer: fine) { .ds-appfoot__link:hover { color: var(--tp); text-decoration: underline; } }
 @container (min-width: 600px) {
   .ds-appfoot__row { grid-template-columns: 2fr 2fr 1fr; align-items: start; }
