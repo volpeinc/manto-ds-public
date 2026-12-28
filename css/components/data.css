@@ -22,7 +22,7 @@
 @media (pointer: coarse) { .ds-table .ds-table__select input { width: var(--size-icon); height: var(--size-icon); } }
 
 /* Sort: a native button in the header. The arrow shows the direction; aria-sort says it to the reader. */
-.ds-table__sort { display: inline-flex; align-items: center; gap: var(--space-inline); min-height: var(--size-hit); padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.ds-table__sort { display: inline-flex; align-items: center; gap: var(--space-inline); min-height: var(--size-ctl); padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
 .ds-table__sort:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: var(--space-2); }
 .ds-table th[aria-sort="ascending"] .ds-table__sort::after { content: "▲"; font-size: var(--text-label); color: var(--ac); }
 .ds-table th[aria-sort="descending"] .ds-table__sort::after { content: "▼"; font-size: var(--text-label); color: var(--ac); }
