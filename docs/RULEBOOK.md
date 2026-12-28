@@ -122,7 +122,9 @@ Shown live in the review page, section Craft.
 
 **D-026.** Reduced motion drops travel but never state or finger-tracking transforms; hold times (`--dur-hold-*`) ignore `--motion-k`; no motion personality eases in; controls are not text-selectable.
 
-## Geometry (measured, D-030)
+## Geometry
+
+An app screen never scrolls as a whole: header and footer stay, `main` scrolls (rule `page-scroll`). (measured, D-030)
 
 Checked on the rendered page by `scripts/geometry-check.mjs` (every recipe, kit section and the review page, both skins, 1280 and 360px). `npm run check` fails on any finding.
 

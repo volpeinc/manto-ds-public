@@ -2,6 +2,10 @@
 
 Generated from docs/changelog.js.
 
+## 0.10.1, 2026-12-28
+
+- Fixed: App screens no longer scroll by a few pixels: the header and footer stay put and only the content scrolls.
+
 ## 0.10.0, 2026-12-28
 
 - New: Term chips, a fourth text size (xlarge), and header actions that stay visible when the rest fold.
