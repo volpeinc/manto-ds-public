@@ -103,7 +103,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 <body>
 <header class="top">
   <div class="top__in">
-    <div class="top__brand"><span id="brand-top"></span><span class="ds-small">design system v0.2.0 | review page | reference app: Gravva</span></div>
+    <header class="ds-appbar"><div class="ds-appbar__row"><span class="ds-appbar__brand" id="brand-top"></span><nav class="ds-appbar__nav" aria-label="Page"><a class="ds-appbar__link" href="#system" aria-current="page">System</a><a class="ds-appbar__link" href="#interactions">Interactions</a><a class="ds-appbar__link" href="#frame">Frame</a><a class="ds-appbar__link" href="#components">Components</a></nav><div class="ds-appbar__actions"><span class="ds-small">review page, v0.2.0</span></div></div></header>
     <div class="top__ctl" role="toolbar" aria-label="Theme and skin">
       <div class="ds-seg" id="skin" role="group" aria-label="Skin">
         <button class="ds-seg__opt is-on" data-style="terminal" aria-pressed="true">Terminal</button>
@@ -615,6 +615,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <p class="note">Gating pairs need 4.5:1 (text) or 3:1 (graphics). Informational: <code>--tm</code> (decoration only by rule) and hairline-vs-ground. Node version of the same audit: <code>node scripts/contrast.mjs</code> (raw tokens, Terminal).</p>
 </section>
 </main>
+<footer class="ds-appfoot" id="page-foot"></footer>
 
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -625,7 +626,7 @@ const THEMES = [['tokyo-night','Tokyo Night'],['gruvbox','Gruvbox'],['osaka-jade
 const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); cv.canvas.width = cv.canvas.height = 1;
 function rgbOf(css) { cv.clearRect(0,0,1,1); cv.fillStyle = '#000'; cv.fillStyle = css; cv.fillRect(0,0,1,1); const d = cv.getImageData(0,0,1,1).data; return [d[0], d[1], d[2]]; }
 const probe = document.createElement('i'); probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; document.body.appendChild(probe);
-function tok(name) { probe.style.background = `var(--${name})`; probe.style.color = ''; return rgbOf(getComputedStyle(probe).backgroundColor); }
+function tok(name) { probe.style.transitionDuration = '0s'; probe.style.background = `var(--${name})`; probe.style.color = ''; return rgbOf(getComputedStyle(probe).backgroundColor); }
 const lin = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
 const Lum = ([r,g,b]) => .2126*lin(r) + .7152*lin(g) + .0722*lin(b);
 const ratio = (a, b) => { const [x,y] = [Lum(a), Lum(b)].sort((p,q) => q-p); return (x+.05)/(y+.05); };
@@ -783,6 +784,12 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
     +'<footer class="ds-appfoot"><div class="ds-appfoot__row"><div class="ds-appfoot__brand">'+VOLPE.byline(app,{ds:true})+'<span>Verified, Opinionated, Local-first, Private, Ethical.</span></div>'
     +'<nav class="ds-appfoot__links" aria-label="About">'+['About','Changelog','Privacy','Feedback'].map(n=>'<a class="ds-appfoot__link" href="#frame">'+n+'</a>').join('')+'</nav>'
     +'<div class="ds-appfoot__meta"><span>v0.2.0</span>'+VOLPE.tails(tails,'ds-volpe')+'</div></div></footer>';
+  $('page-foot').innerHTML='<div class="ds-appfoot__row"><div class="ds-appfoot__brand">'+VOLPE.byline('MANTO',{ds:true})+'<span>Verified, Opinionated, Local-first, Private, Ethical.</span></div>'
+    +'<nav class="ds-appfoot__links" aria-label="About">'+[['System','#system'],['Components','#components'],['Decisions','#decisions'],['Source','https://github.com/volpeinc/manto-ds-public']].map(l=>'<a class="ds-appfoot__link" href="'+l[1]+'">'+l[0]+'</a>').join('')+'</nav>'
+    +'<div class="ds-appfoot__meta"><span>v0.2.0</span>'+VOLPE.tails(3,'ds-volpe')+'</div></div>';
+  // The header marks the last section scrolled past.
+  const links=[...document.querySelectorAll('.top .ds-appbar__link')];
+  addEventListener('scroll',()=>{ const y=$('brand-top').closest('.top').offsetHeight+80; const on=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<y).pop()||links[0]; links.forEach(a=>a===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')); },{passive:true});
   $('frame-wide').innerHTML=frame('GRAVVA',5);
   $('frame-phone').innerHTML=frame('SERIGRAPH',2);
   $('b-word').innerHTML=VOLPE.wordmark('ds-volpe')+'<p>'+VOLPE.wordmark('ds-volpe','md')+'</p><p>'+VOLPE.wordmark('ds-volpe','sm')+'</p>';
