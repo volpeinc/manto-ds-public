@@ -70,7 +70,7 @@
 .ds-listrow__actions { display: flex; flex: none; align-items: center; gap: var(--space-inline); }
 button.ds-listrow { width: 100%; color: inherit; border: 0; font: inherit; text-align: left; cursor: pointer; }
 .ds-listrow.is-selected { background: color-mix(in oklab, var(--pop) 16%, var(--s1)); }
-.ds-listrow--dense { padding: var(--space-4) var(--space-16); gap: var(--space-control); }
+.ds-listrow--dense { padding: var(--space-4) var(--space-12); gap: var(--space-control); }
 .ds-listrow--dense .ds-listrow__meta { display: none; }
 
 /* Chips: tones, a removable filter, an action, and a count. Built on .ds-chip (chip.css). */

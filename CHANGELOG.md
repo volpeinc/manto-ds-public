@@ -2,6 +2,10 @@
 
 Generated from docs/changelog.js.
 
+## 0.5.1, 2026-12-28
+
+- Fixed: A long context title no longer pushes the header controls off a phone screen.
+
 ## 0.5.0, 2026-12-28
 
 - Better: One spacing scale with roles, one corner family and one surface model for both styles. No pill buttons.

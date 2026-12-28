@@ -132,6 +132,7 @@ Checked on the rendered page by `scripts/geometry-check.mjs` (every recipe, kit 
 4. **A container spaces its children.** Cards, stacks and forms use `gap`; children carry no outer margin.
 5. **One corner family.** Terminal is square. Material is 6px on controls, 8px on boxes, 10px on overlays. Full round only for switches, radios, dots and avatars. No pill buttons.
 6. **One surface model in both skins.** Page `--bg`; panel `--s1` with `--line` and a soft lift; control `--s2` with the stronger `--line-control`; input recessed on `--bg`; current item filled and fully outlined. Skins change corners, type and line strength, nothing else.
-7. **No scrollbars are drawn.** Content still scrolls; no box inside a page gets its own vertical scroll.
+7. **Nothing is pushed off screen.** In a header the context title truncates; the controls stay.
+8. **No scrollbars are drawn.** Content still scrolls; no box inside a page gets its own vertical scroll.
 
 A deliberate exception carries `data-geo-allow="reason"`.

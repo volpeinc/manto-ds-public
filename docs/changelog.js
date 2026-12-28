@@ -1,6 +1,9 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.5.1', date: '2026-12-28', items: [
+      { type: 'fixed', text: 'A long context title no longer pushes the header controls off a phone screen.' },
+    ] },
     { version: '0.5.0', date: '2026-12-28', items: [
       { type: 'better', text: 'One spacing scale with roles, one corner family and one surface model for both styles. No pill buttons.' },
       { type: 'fixed', text: 'Every border is closed, boxes never touch, and no scrollbar is drawn.' },

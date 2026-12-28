@@ -5,9 +5,9 @@
 .ds-appbar__row { display: flex; align-items: center; gap: var(--space-16); height: var(--size-appbar); padding: 0 var(--space-16); white-space: nowrap; }
 .ds-appbar__brand { flex: none; }
 .ds-appbar__brand .ds-byline { font-size: var(--text-headline); }
-.ds-appbar__context { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-8); min-width: var(--size-control-lg); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-small)/1 var(--font-ui); }
+.ds-appbar__context { flex: 0 1 auto; overflow: hidden; display: flex; align-items: center; gap: var(--space-8); min-width: var(--size-control-lg); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-small)/1 var(--font-ui); }
 .ds-appbar__context-label { color: var(--ts); text-transform: uppercase; letter-spacing: var(--tracking-label); font-size: var(--text-label); }
-.ds-appbar__context-value { overflow: hidden; text-overflow: ellipsis; }
+.ds-appbar__context-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ds-appbar__context-value.is-empty { color: var(--ts); }
 .ds-appbar__nav { display: none; align-items: center; gap: var(--space-4); margin-left: var(--space-8); min-width: 0; }
 .ds-appbar__link { display: inline-flex; align-items: center; min-width: var(--size-hit); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid transparent; border-radius: var(--r-sm); color: var(--ts); font: var(--weight-title) var(--text-body)/1 var(--font-ui); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
