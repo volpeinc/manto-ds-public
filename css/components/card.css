@@ -1,10 +1,11 @@
 /* card.css: flat tonal surfaces. Borders separate, shadows do not. */
-.ds-card { background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); padding: var(--space-14); }
+.ds-card { background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); padding: var(--space-16); box-shadow: 0 var(--space-4) var(--space-12) color-mix(in oklab, black 24%, transparent); }
+:where(.ds-card) { display: flex; flex-direction: column; gap: var(--space-12); }
 .ds-card--raised { background: var(--s2); }
 .ds-card--today { border-color: var(--pop); }
 .ds-card--dashed { background: transparent; border-style: dashed; color: var(--ts); }
-.ds-card__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-8); }
-.ds-card + .ds-card { margin-top: var(--space-10); }
-.ds-card-group { display: flex; flex-direction: column; gap: var(--space-10); }
-/* Nested boxes use a top hairline, never a second border */
-.ds-card > .ds-card { border: 0; border-top: var(--border-hairline) solid var(--line); border-radius: 0; padding-inline: 0; background: transparent; margin-top: var(--space-10); }
+.ds-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
+.ds-card + .ds-card { margin-top: var(--space-related); }
+.ds-card-group { display: flex; flex-direction: column; gap: var(--space-related); }
+/* A box inside a box is closed too: same border, no fill, no lift. */
+.ds-card > .ds-card { border-radius: var(--r-sm); padding: var(--space-12); background: transparent; box-shadow: none; }

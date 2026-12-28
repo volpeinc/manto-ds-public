@@ -36,3 +36,5 @@ Read this before touching an app that uses MANTO, or the kit itself. When code a
 - [ ] Empty, loading and error states exist.
 - [ ] `node <manto>/scripts/app-check.mjs` passes in the app.
 - [ ] In the kit: `npm run check && npm test` passes, a demo in `docs/sections/`, an entry in `components.json`, a changelog line.
+
+Before calling any screen done, run `npm run check`: it renders the pages and measures borders, spacing and scrollbars (DESIGN.md, Geometry).

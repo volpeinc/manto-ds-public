@@ -11,12 +11,12 @@
 html { scroll-padding-top: calc(var(--space-80) + var(--space-40)); }
 body { overflow-x: hidden; }
 .pg { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-16) calc(var(--space-80) + var(--space-16)); }
-.top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: var(--border-hairline) solid var(--line); padding: 0 max(var(--space-16), env(safe-area-inset-right)) var(--space-10) max(var(--space-16), env(safe-area-inset-left)); }
+.top { position: sticky; top: 0; z-index: 100; background: var(--bg); padding: 0 max(var(--space-16), env(safe-area-inset-right)) var(--space-related) max(var(--space-16), env(safe-area-inset-left)); }
 #page-head { margin: 0 calc(max(var(--space-16), env(safe-area-inset-right)) * -1) var(--space-8); }
 .top__in { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-8); }
 .top__brand { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
 #b-word > .volpe:not([width]) { height: var(--size-hit); }
-.top__ctl { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; padding: var(--space-6) 0; }
+.top__ctl { display: flex; flex-wrap: wrap; gap: var(--space-8); align-items: center; padding: var(--space-control) 0; }
 .top__ctl .ds-seg { flex-wrap: wrap; max-width: 100%; }
 .top__ctl .ds-seg__opt { flex: 1 0 auto; }
 #themes { display: flex; flex-wrap: wrap; gap: var(--space-8); }
@@ -28,7 +28,7 @@ body { overflow-x: hidden; }
 @media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--tp); } }
 /* Pulling down on the pull-to-refresh demo must not reload the page. */
 html, body { overscroll-behavior-y: contain; }
-section.doc { padding: var(--space-24) 0 var(--space-8); border-bottom: var(--border-hairline) solid var(--line); }
+section.doc { padding: var(--space-40) 0 var(--space-8); }
 section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--font-display); margin-bottom: var(--space-4); }
 .rx-grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .rx { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
@@ -40,28 +40,28 @@ section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--fo
 body { padding-bottom: var(--size-appfoot); }
 section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-width: 70ch; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-24); align-items: start; }
-.why { border-left: var(--border-strong) solid var(--ac); padding: var(--space-4) 0 var(--space-4) var(--space-12); font-size: var(--text-small); color: var(--ts); }
+.why { border: var(--border-hairline) solid var(--line); border-radius: var(--r); background: var(--s1); padding: var(--space-12) var(--space-16); font-size: var(--text-small); color: var(--ts); }
 .why b { display: block; color: var(--tp); font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; margin-bottom: var(--space-4); }
 .why code, code { font-family: var(--font-ui); color: var(--ac); }
-.sub { font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ts); margin: var(--space-20) 0 var(--space-8); }
-.demo { background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); padding: var(--space-14); }
-.cell { display: flex; flex-direction: column; gap: var(--space-6); align-items: flex-start; min-width: 0; }
+.sub { font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ts); margin: var(--space-group) 0 var(--space-8); }
+.demo { background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); padding: var(--space-group); }
+.cell { display: flex; flex-direction: column; gap: var(--space-control); align-items: flex-start; min-width: 0; }
 .cell > .st { font-size: var(--text-label); color: var(--ts); font-family: var(--font-ui); }
 .states { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-16) var(--space-12); }
 .states.wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 /* swatches */
 .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: var(--space-8); }
 .sw { border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); overflow: hidden; background: var(--s1); }
-.sw__c { height: 44px; background: var(--c); display: flex; align-items: flex-end; padding: var(--space-4) var(--space-6); font: var(--weight-title) var(--text-label)/1 var(--font-ui); color: var(--on); }
-.sw__m { padding: var(--space-6) var(--space-8); font-size: var(--text-label); line-height: 1.5; color: var(--ts); }
+.sw__c { height: 44px; background: var(--c); display: flex; align-items: flex-end; padding: var(--space-4) var(--space-control); font: var(--weight-title) var(--text-label)/1 var(--font-ui); color: var(--on); }
+.sw__m { padding: var(--space-control) var(--space-8); font-size: var(--text-label); line-height: 1.5; color: var(--ts); }
 .sw__m b { color: var(--tp); font-size: var(--text-small); }
 .ok-b { color: var(--ok); font-weight: 700; } .no-b { color: var(--err); font-weight: 700; } .gr-b { color: var(--edit); font-weight: 700; }
 /* type */
-.trow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-12); align-items: baseline; padding: var(--space-10) 0; border-bottom: var(--border-hairline) solid var(--line); }
+.trow { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--space-12); align-items: baseline; padding: var(--space-12) var(--space-16); background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); margin-bottom: var(--space-8); }
 .trow .meta { font-size: var(--text-label); color: var(--ts); }
 .trow .smp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* spacing/radius */
-.sp { display: flex; align-items: center; gap: var(--space-10); font-size: var(--text-label); color: var(--ts); margin: var(--space-4) 0; }
+.sp { display: flex; align-items: center; gap: var(--space-related); font-size: var(--text-label); color: var(--ts); margin: var(--space-4) 0; }
 .sp i { display: block; height: 10px; background: var(--ac); }
 .sp span:first-child { width: 80px; }
 .rad { display: flex; gap: var(--space-12); flex-wrap: wrap; }
@@ -69,24 +69,25 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 .elev { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-16); padding: var(--space-8); }
 .elev div { height: 84px; display: grid; place-items: center; text-align: center; background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); font-size: var(--text-label); color: var(--ts); padding: var(--space-8); }
 /* motion */
-.lane { position: relative; height: 28px; margin: var(--space-6) 0; background: var(--s2); border-radius: var(--r-sm); }
+.lane { position: relative; height: 28px; margin: var(--space-control) 0; background: var(--s2); border-radius: var(--r-sm); }
 .lane i { position: absolute; left: var(--space-4); top: var(--space-4); width: 20px; height: 20px; background: var(--pop); border-radius: var(--r-pip, 0); }
 .lane__n { position: absolute; right: var(--space-8); top: var(--space-6); font-size: var(--text-label); color: var(--ts); }
 .dur { display: flex; align-items: center; gap: var(--space-8); font-size: var(--text-label); color: var(--ts); margin: var(--space-inline) 0; }
 .dur i { display: block; height: 8px; background: var(--pop); }
 /* phones */
 .phones { display: flex; gap: var(--space-24); flex-wrap: wrap; justify-content: center; }
-.phone-cap { font-size: var(--text-small); color: var(--ts); width: 360px; max-width: 100%; margin: 0 0 var(--space-6); }
+.phone-cap { font-size: var(--text-small); color: var(--ts); width: 360px; max-width: 100%; margin: 0 0 var(--space-control); }
 .ds-scope.phone { position: relative; width: 360px; max-width: 100%; height: 640px; overflow: hidden; background: var(--bg); border: var(--border-hairline) solid var(--line); display: flex; flex-direction: column; }
-.phone__hd { display: flex; justify-content: space-between; align-items: center; padding: var(--space-12) var(--space-16); border-bottom: var(--border-hairline) solid var(--line); }
-.phone__body { flex: 1; overflow-y: auto; padding: var(--space-12) var(--space-14) calc(var(--space-80) + var(--space-12)); scrollbar-width: none; }
+.phone__hd { display: flex; justify-content: space-between; align-items: center; padding: var(--space-12) var(--space-16); }
+.phone__body { flex: 1; overflow-y: auto; padding: var(--space-12) var(--space-group) calc(var(--space-80) + var(--space-12)); scrollbar-width: none; }
 .phone__body::-webkit-scrollbar { display: none; }
 .frame { position: relative; width: 100%; max-width: 360px; height: 360px; overflow: hidden; background: var(--bg); border: var(--border-hairline) solid var(--line); }
 /* audit */
 .au { overflow-x: auto; border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); }
 .au table { border-collapse: collapse; width: 100%; font-size: var(--text-label); min-width: 560px; }
-.au th, .au td { padding: var(--space-6) var(--space-8); text-align: right; border-bottom: var(--border-hairline) solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.au th, .au td { padding: var(--space-control) var(--space-8); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .au th:first-child, .au td:first-child { text-align: left; position: sticky; left: 0; background: var(--bg); }
+.au tbody tr:nth-child(even) > * { background: var(--s1); }
 .au th { color: var(--ts); font-weight: var(--weight-label); }
 .au td.f { color: var(--err); font-weight: 700; } .au td.i { color: var(--edit); }
 .note { font-size: var(--text-small); color: var(--ts); margin-top: var(--space-8); }
@@ -99,7 +100,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 .nest-demo > * { background: var(--s3); min-height: var(--size-hit); display: grid; place-items: center; }
 .fade-demo { height: calc(var(--size-row) * 2.5); padding-inline: var(--space-12); }
 .shadow-demo { height: var(--size-row); background: var(--s2); border-radius: var(--r); box-shadow: var(--shadow-float); }
-.dtab{width:100%;border-collapse: collapse;font-size: var(--text-small)}.dtab th,.dtab td{text-align:left;padding: var(--space-8) var(--space-12);border-bottom: var(--border-hairline) solid var(--line)}.dtab th{color:var(--ts);font-weight:var(--weight-semibold)}.dtab td:first-child{white-space:nowrap;color:var(--ac)}
+.dtab{width:100%;border-collapse: collapse;font-size: var(--text-small)}.dtab th,.dtab td{text-align:left;padding: var(--space-8) var(--space-12)}.dtab tbody tr:nth-child(even)>*{background:var(--s1)}.dtab th{color:var(--ts);font-weight:var(--weight-semibold)}.dtab td:first-child{white-space:nowrap;color:var(--ac)}
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
     <div class="demo"><b class="ds-title">Alpha borders</b><div class="ds-row-flex"><span class="ds-chip">on --s1</span><span class="ds-card ds-card--raised">on --s2</span></div><p class="ds-small"><code>--line</code> is ink at low alpha, so one token sits right on every surface.</p></div>
     <div class="demo"><b class="ds-title">Layered shadows</b><div class="shadow-demo"></div><p class="ds-small"><code>--shadow-card</code>, <code>--shadow-float</code>.</p></div>
     <div class="demo"><b class="ds-title">Wrapping</b><h3 class="ds-headline">A heading that balances its two lines evenly</h3><p class="ds-small">Headings: <code>text-wrap: balance</code>. Prose: <code>pretty</code>.</p></div>
-    <div class="demo"><b class="ds-title">Faded edges</b><div class="ds-fadebox"><div class="fade-demo ds-fade-y ds-fade-bar" tabindex="0" aria-label="Scrolling list"><p>Ring dips</p><p>Pull-ups</p><p>Pike push-ups</p><p>Ring rows</p><p>L-sit</p><p>Chin-ups</p><p>Skin the cat</p><p>Support hold</p></div></div><p class="ds-small"><code>.ds-fadebox</code> around <code>.ds-fade-y</code> or <code>.ds-fade-x</code>.</p></div>
+    <div class="demo"><b class="ds-title">Faded edges</b><div class="ds-fadebox"><div class="fade-demo ds-fade-y" tabindex="0" aria-label="Scrolling list"><p>Ring dips</p><p>Pull-ups</p><p>Pike push-ups</p><p>Ring rows</p><p>L-sit</p><p>Chin-ups</p><p>Skin the cat</p><p>Support hold</p></div></div><p class="ds-small"><code>.ds-fadebox</code> around <code>.ds-fade-y</code> or <code>.ds-fade-x</code>.</p></div>
   </div>
 </section>
 
@@ -340,10 +341,10 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <div class="split"><div>
   <div class="sub">Set tile</div>
   <div class="states">
-    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-18)"><button class="ds-set">8<span class="ds-set__w">12.5</span></button></div><span class="st">pending</span></div>
-    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-18)"><button class="ds-set is-pressed">8<span class="ds-set__w">12.5</span></button></div><span class="st">pressed (.94)</span></div>
-    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-18)"><button class="ds-set is-done" aria-pressed="true">8<span class="ds-set__w">12.5</span></button></div><span class="st">logged</span></div>
-    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-18)"><button class="ds-set" disabled>8<span class="ds-set__w">12.5</span></button></div><span class="st">disabled</span></div>
+    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-region)"><button class="ds-set">8<span class="ds-set__w">12.5</span></button></div><span class="st">pending</span></div>
+    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-region)"><button class="ds-set is-pressed">8<span class="ds-set__w">12.5</span></button></div><span class="st">pressed (.94)</span></div>
+    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-region)"><button class="ds-set is-done" aria-pressed="true">8<span class="ds-set__w">12.5</span></button></div><span class="st">logged</span></div>
+    <div class="cell"><div class="ds-sets" style="padding: 0 0 var(--space-region)"><button class="ds-set" disabled>8<span class="ds-set__w">12.5</span></button></div><span class="st">disabled</span></div>
   </div></div>
   <aside class="why"><b>Decisions</b><p>Logged differs from pending by shape as well as colour: notched square in Terminal, circle to rounded square in Material. Same 56px box in both skins. Tap logs, never un-logs; long-press edits.</p></aside></div>
 
@@ -361,7 +362,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <div class="sub">Sheet, modal, toast (live)</div>
   <div class="states wide">
     <div class="cell" style="width:100%"><div class="frame ds-scope" id="fr1">
-      <div style="padding: var(--space-16)"><button class="ds-btn" id="open-sheet">Open sheet</button> <button class="ds-btn" id="open-modal">Open modal</button> <button class="ds-btn" id="show-toast">Toast</button></div>
+      <div class="ds-cluster" style="padding: var(--space-16)"><button class="ds-btn" id="open-sheet">Open sheet</button> <button class="ds-btn" id="open-modal">Open modal</button> <button class="ds-btn" id="show-toast">Toast</button></div>
       <div class="ds-scrim" id="scrim"></div>
       <div class="ds-sheet" id="sheet" role="dialog" aria-label="Reps"><div class="ds-sheet__handle"></div><div class="ds-sheet__title">Reps, set 3</div>
         <div class="ds-stepper" style="display:flex;justify-content:center"><button class="ds-stepper__btn">&minus;</button><span class="ds-stepper__val ds-num">8</span><button class="ds-stepper__btn">+</button></div>
@@ -462,7 +463,8 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <tr><td>D-024</td><td>No blanket hover outline, each component keeps its own hover style; wheels mark the value by weight</td><td>Every control, wheel dial</td></tr>
   <tr><td>D-025</td><td>Scroll header keeps size and place, a bar slides in behind it</td><td>Interactions, scroll header</td></tr>
   <tr><td>D-026</td><td>Audit fixes: reduced motion keeps state, hold times are fixed, controls are not selectable</td><td>Interactions, starter app</td></tr>
-  <tr><td>D-029</td><td>One markup for phone and desktop, full kit of parts and recipes</td><td>Kit bench, recipes</td></tr>
+  <tr><td>D-030</td><td>Geometry is measured: closed borders, spacing roles, one corner family, no scrollbars</td><td>geometry check</td></tr>
+<tr><td>D-029</td><td>One markup for phone and desktop, full kit of parts and recipes</td><td>Kit bench, recipes</td></tr>
 <tr><td>D-028</td><td>App frame built from data: fixed heights, status bar, one version source</td><td>Frame section, this page, starter app</td></tr>
   </tbody></table>
 </section>
@@ -474,7 +476,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
     <div class="sub">Mark, monochrome, wordmark, lockup</div>
     <div class="states wide">
       <div class="cell">
-        <div style="padding: var(--space-14);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
+        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
           <svg class="gmark gmark-static" viewBox="0 0 50 50" width="60" height="60" shape-rendering="crispEdges" role="img" aria-label="Gravva mark static">
             <rect class="gm-g" x="10.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="10.9" width="8.2" height="8.2" />
             <rect class="gm-g" x="10.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="20.9" width="8.2" height="8.2" />
@@ -490,7 +492,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
         <span class="st">mark (static, <code>logo/gravva-mark.svg</code>)</span>
       </div>
       <div class="cell">
-        <div style="padding: var(--space-14);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
+        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
           <svg class="gmark gmark-loop" viewBox="0 0 50 50" width="60" height="60" shape-rendering="crispEdges" role="img" aria-label="Gravva mark loading animation">
             <rect class="gm-g" x="10.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="10.9" width="8.2" height="8.2" />
             <rect class="gm-g" x="10.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="20.9" width="8.2" height="8.2" />
@@ -506,14 +508,14 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
         <span class="st">rep-hook loop (<code>gmark.css</code>, static on reduced motion)</span>
       </div>
       <div class="cell">
-        <div style="padding: var(--space-14);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex;align-items:center;gap: var(--space-14)">
+        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex;align-items:center;gap: var(--space-group)">
           <img src="../logo/gravva-mark-mono.svg" width="44" height="44" alt="Gravva monochrome mark" style="display:block">
           <img src="../logo/app-icon-512.png" width="44" height="44" alt="Gravva 512px app icon" style="display:block;border-radius: var(--r-sm)">
         </div>
         <span class="st">mono mark + 512px app icon</span>
       </div>
       <div class="cell" style="width:100%">
-        <div style="padding: var(--space-14);background:var(--s1);border: var(--border-hairline) solid var(--line);display:flex;align-items:center;gap: var(--space-24);flex-wrap:wrap">
+        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:flex;align-items:center;gap: var(--space-24);flex-wrap:wrap">
           <img src="../logo/gravva-lockup.svg" height="36" alt="Gravva horizontal lockup" style="display:block">
           <img src="../logo/gravva-wordmark.svg" height="24" alt="GRAVVA dot-matrix wordmark" style="display:block">
         </div>
@@ -529,7 +531,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
     </div>
 
     <div class="sub">Do and do not</div>
-    <ul style="font-size: var(--text-small);color:var(--ts);padding-left: var(--space-18);line-height:1.6">
+    <ul style="font-size: var(--text-small);color:var(--ts);padding-left: var(--space-region);line-height:1.6">
       <li><b>Do</b> keep clear space of at least 1 cell (20% of mark width) on all four sides.</li>
       <li><b>Do</b> render with <code>shape-rendering="crispEdges"</code> and respect <code>prefers-reduced-motion: reduce</code> (static lit hook).</li>
       <li><b>Do not</b> colour the hook with <code>--pop</code> or a literal hex outside theme tokens; the hook reads <code>--ac</code>.</li>
@@ -545,8 +547,8 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 <section class="doc" id="icons">
   <h2>Iconography</h2>
   <p class="lead">165 SVG symbols (<code>gi-&lt;name&gt;</code>) on a 24x24 grid, <code>currentColor</code> and <code>var(--ac)</code> only.</p>
-  <div id="ico-filters" style="display:flex;flex-wrap:wrap;gap: var(--space-6);margin-bottom: var(--space-14)"></div>
-  <div id="ico-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap: var(--space-10)"></div>
+  <div id="ico-filters" style="display:flex;flex-wrap:wrap;gap: var(--space-control);margin-bottom: var(--space-group)"></div>
+  <div id="ico-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap: var(--space-related)"></div>
   <p class="note">Source of truth: <code>icons/gravva-icons.svg</code> (combined sprite), <code>icons/svg/&lt;name&gt;.svg</code> (individual files), <code>icons/hero/*.svg</code> (6 standalone hero graphs), and <code>icons/index.json</code>. Regenerate with <code>npm run build:icons</code>.</p>
 </section>
 
@@ -558,16 +560,16 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <div><p class="phone-cap">1. Workout log. Thumb zone: primary action low, sets are the largest targets.</p>
     <div class="ds-scope phone">
       <div class="phone__hd"><span class="ds-headline">Pull day A</span><span class="ds-num ds-num--md">32:10</span></div>
-      <div class="phone__body ds-fade-y">
-        <div class="ds-bar ds-bar--pop" style="margin-bottom: var(--space-14)"><i style="--v:42"></i></div>
-        <div class="ds-card" style="margin-bottom: var(--space-10)"><div class="ds-card__head"><span class="ds-title">Weighted Pull-up</span><span class="ds-small">target 8</span></div>
+      <div data-geo-allow="padding clears the pinned actions" class="phone__body ds-fade-y">
+        <div class="ds-bar ds-bar--pop" style="margin-bottom: var(--space-group)"><i style="--v:42"></i></div>
+        <div class="ds-card" style="margin-bottom: var(--space-related)"><div class="ds-card__head"><span class="ds-title">Weighted Pull-up</span><span class="ds-small">target 8</span></div>
           <div class="ds-sets"><button class="ds-set is-done">8<span class="ds-set__w">12.5</span></button><button class="ds-set is-done">8<span class="ds-set__w">12.5</span></button><button class="ds-set">8<span class="ds-set__w">12.5</span></button><button class="ds-set">8<span class="ds-set__w">12.5</span></button><button class="ds-set" disabled>8<span class="ds-set__w">12.5</span></button></div>
           <div class="ds-small">Last time 3 x 7. PR at 14 kg.</div></div>
-        <div class="ds-card" style="margin-bottom: var(--space-10)"><div class="ds-card__head"><span class="ds-title">Ring Row</span><span class="ds-small">target 10</span></div>
+        <div class="ds-card" style="margin-bottom: var(--space-related)"><div class="ds-card__head"><span class="ds-title">Ring Row</span><span class="ds-small">target 10</span></div>
           <div class="ds-sets"><button class="ds-set">10</button><button class="ds-set">10</button><button class="ds-set">10</button></div></div>
         <div class="ds-card ds-card--dashed">Next: Archer Pull-up</div>
       </div>
-      <div style="position:absolute;left: 0;right: 0;bottom: 0;padding: var(--space-12) var(--space-14);background:var(--bg);border-top: var(--border-hairline) solid var(--line);display:flex;gap: var(--space-10);align-items:center">
+      <div style="position:absolute;left: 0;right: 0;bottom: 0;padding: var(--space-12) var(--space-group);background:var(--bg);display:flex;gap: var(--space-related);align-items:center">
         <span class="ds-ring-wrap"><span class="ds-ring" style="--size:48px;--v:60"></span><span class="ds-num" style="font-size: var(--text-body)">54</span></span>
         <button class="ds-btn ds-btn--primary" style="flex:1">Finish</button></div>
     </div></div>
@@ -575,9 +577,9 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <div><p class="phone-cap">2. Stats. One hero, status first, all metrics have the same four slots.</p>
     <div class="ds-scope phone">
       <div class="phone__hd"><span class="ds-headline">Stats</span><span class="ds-chip is-on">12W</span></div>
-      <div class="phone__body ds-fade-y">
-        <div class="ds-status" style="margin-bottom: var(--space-10)"><div><span class="ds-label">Span</span><b>12W</b></div><div><span class="ds-label">Sets</span><b>198</b></div><div><span class="ds-label">P:P</span><b>0.64</b></div></div>
-        <div class="ds-seg ds-seg--scroll" style="margin-bottom: var(--space-10)"><div class="ds-fade-x"><button class="ds-seg__opt is-on">Overview</button><button class="ds-seg__opt">Strength</button><button class="ds-seg__opt">Skills</button><button class="ds-seg__opt">Body</button><button class="ds-seg__opt">Volume</button></div></div>
+      <div data-geo-allow="padding clears the pinned actions" class="phone__body ds-fade-y">
+        <div class="ds-status" style="margin-bottom: var(--space-related)"><div><span class="ds-label">Span</span><b>12W</b></div><div><span class="ds-label">Sets</span><b>198</b></div><div><span class="ds-label">P:P</span><b>0.64</b></div></div>
+        <div class="ds-seg ds-seg--scroll" style="margin-bottom: var(--space-related)"><div class="ds-fade-x"><button class="ds-seg__opt is-on">Overview</button><button class="ds-seg__opt">Strength</button><button class="ds-seg__opt">Skills</button><button class="ds-seg__opt">Body</button><button class="ds-seg__opt">Volume</button></div></div>
         <div class="ds-card-group">
         <button class="ds-metric ds-metric--hero"><span class="ds-metric__head"><span class="ds-metric__label">Pull-up e1RM</span><span class="ds-metric__delta is-up">&#9650; 2.4%</span></span><span class="ds-metric__value ds-num">106.7<small>kg</small></span><span class="ds-metric__viz"><span class="ds-spark ds-spark--tall" data-spark="5,5,6,6,6,7,7,8,8,9,10,11"></span></span><span class="ds-metric__foot"><span>12 wks</span><span>best 108.0</span></span></button>
         <div class="ds-grid2">
@@ -595,22 +597,22 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <div><p class="phone-cap">3. Wizard. Targets by chip, numbers by stepper, one primary, direction-aware step motion.</p>
     <div class="ds-scope phone">
       <div class="phone__hd"><span class="ds-headline">New program</span><span class="ds-small">2 / 4</span></div>
-      <div class="phone__body ds-fade-y" id="wiz" style="padding-bottom: calc(var(--space-80) * 2 - var(--space-10))">
+      <div data-geo-allow="padding clears the pinned actions" class="phone__body ds-fade-y" id="wiz" style="padding-bottom: calc(var(--space-80) * 2 - var(--space-related))">
         <div class="ds-bar" style="margin-bottom: var(--space-16)"><i style="--v:50"></i></div>
         <div class="ds-step">
         <div class="ds-label" style="margin-bottom: var(--space-8)">Targets</div>
         <div class="ds-chips" style="margin-bottom: var(--space-16)"><button class="ds-chip is-on">Back</button><button class="ds-chip is-on">Biceps</button><button class="ds-chip">Core</button><button class="ds-chip">Shoulders</button><button class="ds-chip">Legs</button></div>
         <div class="ds-label" style="margin-bottom: var(--space-8)">Skill</div>
         <div class="ds-chips" style="margin-bottom: var(--space-16)"><button class="ds-chip is-on">Front lever</button><button class="ds-chip">Planche</button><button class="ds-chip">Muscle-up</button><button class="ds-chip" disabled>Handstand</button></div>
-        <div class="ds-card" style="margin-bottom: var(--space-10)"><div class="ds-card__head"><span class="ds-label">Days per week</span></div><div class="ds-stepper" style="display:flex;justify-content:center"><button class="ds-stepper__btn">&minus;</button><span class="ds-stepper__val ds-num">4</span><button class="ds-stepper__btn">+</button></div></div>
+        <div class="ds-card" style="margin-bottom: var(--space-related)"><div class="ds-card__head"><span class="ds-label">Days per week</span></div><div class="ds-stepper" style="display:flex;justify-content:center"><button class="ds-stepper__btn">&minus;</button><span class="ds-stepper__val ds-num">4</span><button class="ds-stepper__btn">+</button></div></div>
         <div class="ds-card"><div class="ds-card__head"><span class="ds-label">Preview</span><span class="ds-small">why: back + biceps = 2 pull days</span></div><div class="ds-gbars" id="gbars3"></div></div>
         </div>
       </div>
-      <div style="position:absolute;left: 0;right: 0;bottom: 0;padding: var(--space-12) var(--space-14);background:var(--bg);border-top: var(--border-hairline) solid var(--line);display:flex;flex-direction:column;gap: var(--space-8)">
+      <div style="position:absolute;left: 0;right: 0;bottom: 0;padding: var(--space-12) var(--space-group);background:var(--bg);display:flex;flex-direction:column;gap: var(--space-8)">
         <button class="ds-btn ds-btn--primary">Next</button><button class="ds-btn ds-btn--ghost ds-btn--block">Back</button></div>
     </div></div>
   </div>
-  <div class="split" style="margin-top: var(--space-20)"><div></div><aside class="why"><b>Decisions</b><p>All three screens use only <code>ds-*</code> classes and tokens. The one screen-specific style is the position of the footer bar. If a screen needs more, the kit is missing a component.</p></aside></div>
+  <div class="split" style="margin-top: var(--space-group)"><div></div><aside class="why"><b>Decisions</b><p>All three screens use only <code>ds-*</code> classes and tokens. The one screen-specific style is the position of the footer bar. If a screen needs more, the kit is missing a component.</p></aside></div>
 </section>
 
 <section class="doc" id="audit">
@@ -783,7 +785,7 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
 (function(){
   const $=id=>document.getElementById(id);
   // The page wears the same frame it documents.
-  const places=[{id:'kit',label:'Kit',href:'kit.html'}].concat(['system','interactions','frame','components'].map(id=>({id,label:id[0].toUpperCase()+id.slice(1),href:'#'+id})));
+  const places=[{id:'kit',label:'Kit',href:'kit.html'}].concat(['system','interactions','frame','components'].map(id=>({id,label:id==='components'?'Parts':id[0].toUpperCase()+id.slice(1),href:'#'+id})));
   const page=MANTO.shell($('page-head'),{name:'MANTO',tails:3,about:'Design system review page',changelog:CHANGELOG,places,current:'system',status:'Public review copy',fixed:true});
   addEventListener('scroll',()=>{ const y=document.querySelector('.top').offsetHeight+80; const on=places.filter(p=>p.id!=='kit'&&document.getElementById(p.id).getBoundingClientRect().top<y).pop()||places[1]; page.setPlace(on.id); },{passive:true});
   const demo=(box,app,tails,extra)=>MANTO.shell(box,Object.assign({name:app,tails,changelog:{releases:[{version:'0.2.0',date:'2026-12-28',items:[{type:'new',text:'Sample release note.'},{type:'fixed',text:'Sample fix.'}]}]},
@@ -824,11 +826,11 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
 
     const items = cur === 'All' ? list : list.filter(i => i.group === cur);
     gEl.innerHTML = items.map(i => `
-      <div style="border: var(--border-hairline) solid var(--line);background:var(--s1);padding: var(--space-10);display:flex;flex-direction:column;gap: var(--space-8)">
+      <div style="border: var(--border-hairline) solid var(--line);background:var(--s1);padding: var(--space-related);display:flex;flex-direction:column;gap: var(--space-8)">
         <div style="display:flex;justify-content:space-between;font-family:var(--font-ui);font-size: var(--text-label)">
           <b style="color:var(--tp)">${i.name}</b><span style="color:var(--ac)">${i.caption}</span>
         </div>
-        <div style="display:flex;align-items:flex-end;justify-content:space-around;padding: var(--space-6) 0;color:var(--tp)">
+        <div style="display:flex;align-items:flex-end;justify-content:space-around;padding: var(--space-control) 0;color:var(--tp)">
           <svg class="ds-icon ds-icon--48" viewBox="0 0 24 24" aria-label="${i.name}"><use href="#gi-${i.name}" /></svg>
           <svg class="ds-icon ds-icon--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#gi-${i.name}" /></svg>
           <svg class="ds-icon ds-icon--16" viewBox="0 0 24 24" aria-hidden="true"><use href="#gi-${i.name}" /></svg>

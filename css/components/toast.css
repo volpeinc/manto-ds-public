@@ -1,6 +1,6 @@
 /* toast.css: transitions (not keyframes) so back-to-back toasts retarget. */
 .ds-toast { position: absolute; left: 50%; bottom: var(--size-toast-offset); z-index: var(--z-toast); transform: translateX(-50%); display: flex; align-items: center; gap: var(--space-12);
-  max-width: calc(100% - var(--space-16) * 2); min-height: var(--size-hit); padding: var(--space-8) var(--space-14);
+  max-width: calc(100% - var(--space-16) * 2); min-height: var(--size-hit); padding: var(--space-8) var(--space-group);
   background: var(--s3); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float);
   font-size: var(--text-body); transition: opacity var(--dur-base) var(--ease-ui), transform var(--dur-base) var(--ease-ui); }
 @starting-style { .ds-toast { opacity: 0; transform: translate(-50%, 12px); } }

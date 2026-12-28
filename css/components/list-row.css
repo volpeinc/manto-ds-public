@@ -1,12 +1,14 @@
 /* list-row.css: history and exercise rows, with swipe-to-edit reveal. */
-.ds-list { display: flex; flex-direction: column; border-top: var(--border-hairline) solid var(--line); }
-.ds-rowwrap { position: relative; overflow: hidden; border-bottom: var(--border-hairline) solid var(--line); }
-.ds-rowitem { position: relative; z-index: var(--z-raised); display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--size-row); padding: var(--space-10) var(--space-4);
-  background: var(--bg); text-align: left; transition: transform var(--dur-base) var(--ease-ui), background-color var(--dur-fast) var(--ease-ui); }
+/* A list is one closed box; rows are divided by a 1px gap, never by one-sided borders. */
+.ds-list { display: flex; flex-direction: column; gap: var(--border-hairline); background: var(--line); border: var(--border-hairline) solid var(--line); border-radius: var(--r); overflow: hidden; }
+.ds-list > * { background: var(--s1); }
+.ds-rowwrap { position: relative; overflow: hidden; }
+.ds-rowitem { position: relative; z-index: var(--z-raised); display: flex; align-items: center; gap: var(--space-12); width: 100%; min-height: var(--size-row); padding: var(--space-12) var(--space-16);
+  background: var(--s1); text-align: left; transition: transform var(--dur-base) var(--ease-ui), background-color var(--dur-fast) var(--ease-ui); }
 .ds-rowitem:active, .ds-rowitem.is-pressed { background: var(--s1); }
 .ds-rowitem__main { flex: 1; min-width: 0; }
 .ds-rowitem__name { font: var(--weight-title) var(--text-title)/1.2 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ds-rowitem__meta { font-size: var(--text-small); color: var(--ts); margin-top: var(--space-2); }
+.ds-rowitem__meta { font-size: var(--text-small); color: var(--ts); margin-top: var(--space-inline); }
 .ds-rowitem__end { font: var(--weight-title) var(--text-body)/1 var(--font-ui); font-variant-numeric: tabular-nums; }
 .ds-rowitem.is-disabled { color: var(--tm); }
 .ds-rowitem.is-disabled .ds-rowitem__meta { color: var(--tm); }

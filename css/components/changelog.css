@@ -4,9 +4,9 @@
 @starting-style { .ds-changelog[open] { opacity: 0; transform: translateY(var(--space-8)); } }
 .ds-changelog.is-instant { transition: none; }
 .ds-changelog::backdrop { background: color-mix(in srgb, var(--bg) var(--opacity-scrim), transparent); }
-.ds-changelog__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--s2); border-bottom: var(--border-hairline) solid var(--line); }
+.ds-changelog__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--s2); }
 .ds-changelog__close { width: auto; flex: none; }
-.ds-changelog__body { display: grid; gap: var(--space-20); padding: var(--space-16); }
+.ds-changelog__body { display: grid; gap: var(--space-group); padding: var(--space-16); }
 .ds-changelog__version { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 var(--space-8); font: var(--weight-title) var(--text-body)/1.2 var(--font-num); }
 .ds-changelog__date { color: var(--ts); font: var(--weight-regular) var(--text-small)/1.2 var(--font-ui); }
 .ds-changelog__items { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }

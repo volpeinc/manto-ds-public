@@ -1,7 +1,7 @@
 /* byline.css: the "<element> by VOLPE" lockup (D-002). Markup comes from brand/volpe.js: VOLPE.byline(name, { ds: true, stack, fire }). */
 .ds-byline { display: inline-flex; align-items: baseline; gap: var(--space-8); color: var(--tp);
   font: var(--weight-display) var(--text-display)/var(--leading-tight) var(--font-display); }
-.ds-byline__sig { display: inline-flex; align-items: baseline; gap: var(--space-6); }
+.ds-byline__sig { display: inline-flex; align-items: baseline; gap: var(--space-control); }
 .ds-byline__by { font: var(--weight-regular) var(--text-small)/1 var(--font-ui); color: var(--ts); }
 .ds-byline__mark { flex: none; color: var(--ts); } /* pixel-snapped, sized by the brand asset, never scaled (D-017) */
 .ds-byline__mark .v-ink { fill: currentColor; }

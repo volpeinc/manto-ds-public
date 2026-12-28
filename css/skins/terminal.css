@@ -9,4 +9,5 @@
 :root[data-style="terminal"] .ds-seg__opt.is-on { box-shadow: inset 0 0 0 var(--border-hairline) var(--line); }
 :root[data-style="terminal"] .ds-bar--thick { background-image: repeating-linear-gradient(90deg, transparent 0 7px, var(--s1) 7px 8px); }
 :root[data-style="terminal"] .ds-btn { text-transform: none; letter-spacing: 0; }
-:root[data-style="terminal"] .ds-sheet { border-top: var(--border-hairline) solid var(--line); }
+/* Depth in a square world comes from stronger lines around controls. */
+:root[data-style="terminal"] { --line-control: color-mix(in srgb, var(--tp) 34%, transparent); }

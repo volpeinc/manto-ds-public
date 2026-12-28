@@ -7,13 +7,12 @@
   align-items: center;
   justify-content: center;
   min-width: calc(var(--size-icon-sm) + var(--space-inline));
-  padding: var(--space-2) var(--space-6);
+  padding: var(--space-4) var(--space-8);
   background: var(--s2);
   color: var(--tp);
   border: var(--border-hairline) solid var(--line);
   border-radius: var(--r-sm);
-  box-shadow: 0 var(--border-hairline) 0 var(--line);
-  font-family: var(--font-ui);
+    font-family: var(--font-ui);
   font-size: var(--text-label);
   font-weight: var(--weight-label);
   line-height: var(--leading-tight);
@@ -48,7 +47,6 @@
   justify-content: space-between;
   gap: var(--space-control);
   padding: var(--space-group);
-  border-bottom: var(--border-hairline) solid var(--line);
 }
 
 .ds-shortcuts__body {
@@ -86,8 +84,7 @@
     width: 100%;
     max-width: none;
     max-height: 85dvh;
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
-    border-bottom: 0;
+    border-radius: var(--r-lg);
   }
 }
 
@@ -174,7 +171,6 @@
   min-height: var(--size-hit);
   padding: var(--space-control) var(--space-group);
   color: var(--tp);
-  border-bottom: var(--border-hairline) solid var(--line);
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
@@ -182,7 +178,6 @@
 }
 
 .ds-select-list__item:last-child {
-  border-bottom: 0;
 }
 
 .ds-select-list__item:focus-visible {

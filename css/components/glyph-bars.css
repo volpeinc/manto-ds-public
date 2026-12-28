@@ -1,6 +1,6 @@
 /* glyph-bars.css: terminal telemetry. Data-only: every cell encodes a value. */
 /* Block sparkline: 8 height tiers, current bucket in pop */
-.ds-spark { display: flex; align-items: flex-end; gap: var(--space-2); height: var(--size-spark); }
+.ds-spark { display: flex; align-items: flex-end; gap: var(--space-inline); height: var(--size-spark); }
 .ds-spark > i { flex: 1; min-width: var(--space-2); height: calc(var(--l, 1) / 8 * 100%); background: var(--ac); border-radius: var(--r-xs, 0); }
 .ds-spark > i[style*="--l:0"] { height: 1px; background: var(--line); }
 .ds-spark > i:last-child { background: var(--pop); }
@@ -11,10 +11,10 @@
 .ds-glyph b { color: var(--pop); font-weight: inherit; }
 
 /* Glyph bar list: label, 10 cells, value */
-.ds-gbars { display: flex; flex-direction: column; gap: var(--space-6); }
+.ds-gbars { display: flex; flex-direction: column; gap: var(--space-control); }
 .ds-gbar { display: grid; grid-template-columns: 78px 1fr 36px; align-items: center; gap: var(--space-8); font-size: var(--text-small); }
 .ds-gbar__label { color: var(--ts); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ds-gbar__cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: var(--space-2); height: 10px; }
+.ds-gbar__cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: var(--space-inline); height: 10px; }
 .ds-gbar__cells > i { background: var(--s3); border-radius: var(--r-xs, 0); }
 .ds-gbar__cells > i.on { background: var(--ac); }
 .ds-gbar.is-hero .ds-gbar__cells > i.on { background: var(--pop); }
@@ -22,8 +22,7 @@
 .ds-gbar__v { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--weight-title); }
 
 /* Status header strip, Waybar style */
-.ds-status { display: flex; border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
-.ds-status > div { flex: 1; padding: var(--space-6) var(--space-8); border-left: var(--border-hairline) solid var(--line); min-width: 0; }
-.ds-status > div:first-child { border-left: 0; }
-.ds-status .ds-label { display: block; margin-bottom: var(--space-2); }
+.ds-status { display: flex; gap: var(--border-hairline); background: var(--line); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
+.ds-status > div { flex: 1; padding: var(--space-control) var(--space-8); background: var(--s1); min-width: 0; }
+.ds-status .ds-label { display: block; margin-bottom: var(--space-inline); }
 .ds-status b { font-variant-numeric: tabular-nums; font-size: var(--text-body); }

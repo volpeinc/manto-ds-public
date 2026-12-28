@@ -4,24 +4,21 @@
 /* Pixel notch is painted on ::before so the weight label below the tile is never clipped */
 
 /* Material 3 Expressive: tonal, rounded, wide heavy numerals, shape morph on press */
-:root:not([data-style="terminal"]) { --r-pip: 50%; --r-set: 50%; --r-set-done: 16px; --r-xs: 2px; }
+:root:not([data-style="terminal"]) { --r-pip: 50%; --r-set: var(--r-sm); --r-set-done: var(--r-sm); }
 :root:not([data-style="terminal"]) body { font-stretch: 100%; }
-:root:not([data-style="terminal"]) :is(.ds-card, .ds-metric, .ds-seg, .ds-modal) { border-color: transparent; }
 :root:not([data-style="terminal"]) .ds-card--today { border-color: var(--pop); }
 :root:not([data-style="terminal"]) .ds-metric--hero { border-color: var(--pop); }
-:root:not([data-style="terminal"]) .ds-btn { border-color: transparent; border-radius: var(--r-full); background: var(--m3-sc-highest); }
+:root:not([data-style="terminal"]) .ds-btn:not(.ds-btn--primary, .ds-btn--ghost, .ds-btn--danger) { background: var(--m3-sc-highest); }
 :root:not([data-style="terminal"]) .ds-btn--primary { background: var(--pop); }
-:root:not([data-style="terminal"]) .ds-btn--ghost, :root:not([data-style="terminal"]) .ds-btn--danger { background: transparent; box-shadow: inset 0 0 0 1px var(--m3-outline-variant); }
-:root:not([data-style="terminal"]) .ds-btn:active:not(:disabled), :root:not([data-style="terminal"]) .ds-btn.is-pressed { border-radius: var(--r-lg); }
 :root:not([data-style="terminal"]) .ds-btn:disabled { background: var(--s1); }
 :root:not([data-style="terminal"]) .ds-chip { border-color: var(--m3-outline-variant); border-radius: var(--r-sm); }
-:root:not([data-style="terminal"]) .ds-chip.is-on { background: var(--m3-secondary-container); color: var(--m3-on-secondary-container); border-color: transparent; }
-:root:not([data-style="terminal"]) .ds-seg__opt { border-radius: var(--r-full); }
-:root:not([data-style="terminal"]) .ds-seg { border-radius: var(--r-full); }
-:root:not([data-style="terminal"]) .ds-sheet { border-top: 0; border-radius: var(--r-xl) var(--r-xl) 0 0; background: var(--m3-sc); }
+:root:not([data-style="terminal"]) .ds-chip.is-on { background: var(--m3-secondary-container); color: var(--m3-on-secondary-container); border-color: var(--ac); }
+:root:not([data-style="terminal"]) .ds-seg__opt { border-radius: var(--r-xs); }
+:root:not([data-style="terminal"]) .ds-seg { border-radius: var(--r-sm); }
+:root:not([data-style="terminal"]) .ds-sheet { border-radius: var(--r-xl) var(--r-xl) 0 0; background: var(--m3-sc); }
 :root:not([data-style="terminal"]) .ds-sheet__handle { display: block; }
-:root:not([data-style="terminal"]) .ds-nav { border: 0; border-radius: var(--r-xl); }
-:root:not([data-style="terminal"]) .ds-nav__item { border-radius: var(--r-full); }
+:root:not([data-style="terminal"]) .ds-nav:not(.ds-nav--flush) { border-radius: var(--r-lg); }
+:root:not([data-style="terminal"]) .ds-nav__item { border-radius: var(--r-sm); }
 :root:not([data-style="terminal"]) .ds-nav__item.is-on { background: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
 :root:not([data-style="terminal"]) .ds-label { text-transform: none; letter-spacing: .02em; font-size: var(--text-small); }
 :root:not([data-style="terminal"]) .ds-metric__label, :root:not([data-style="terminal"]) .ds-nav__label { text-transform: none; letter-spacing: .02em; }

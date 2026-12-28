@@ -2,6 +2,12 @@
 
 Generated from docs/changelog.js.
 
+## 0.5.0, 2026-12-28
+
+- Better: One spacing scale with roles, one corner family and one surface model for both styles. No pill buttons.
+- Fixed: Every border is closed, boxes never touch, and no scrollbar is drawn.
+- New: A geometry check measures every screen at both widths and fails the build on a breach.
+
 ## 0.4.0, 2026-12-28
 
 - New: Composition rules, layout primitives and eight screen recipes, each for phone and desktop.

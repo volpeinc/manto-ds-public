@@ -3,7 +3,7 @@
    On the last page Next becomes a Close button (the same slot, the same size), so nothing moves.
    Back keeps its slot on page one (invisible), so the indicator never shifts either. */
 .ds-carousel-nav { display: grid; justify-items: center; gap: var(--space-12); width: 100%; }
-.ds-carousel-nav__dots { display: flex; align-items: center; gap: var(--space-6); }
+.ds-carousel-nav__dots { display: flex; align-items: center; gap: var(--space-control); }
 .ds-carousel-nav__dot { position: relative; width: var(--size-pip); height: var(--size-pip); padding: 0; border: 0; border-radius: var(--r-full); background: var(--s3);
   transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); } /* ds-lint-allow: motion-props (width is the indicator morph, one 6px element) */
 /* The dot is small, the tap target is not. */

@@ -1,4 +1,10 @@
 /* base.css: reset, type roles, focus. Token-only. */
+/* Geometry (DESIGN.md): a control is outlined more strongly than the panel holding it. */
+:root { --line-control: color-mix(in srgb, var(--tp) 22%, transparent); --size-ctl-lg: var(--size-control-lg); }
+@media (pointer: fine) { :root { --size-ctl-lg: var(--size-control); } }
+/* Scrollbars are never drawn; content still scrolls. */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -30,13 +36,13 @@ button, [role="button"], [role="tab"], [role="switch"] { user-select: none; -web
 .ds-up { color: var(--ok); } .ds-down { color: var(--err); }
 
 /* Section header */
-.ds-sec { display: flex; align-items: baseline; justify-content: space-between; margin: var(--space-18) 0 var(--space-8); }
+.ds-sec { display: flex; align-items: baseline; justify-content: space-between; margin: var(--space-region) 0 var(--space-8); }
 .ds-sec .ds-label { color: var(--ts); }
 
 /* Layout helpers */
 .ds-row-flex { display: flex; align-items: center; gap: var(--space-8); }
 .ds-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
-.ds-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }
+.ds-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-control); }
 .ds-scroll-x { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
 .ds-scroll-x::-webkit-scrollbar { display: none; }
 /* Craft: wrapping. Headings balance, prose avoids orphans. */
@@ -68,7 +74,6 @@ p, li, .ds-body, .ds-small { text-wrap: pretty; }
   mask-image: linear-gradient(transparent, black var(--space-16), black calc(100% - var(--space-16)), transparent), linear-gradient(black, black);
   -webkit-mask-size: calc(100% - var(--ds-sb)) 100%, var(--ds-sb) 100%; mask-size: calc(100% - var(--ds-sb)) 100%, var(--ds-sb) 100%;
   -webkit-mask-position: left top, right top; mask-position: left top, right top; }
-.ds-fade-bar { --ds-sb: var(--space-16); scrollbar-width: thin; }
 
 .ds-safe-top { padding-top: env(safe-area-inset-top); }
 .ds-safe-bottom { padding-bottom: env(safe-area-inset-bottom); }

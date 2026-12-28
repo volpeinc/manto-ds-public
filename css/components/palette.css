@@ -2,7 +2,7 @@
 .ds-palette { position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); background: var(--s2); color: var(--tp); border: 0; }
 .ds-palette[open] { display: flex; flex-direction: column; }
 .ds-palette::backdrop { background: color-mix(in oklab, black var(--opacity-scrim), transparent); }
-.ds-palette__bar { display: flex; align-items: center; gap: var(--space-control); padding: var(--space-8); border-bottom: var(--border-hairline) solid var(--line); }
+.ds-palette__bar { display: flex; align-items: center; gap: var(--space-control); padding: var(--space-8); }
 .ds-palette__bar > .ds-input { flex: 1; }
 .ds-palette__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-8); list-style: none; }
 .ds-palette__item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); min-height: var(--size-ctl); padding: 0 var(--space-12); border-radius: var(--r-sm); cursor: pointer; }

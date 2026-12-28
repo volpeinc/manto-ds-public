@@ -121,3 +121,17 @@ Shown live in the review page, section Craft.
 - **Faded edges.** Scrollers fade with `.ds-fade-x` or `.ds-fade-y` instead of cutting content.
 
 **D-026.** Reduced motion drops travel but never state or finger-tracking transforms; hold times (`--dur-hold-*`) ignore `--motion-k`; no motion personality eases in; controls are not text-selectable.
+
+## Geometry (measured, D-030)
+
+Checked on the rendered page by `scripts/geometry-check.mjs` (every recipe, kit section and the review page, both skins, 1280 and 360px). `npm run check` fails on any finding.
+
+1. **Borders are closed.** All four sides or none. Lists are one closed box whose rows are split by a 1px gap; tables band their rows with fills. No underlines, side bars or top rules.
+2. **Spacing has roles.** `inline` 4 (mark and its label), `control` 8 (between controls), `related` 12 (parts of one thing), `group` 16 (inside a box), `region` 24 (between boxes), `section` 40. Nothing else.
+3. **Boxes never touch.** At least 8px between two boxes, and at least 8px from a box's side to its text.
+4. **A container spaces its children.** Cards, stacks and forms use `gap`; children carry no outer margin.
+5. **One corner family.** Terminal is square. Material is 6px on controls, 8px on boxes, 10px on overlays. Full round only for switches, radios, dots and avatars. No pill buttons.
+6. **One surface model in both skins.** Page `--bg`; panel `--s1` with `--line` and a soft lift; control `--s2` with the stronger `--line-control`; input recessed on `--bg`; current item filled and fully outlined. Skins change corners, type and line strength, nothing else.
+7. **No scrollbars are drawn.** Content still scrolls; no box inside a page gets its own vertical scroll.
+
+A deliberate exception carries `data-geo-allow="reason"`.

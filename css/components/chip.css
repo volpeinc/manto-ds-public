@@ -1,6 +1,6 @@
 /* chip.css: filter chips, status pips. Hit area is expanded to 44px. */
 .ds-chip {
-  position: relative; display: inline-flex; align-items: center; gap: var(--space-6);
+  position: relative; display: inline-flex; align-items: center; gap: var(--space-control);
   min-height: var(--size-control-sm); padding: 0 var(--space-12);
   background: transparent; color: var(--ts);
   border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm);
@@ -20,5 +20,5 @@
 .ds-pip--err { background: var(--err); } .ds-pip--live { background: var(--pop); }
 
 /* Count badge */
-.ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 var(--space-4);
+.ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 var(--space-8);
   background: var(--err); color: var(--bg); border-radius: var(--r-full); font: var(--weight-title) var(--text-label)/1 var(--font-ui); }

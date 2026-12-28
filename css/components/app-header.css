@@ -1,19 +1,17 @@
 /* app-header: the one top row of every VOLPE app (D-028), drawn by MANTO.shell and never by hand.
    Fixed height, one line. Order: lockup, context, places, actions (primary last).
    It adapts to its own width: below medium the bottom nav carries the places. */
-.ds-appbar { container-type: inline-size; flex: none; background: var(--s1); border-bottom: var(--border-hairline) solid var(--line); color: var(--tp); padding-top: env(safe-area-inset-top); }
+.ds-appbar { container-type: inline-size; flex: none; background: var(--s1); color: var(--tp); padding-top: env(safe-area-inset-top); }
 .ds-appbar__row { display: flex; align-items: center; gap: var(--space-16); height: var(--size-appbar); padding: 0 var(--space-16); white-space: nowrap; }
 .ds-appbar__brand { flex: none; }
 .ds-appbar__brand .ds-byline { font-size: var(--text-headline); }
-.ds-appbar__context { display: flex; align-items: center; gap: var(--space-8); min-width: var(--size-control-lg); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-small)/1 var(--font-ui); }
+.ds-appbar__context { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-8); min-width: var(--size-control-lg); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-small)/1 var(--font-ui); }
 .ds-appbar__context-label { color: var(--ts); text-transform: uppercase; letter-spacing: var(--tracking-label); font-size: var(--text-label); }
 .ds-appbar__context-value { overflow: hidden; text-overflow: ellipsis; }
 .ds-appbar__context-value.is-empty { color: var(--ts); }
-.ds-appbar__nav { display: none; align-self: stretch; gap: var(--space-4); margin-left: var(--space-8); min-width: 0; }
-.ds-appbar__link { position: relative; display: inline-flex; align-items: center; min-width: var(--size-hit); padding: 0 var(--space-12); color: var(--ts); font: var(--weight-title) var(--text-body)/1 var(--font-ui); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
-.ds-appbar__link::after { content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(var(--border-hairline) * -1); height: var(--border-focus); background: var(--ac); opacity: 0; }
-.ds-appbar__link[aria-current="page"] { color: var(--tp); }
-.ds-appbar__link[aria-current="page"]::after { opacity: 1; }
+.ds-appbar__nav { display: none; align-items: center; gap: var(--space-4); margin-left: var(--space-8); min-width: 0; }
+.ds-appbar__link { display: inline-flex; align-items: center; min-width: var(--size-hit); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid transparent; border-radius: var(--r-sm); color: var(--ts); font: var(--weight-title) var(--text-body)/1 var(--font-ui); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.ds-appbar__link[aria-current="page"] { color: var(--tp); background: var(--s2); border-color: var(--line-control); }
 .ds-appbar__actions { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; }
 .ds-appbar__search, .ds-appbar__action, .ds-appbar__more { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); height: var(--size-control-sm); min-width: var(--size-control-sm); padding: 0 var(--space-12); background: transparent; color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-small)/1 var(--font-ui); transition: transform var(--dur-press) var(--ease-ui), border-color var(--dur-fast) var(--ease-out); }
 .ds-appbar__search::before, .ds-appbar__action::before, .ds-appbar__more::before { content: ""; position: absolute; inset: calc((var(--size-control-sm) - var(--size-hit)) / 2) 0; }
@@ -21,8 +19,9 @@
 .ds-appbar__search { color: var(--ts); }
 .ds-appbar__search .ds-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
 .ds-appbar__search-text, .ds-appbar__key { display: none; }
-.ds-appbar__key { min-width: var(--size-icon-sm); padding: var(--space-2) var(--space-4); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-label)/1 var(--font-num); text-align: center; }
+.ds-appbar__key { min-width: var(--size-icon-sm); padding: var(--space-4) var(--space-8); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-label)/1 var(--font-num); text-align: center; }
 .ds-appbar__action { display: none; }
+.ds-appbar__more { padding: 0 var(--space-8); }
 .ds-appbar__menu { position: fixed; inset: auto; margin: var(--space-4) 0 0; padding: var(--space-4); background: var(--s2); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float); }
 .ds-appbar__menu-item { display: block; width: 100%; min-height: var(--size-hit); padding: 0 var(--space-16); background: transparent; color: inherit; border: 0; border-radius: var(--r-sm); font: var(--weight-label) var(--text-body)/1 var(--font-ui); text-align: left; }
 .ds-appbar__action--primary { background: var(--pop); border-color: var(--pop); color: var(--pop-text); }
@@ -31,13 +30,13 @@
   .ds-appbar__search:hover, .ds-appbar__action:not(.ds-appbar__action--primary):hover { border-color: var(--ac); }
 }
 @container (max-width: 599px) { .ds-appbar__context-label { display: none; } .ds-appbar__row { gap: var(--space-8); padding: 0 var(--space-12); } .ds-appbar__brand .ds-byline { font-size: var(--text-body); } }
-@container (min-width: 600px) { .ds-appbar__nav { display: flex; } .ds-appbar__action { display: inline-flex; } .ds-appbar__more { display: none; } }
+@container (min-width: 600px) { .ds-appbar__nav { display: none; align-items: center; gap: var(--space-4); margin-left: var(--space-8); min-width: 0; } .ds-appbar__action { display: inline-flex; } .ds-appbar__more { display: none; } }
 @container (min-width: 1000px) {
   .ds-appbar__search { justify-content: flex-start; min-width: calc(var(--size-control-lg) * 3); }
   .ds-appbar__search-text { display: inline; margin-right: auto; }
   .ds-appbar__key { display: inline-block; }
 }
 /* Phone only, drawn by the shell: primary action under the thumb, places in a bottom bar. */
-.ds-shell__thumb { flex: none; padding: var(--space-8) var(--space-16); }
+.ds-shell__thumb { flex: none; padding: var(--space-12) var(--space-16); }
 .ds-shell__nav { flex: none; }
 @media (min-width: 600px) { .ds-shell__thumb, .ds-shell__nav { display: none; } }

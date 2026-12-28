@@ -1,5 +1,5 @@
 /* progress-labelled.css: a named .ds-bar, and the indeterminate run. */
-.ds-progress { display: flex; flex-direction: column; gap: var(--space-inline); }
+.ds-progress { display: flex; flex-direction: column; gap: var(--space-8); }
 .ds-progress__head { display: flex; justify-content: space-between; gap: var(--space-related); font-size: var(--text-small); color: var(--ts); font-variant-numeric: tabular-nums; }
 .ds-progress--indeterminate .ds-bar > i { width: 40%; transition: none; animation: ds-run calc(var(--dur-wave) * 1.5) var(--ease-in-out) infinite; }
 @keyframes ds-run { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

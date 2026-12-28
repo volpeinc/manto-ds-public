@@ -1,6 +1,11 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.5.0', date: '2026-12-28', items: [
+      { type: 'better', text: 'One spacing scale with roles, one corner family and one surface model for both styles. No pill buttons.' },
+      { type: 'fixed', text: 'Every border is closed, boxes never touch, and no scrollbar is drawn.' },
+      { type: 'new', text: 'A geometry check measures every screen at both widths and fails the build on a breach.' },
+    ] },
     { version: '0.4.0', date: '2026-12-28', items: [
       { type: 'new', text: 'Composition rules, layout primitives and eight screen recipes, each for phone and desktop.' },
       { type: 'new', text: 'Kit bench: every part and screen at both widths side by side.' },

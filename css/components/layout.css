@@ -28,8 +28,8 @@
 
 /* Workspace: navigate, work, inspect. Narrow containers show the stage and stack the docks under it. */
 .ds-workspace { container-type: inline-size; flex: 1; min-height: 0; overflow: auto; }
-.ds-workspace__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--border-hairline); min-height: 100%; background: var(--line); }
-.ds-workspace__dock, .ds-workspace__stage, .ds-workspace__inspector { background: var(--bg); min-width: 0; padding: var(--space-16); }
+.ds-workspace__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding: var(--space-8); min-height: 100%; }
+.ds-workspace__dock, .ds-workspace__stage, .ds-workspace__inspector { background: var(--s1); border: var(--border-hairline) solid var(--line); border-radius: var(--r); min-width: 0; padding: var(--space-16); }
 .ds-workspace__stage { order: -1; }
 
 @container (min-width: 700px) {
