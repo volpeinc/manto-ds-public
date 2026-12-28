@@ -30,7 +30,7 @@ section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--fo
 .rx-grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .rx { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
 .rx__stage { position: relative; overflow: hidden; height: 360px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-8); }
-#rx-popover .rx__stage, #rx-origin-menu .rx__stage { justify-content: flex-start; }
+#rx-popover .rx__stage, #rx-origin-menu .rx__stage, #rx-view-morph .rx__stage { justify-content: flex-start; }
 section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-width: 70ch; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-24); align-items: start; }
 .why { border-left: 2px solid var(--ac); padding: var(--space-4) 0 var(--space-4) var(--space-12); font-size: var(--text-small); color: var(--ts); }
@@ -63,8 +63,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 .elev div { height: 84px; display: grid; place-items: center; text-align: center; background: var(--s1); border: 1px solid var(--line); border-radius: var(--r); font-size: var(--text-label); color: var(--ts); padding: var(--space-8); }
 /* motion */
 .lane { position: relative; height: 28px; margin: var(--space-6) 0; background: var(--s2); border-radius: var(--r-sm); }
-.lane i { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; background: var(--pop); border-radius: var(--r-pip, 0); transition: transform 900ms var(--c, linear); }
-.lane.go i { transform: translateX(var(--run)); }
+.lane i { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; background: var(--pop); border-radius: var(--r-pip, 0); }
 .lane__n { position: absolute; right: var(--space-8); top: 6px; font-size: var(--text-label); color: var(--ts); }
 .dur { display: flex; align-items: center; gap: var(--space-8); font-size: var(--text-label); color: var(--ts); margin: 3px 0; }
 .dur i { display: block; height: 8px; background: var(--pop); }
@@ -669,8 +668,25 @@ $('#space-demo').innerHTML = [2,4,6,8,10,12,14,16,18,20,24].map(n => `<div class
 /* motion demos */
 const CURVES = [['ease-ui (personality)', 'var(--ease-ui)'], ['ease-out', 'var(--ease-out)'], ['in-out', 'var(--ease-in-out)'], ['drawer', 'var(--ease-drawer)'], ['spring snappy', 'var(--ease-spring-snappy)'], ['spring soft', 'var(--ease-spring-soft)'], ['spring bouncy (celebrations)', 'var(--ease-spring-bouncy)'], ['bold (celebrations only)', 'var(--ease-bold)'], ['linear (never)', 'linear']];
 $('#lanes').innerHTML = CURVES.map(([n, c]) => `<div class="lane" style="--c:${c}"><i></i><span class="lane__n">${n}</span></div>`).join('');
-const runDist = () => `${($('#lanes').clientWidth - 28) / 1.1}px`; // the spare tenth is for overshoot
-$('#play').onclick = () => { $$('.lane').forEach(l => { l.style.setProperty('--run', runDist()); l.classList.remove('go'); void l.offsetWidth; requestAnimationFrame(() => l.classList.add('go')); }); setTimeout(() => $$('.lane').forEach(l => l.classList.remove('go')), 1400); };
+// Each dot runs the full lane. Overshoot curves bounce off the end walls, so nothing leaves the frame.
+let laneRaf = 0;
+$('#play').onclick = () => {
+  cancelAnimationFrame(laneRaf);
+  const run = $('#lanes').clientWidth - 28, lanes = $$('.lane');
+  const probes = (from) => lanes.map((l) => { const a = l.animate([], { duration: 900, fill: 'both', easing: getComputedStyle(l).getPropertyValue('--c').trim() }); return { a, dot: l.querySelector('i'), from }; });
+  const wall = (p) => (p > 1 ? 2 - p : p < 0 ? -p : p);
+  const play = (back) => {
+    const list = probes(back);
+    const frame = () => {
+      let running = false;
+      for (const { a, dot, from } of list) { const p = wall(a.effect.getComputedTiming().progress ?? 1); dot.style.transform = `translateX(${run * (from ? 1 - p : p)}px)`; running ||= a.playState !== 'finished'; }
+      if (running) laneRaf = requestAnimationFrame(frame);
+      else if (!back) setTimeout(() => play(true), 500);
+    };
+    frame();
+  };
+  play(false);
+};
 function durs() { const cs = getComputedStyle(root); const row = ([n, k]) => { probe.style.transitionDuration = `var(--dur-${k})`; const v = Math.round(parseFloat(getComputedStyle(probe).transitionDuration) * 1000); return `<div class="dur"><span style="width:96px">${n}</span><i style="width:${v/500*50}%"></i><span>${v}ms</span></div>`; }; $('#durs').innerHTML = [['tick','tick'],['press in','press'],['press out','press-out'],['segment fade','fast'],['wizard step','step'],['sheet in','enter'],['sheet out','exit'],['page','page'],['celebrate','slow']].map(row).join(''); } durs();
 const mq = matchMedia('(prefers-reduced-motion: reduce)'); const rmUpd = () => $('#rm').textContent = mq.matches ? 'Your system requests reduced motion: transforms are off, opacity fades only (120ms linear).' : 'Your system allows motion. With prefers-reduced-motion: reduce, press scale, sheet slides, list rises and the wavy bar are disabled and only opacity fades remain.'; rmUpd(); mq.onchange = rmUpd;
 

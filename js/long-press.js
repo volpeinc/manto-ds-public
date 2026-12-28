@@ -5,11 +5,14 @@
   MANTO.longPress = (el, { menu, duration, onOpen, onClose } = {}) => {
     const SLOP = 8;
     let id = null, timer = 0, origin = null, opened = false, unhold = null;
-    el.classList.add('ds-longpress');
+    el.classList.add('ds-longpress', 'ds-fillbtn');
+    const label = document.createElement('span');
+    label.className = 'ds-fillbtn__label';
+    label.append(...el.childNodes);
     const fill = document.createElement('span');
-    fill.className = 'ds-longpress__fill';
+    fill.className = 'ds-fillbtn__level';
     fill.setAttribute('aria-hidden', 'true');
-    el.appendChild(fill);
+    el.append(fill, label);
     if (menu) { el.setAttribute('aria-haspopup', 'menu'); el.setAttribute('aria-expanded', 'false'); menu.hidden = true; }
 
     const items = () => (menu ? [...menu.querySelectorAll('[role="menuitem"]:not(:disabled)')] : []);
@@ -100,7 +103,8 @@
         menu?.removeEventListener('keydown', menuKey);
         menu?.removeEventListener('click', pick);
         fill.remove();
-        el.classList.remove('ds-longpress');
+        el.append(...label.childNodes); label.remove();
+        el.classList.remove('ds-longpress', 'ds-fillbtn');
       },
     };
   };

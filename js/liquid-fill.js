@@ -4,13 +4,13 @@
 (() => {
   const MANTO = (window.MANTO = window.MANTO || {});
   MANTO.liquidFill = (el, { onChange } = {}) => {
-    el.classList.add('ds-liquid');
+    el.classList.add('ds-liquid', 'ds-fillbtn');
     if (!el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', 'false');
     const label = document.createElement('span');
-    label.className = 'ds-liquid__label';
+    label.className = 'ds-fillbtn__label';
     label.append(...el.childNodes);
     const glass = document.createElement('span');
-    glass.className = 'ds-liquid__glass';
+    glass.className = 'ds-fillbtn__level';
     glass.setAttribute('aria-hidden', 'true');
     el.append(glass, label);
     const click = () => {
@@ -27,7 +27,7 @@
         glass.remove();
         el.append(...label.childNodes);
         label.remove();
-        el.classList.remove('ds-liquid');
+        el.classList.remove('ds-liquid', 'ds-fillbtn');
       },
     };
   };

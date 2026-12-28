@@ -159,16 +159,15 @@ Files: [`js/scroll-header.js`](../js/scroll-header.js), [`css/recipes/scroll-hea
 
 ## View morph
 
-**The thing you touched is the thing that opens.**
+**The thing you touched is the thing that opens, and the rest make room.**
 
-Tap or click a card (Enter works too). Close with the button or Escape.
+Tap or click a card (Enter works too). Tap it again, Close or Escape to shut it.
 
 ```text
-view-morph: the card's surface grows into its detail view. Transforms and opacity only, text is never scaled.
-Two nested clipping windows move against each other: the outer one owns the top edge, the inner one the bottom.
-Markup inside el: [data-ds-list] holding [data-ds-morph="key"] buttons, and hidden
-[data-ds-detail="key"] views (first child = the title the card shares), each with a [data-ds-close] button.
-opts: { onChange(key|null) }.
+view-morph: a card opens into its detail in place and pushes the cards below it, one open at a time.
+The title never changes element, so nothing swaps or flickers; CSS grid rows carry the motion.
+Markup inside el: [data-ds-morph="key"] head buttons inside .ds-morph__card, each followed by
+.ds-morph__body > div. opts: { onChange(key|null) }.
 ```
 
 Files: [`js/view-morph.js`](../js/view-morph.js), [`css/recipes/view-morph.css`](../css/recipes/view-morph.css), [demo](../docs/recipes/view-morph.js).

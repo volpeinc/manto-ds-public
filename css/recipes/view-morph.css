@@ -1,15 +1,10 @@
-.ds-morph { display: grid; position: relative; }
-.ds-morph > * { grid-area: 1 / 1; min-width: 0; align-self: start; }
-.ds-morph [hidden] { display: none; }
-.ds-morph__list { display: grid; gap: var(--space-8); }
-.ds-morph__card, .ds-morph__detail { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); padding: var(--space-16); background: var(--s2); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r); font: inherit; text-align: left; }
-.ds-morph__card { min-height: var(--size-hit); cursor: pointer; touch-action: manipulation; }
-.ds-morph__detail { min-height: calc(var(--size-row) * 4); border-color: transparent; }
-/* The windows draw the outline, so it stays whole while the surface grows. */
-.ds-morph__top, .ds-morph__bottom { position: relative; overflow: clip; border-radius: var(--r); }
-.ds-morph__top { z-index: var(--z-raised); }
-.ds-morph__top::after, .ds-morph__bottom::after { content: ""; position: absolute; inset: 0; pointer-events: none; border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
-/* The top window only draws the top edge: its sides would run past the bottom window. */
-.ds-morph__top::after { border-color: var(--line) transparent transparent; }
-.ds-morph__bottom::after { border-top-color: transparent; }
+/* view-morph: rows go from 0fr to 1fr, so the neighbours are pushed by real layout, frame by frame. */
+.ds-morph { display: grid; gap: var(--space-8); width: 100%; }
+.ds-morph__card { background: var(--s2); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
+.ds-morph__head { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; min-height: var(--size-hit); padding: var(--space-16); color: var(--tp); font: inherit; text-align: left; border-radius: inherit; cursor: pointer; touch-action: manipulation; }
+.ds-morph__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-enter) var(--ease-out); } /* ds-lint-allow: motion-props */
+.ds-morph__body > div { overflow: hidden; min-height: 0; }
+.ds-morph__content { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); padding: 0 var(--space-16) var(--space-16); }
+.ds-morph__card.is-open > .ds-morph__body { grid-template-rows: 1fr; }
 @media (hover: hover) and (pointer: fine) { .ds-morph__card:hover { border-color: var(--ac); } }
+@media (prefers-reduced-motion: reduce) { .ds-morph__body { transition: none; } }
