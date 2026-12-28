@@ -35,6 +35,11 @@
   --size-stepper-val: 64px;
   --size-appbar:   56px;
   --size-appfoot:  32px;
+  --size-ctl:      44px;
+  --size-dock:     280px;
+  --size-aside:    320px;
+  --size-drawer:   420px;
+  --size-dialog:   440px;
   --border-hairline: 1px;
   --border-strong: 1.5px;
   --border-focus:  2px;
@@ -118,6 +123,12 @@
   --space-48:      calc(48px * var(--density));
   --space-64:      calc(64px * var(--density));
   --space-80:      calc(80px * var(--density));
+  --space-inline:  calc(4px * var(--density));
+  --space-control: calc(8px * var(--density));
+  --space-related: calc(12px * var(--density));
+  --space-group:   calc(16px * var(--density));
+  --space-region:  calc(24px * var(--density));
+  --space-section: calc(40px * var(--density));
   --dur-press:     calc(120 * var(--motion-k) * 1ms);
   --dur-press-out: calc(160 * var(--motion-k) * 1ms);
   --dur-fast:      calc(140 * var(--motion-k) * 1ms);

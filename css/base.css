@@ -34,7 +34,6 @@ button, [role="button"], [role="tab"], [role="switch"] { user-select: none; -web
 .ds-sec .ds-label { color: var(--ts); }
 
 /* Layout helpers */
-.ds-stack { display: flex; flex-direction: column; gap: var(--space-10); }
 .ds-row-flex { display: flex; align-items: center; gap: var(--space-8); }
 .ds-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
 .ds-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); }

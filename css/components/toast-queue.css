@@ -1,0 +1,12 @@
+/* toast-queue.css: the stack that holds .ds-toast. Bottom on a phone, bottom right on a desktop. */
+.ds-toasts { position: fixed; inset: auto 0 0 0; z-index: var(--z-toast); width: auto; height: auto; margin: 0; padding: var(--space-16); padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom)); background: transparent; border: 0; overflow: visible; pointer-events: none; }
+.ds-toasts:popover-open { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-control); }
+.ds-toasts > .ds-toast { max-width: none; pointer-events: auto; transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.ds-toasts > .ds-toast.is-leaving { opacity: 0; transform: translateY(var(--space-12)); transition-duration: var(--dur-exit); }
+@starting-style { .ds-toasts > .ds-toast { opacity: 0; transform: translateY(var(--space-12)); } }
+.ds-toasts .ds-toast__text { flex: 1; min-width: 0; }
+.ds-toasts > .ds-toast[data-tone="err"] { border-color: var(--err); }
+.ds-toasts > .ds-toast[data-tone="err"]::before { content: "!"; color: var(--err); font-weight: var(--weight-display); }
+.ds-toasts > .ds-toast[data-tone="ok"]::before { content: "\2713"; color: var(--ok); }
+@media (min-width: 600px) { .ds-toasts { inset: auto 0 0 auto; width: var(--size-aside); box-sizing: content-box; } }
+@media (prefers-reduced-motion: reduce) { .ds-toasts > .ds-toast, .ds-toasts > .ds-toast.is-leaving { transform: none; } }

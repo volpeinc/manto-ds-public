@@ -21,7 +21,7 @@ const VIEWS = {
         <p class="ds-small">Verified, Opinionated, Local-first, Private, Ethical.</p>
       </section>` },
 };
-const view = document.getElementById('view'), tabs = document.getElementById('tabs');
+const view = document.getElementById('view');
 const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
 const setSheet = (on) => { sheet.classList.toggle('is-open', on); scrim.classList.toggle('is-open', on); };
 view.addEventListener('click', (e) => { if (e.target.closest('[data-open]')) setSheet(true); });
@@ -36,10 +36,7 @@ function show(id) {
   shell.setPlace(id);
   document.getElementById('app').classList.toggle('is-about', id === 'about');
   mounted = v.mount ? v.mount(view) : [];
-  tabs.querySelectorAll('.ds-nav__item').forEach(b => { const on = b.dataset.id === id; b.classList.toggle('is-on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
 }
-tabs.innerHTML = Object.entries(VIEWS).map(([id, v]) => `<button class="ds-nav__item" data-id="${id}"><span class="ds-nav__label">${v.label}</span></button>`).join('');
-tabs.addEventListener('click', e => { const b = e.target.closest('.ds-nav__item'); if (b) show(b.dataset.id); });
 const shell = MANTO.shell(document.getElementById('app'), {
   name: APP.name, tails: APP.tails, about: APP.about, changelog: CHANGELOG,
   places: Object.entries(VIEWS).map(([id, v]) => ({ id, label: v.label })), onPlace: show,

@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- MANTO screen recipe: Settings. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Settings, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page ds-page--reading">
+  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">Settings</h1></div></header>
+  <section class="ds-card"><div class="ds-card__head"><h2 class="ds-title">Training</h2></div>
+    <div class="ds-switchrow"><span id="s1">Rest timer</span><button type="button" class="ds-toggle" aria-checked="true" aria-labelledby="s1"></button></div>
+    <div class="ds-switchrow"><span id="s2">Vibrate on finish</span><button type="button" class="ds-toggle" aria-labelledby="s2"></button></div>
+    <label class="ds-formfield"><span class="ds-formfield__label">Units</span><select class="ds-input ds-input--select"><option>Kilograms</option><option>Pounds</option></select></label>
+  </section>
+  <section class="ds-card"><div class="ds-card__head"><h2 class="ds-title">Data</h2></div>
+    <div class="ds-cluster ds-cluster--between"><span class="ds-body">Export everything</span><button type="button" class="ds-btn" id="export">Export</button></div>
+    <div class="ds-cluster ds-cluster--between"><span class="ds-body">Delete all sessions</span><button type="button" class="ds-btn ds-btn--danger" id="wipe">Delete</button></div>
+  </section>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+SCREEN({ current: 'settings' });
+const toast = MANTO.toasts();
+document.querySelectorAll('.ds-toggle').forEach((t) => MANTO.toggle(t));
+document.getElementById('export').onclick = () => toast.push({ text: 'Export saved' });
+document.getElementById('wipe').onclick = async () => {
+  if (await MANTO.confirm({ title: 'Delete all sessions?', body: '12 sessions are removed from this device.', action: 'Delete sessions', danger: true })) toast.push({ text: 'Sessions deleted', undo: () => {} });
+};
+</script>
+</body>
+</html>

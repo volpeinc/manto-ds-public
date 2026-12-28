@@ -1,0 +1,5 @@
+/* tooltip.css: a name for an icon control. Fine pointer and keyboard focus only; phones show labels instead. */
+.ds-tooltip { position: fixed; inset: auto; margin: 0; width: max-content; max-width: var(--size-aside); padding: var(--space-4) var(--space-8); background: var(--tp); color: var(--bg); border: 0; border-radius: var(--r-sm); font-size: var(--text-small); pointer-events: none; opacity: 0; transition: opacity var(--dur-tick) var(--ease-out); }
+.ds-tooltip:popover-open { opacity: 1; }
+@starting-style { .ds-tooltip:popover-open { opacity: 0; } }
+.ds-tooltip[data-instant] { transition: none; }

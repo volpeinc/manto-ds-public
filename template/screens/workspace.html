@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- MANTO screen recipe: Workspace. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Workspace, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main class="ds-workspace"><div class="ds-workspace__grid">
+  <aside class="ds-workspace__dock ds-stack"><span class="ds-label">Layers</span><div class="ds-list" id="layers"></div></aside>
+  <section class="ds-workspace__stage ds-stack"><div class="ds-cluster ds-cluster--between"><span class="ds-label">Plate preview</span><span class="ds-small">A3, 55 lpi</span></div><div class="ds-card ds-empty"><h2 class="ds-empty__title">No artwork</h2><button type="button" class="ds-btn">Open file</button></div></section>
+  <aside class="ds-workspace__inspector ds-stack"><span class="ds-label">Screen</span>
+    <label class="ds-formfield"><span class="ds-formfield__label">Angle</span><span class="ds-affix"><input class="ds-input" type="number" value="45"><span class="ds-affix__unit">deg</span></span></label>
+    <label class="ds-formfield"><span class="ds-formfield__label">Dot shape</span><select class="ds-input ds-input--select"><option>Round</option><option>Line</option></select></label>
+  </aside>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+SCREEN({ current: 'home', context: '', actions: [{ label: 'Export', primary: true, onClick: () => {} }] });
+document.getElementById('layers').innerHTML = ['Cyan', 'Magenta', 'Yellow', 'Key'].map((n) => `<div class="ds-listrow ds-listrow--dense"><span class="ds-listrow__main"><span class="ds-listrow__title">${n}</span></span></div>`).join('');
+</script>
+</body>
+</html>

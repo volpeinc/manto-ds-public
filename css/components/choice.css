@@ -1,0 +1,12 @@
+/* choice.css: checkbox (with indeterminate), radio, and the row that holds a switch. */
+.ds-check { display: flex; align-items: center; gap: var(--space-control); min-height: var(--size-ctl); cursor: pointer; }
+.ds-check__box { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-content: center; width: var(--size-icon); height: var(--size-icon); background: var(--s1); border: var(--border-strong) solid var(--tm); border-radius: var(--r-xs, 0); cursor: pointer; transition: background-color var(--dur-press) var(--ease-out), border-color var(--dur-press) var(--ease-out); }
+.ds-check__box::before { content: ""; width: var(--space-14); height: var(--space-14); }
+.ds-check__box:checked, .ds-check__box[type="checkbox"]:indeterminate { background: var(--pop); border-color: var(--pop); }
+.ds-check__box:checked::before { background: var(--pop-text); clip-path: polygon(0 52%, 14% 38%, 38% 62%, 86% 12%, 100% 26%, 38% 90%); }
+.ds-check__box[type="checkbox"]:indeterminate::before { background: var(--pop-text); clip-path: inset(40% 0 40% 0); }
+.ds-check__box[type="radio"] { border-radius: 50%; }
+.ds-check__box[type="radio"]:checked::before { width: var(--space-10); height: var(--space-10); border-radius: 50%; clip-path: none; }
+.ds-check__box:disabled { opacity: var(--opacity-disabled); cursor: default; }
+.ds-check:has(:disabled) { color: var(--tm); cursor: default; }
+.ds-switchrow { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); min-height: var(--size-hit); }

@@ -1,0 +1,4 @@
+/* field-error.css: the message under a field. A glyph and words, never colour alone. */
+.ds-fielderror { display: flex; align-items: baseline; gap: var(--space-inline); color: var(--err); font-size: var(--text-small); }
+.ds-fielderror::before { content: "!"; font-weight: var(--weight-title); }
+.ds-fielderror:empty, .ds-fielderror[hidden] { display: none; }

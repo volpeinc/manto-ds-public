@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- MANTO screen recipe: Sign in. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Sign in, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app app--bare" id="app">
+<main>
+  <form class="ds-signin ds-form" id="f" novalidate>
+    <h1 class="ds-signin__title" id="brand"></h1>
+    <label class="ds-formfield"><span class="ds-formfield__label">Email</span><input class="ds-input" type="email" required autocomplete="username"></label>
+    <label class="ds-formfield"><span class="ds-formfield__label">Password</span><input class="ds-input" type="password" required minlength="8" autocomplete="current-password"></label>
+    <button type="submit" class="ds-btn ds-btn--primary">Sign in</button>
+  </form>
+</main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+if (q.get('style')) document.documentElement.dataset.style = q.get('style');
+document.getElementById('brand').innerHTML = VOLPE.byline('DEMO', { ds: true });
+const toast = MANTO.toasts();
+MANTO.validate(document.getElementById('f'), { onSubmit: () => toast.push({ text: 'Signed in' }) });
+</script>
+</body>
+</html>

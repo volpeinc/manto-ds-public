@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- MANTO screen recipe: Log. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Log, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page">
+  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">Log</h1></div><div class="ds-pagehead__facts"><span>5 entries</span><span>Last 10 days</span></div></header>
+  <div class="ds-attached">
+    <div class="ds-filterbar"><input class="ds-input" type="search" placeholder="Filter exercises" aria-label="Filter exercises" id="filter"></div>
+    <div class="ds-table-wrap"><table class="ds-table" id="log">
+      <thead><tr><th scope="col"><input type="checkbox" class="ds-check__box" data-select-all aria-label="Select all"></th><th scope="col" data-sort="text"><button class="ds-table__sort" type="button">Exercise</button></th><th scope="col" data-sort="text"><button class="ds-table__sort" type="button">Date</button></th><th scope="col" class="ds-table__num" data-sort="number"><button class="ds-table__sort" type="button">Reps</button></th><th scope="col" class="ds-table__num" data-sort="number"><button class="ds-table__sort" type="button">Load</button></th></tr></thead>
+      <tbody><tr data-row><td class="ds-table__select" data-label="Select"><input type="checkbox" class="ds-check__box" data-select aria-label="Select 28 Dec Ring dips"></td><td data-label="Exercise">Ring dips</td><td class="ds-table__date" data-label="Date">28 Dec</td><td class="ds-table__num" data-label="Reps"><span>32</span></td><td class="ds-table__num" data-label="Load"><span><span>0</span><span class="ds-table__unit">kg</span></span></td></tr><tr data-row><td class="ds-table__select" data-label="Select"><input type="checkbox" class="ds-check__box" data-select aria-label="Select 26 Dec Pull-ups"></td><td data-label="Exercise">Pull-ups</td><td class="ds-table__date" data-label="Date">26 Dec</td><td class="ds-table__num" data-label="Reps"><span>28</span></td><td class="ds-table__num" data-label="Load"><span><span>10</span><span class="ds-table__unit">kg</span></span></td></tr><tr data-row><td class="ds-table__select" data-label="Select"><input type="checkbox" class="ds-check__box" data-select aria-label="Select 24 Dec Front squat"></td><td data-label="Exercise">Front squat</td><td class="ds-table__date" data-label="Date">24 Dec</td><td class="ds-table__num" data-label="Reps"><span>24</span></td><td class="ds-table__num" data-label="Load"><span><span>60</span><span class="ds-table__unit">kg</span></span></td></tr><tr data-row><td class="ds-table__select" data-label="Select"><input type="checkbox" class="ds-check__box" data-select aria-label="Select 22 Dec Deadlift"></td><td data-label="Exercise">Deadlift</td><td class="ds-table__date" data-label="Date">22 Dec</td><td class="ds-table__num" data-label="Reps"><span>15</span></td><td class="ds-table__num" data-label="Load"><span><span>100</span><span class="ds-table__unit">kg</span></span></td></tr><tr data-row><td class="ds-table__select" data-label="Select"><input type="checkbox" class="ds-check__box" data-select aria-label="Select 20 Dec Rows"></td><td data-label="Exercise">Rows</td><td class="ds-table__date" data-label="Date">20 Dec</td><td class="ds-table__num" data-label="Reps"><span>36</span></td><td class="ds-table__num" data-label="Load"><span><span>0</span><span class="ds-table__unit">kg</span></span></td></tr><tr class="ds-table__empty" hidden><td colspan="5">No matching entries</td></tr></tbody>
+    </table></div>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+const toast = MANTO.toasts();
+SCREEN({ current: 'log', context: 'Plan A', actions: [{ label: 'Add entry', primary: true, onClick: () => toast.push({ text: 'Entry added', undo: () => {} }) }] });
+const table = document.getElementById('log');
+MANTO.table(table);
+document.getElementById('filter').addEventListener('input', (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  table.querySelectorAll('tbody [data-row]').forEach((r) => { r.hidden = !r.textContent.toLowerCase().includes(q); shown += !r.hidden; });
+  table.querySelector('.ds-table__empty').hidden = shown > 0;
+});
+</script>
+</body>
+</html>

@@ -1,6 +1,13 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.4.0', date: '2026-12-28', items: [
+      { type: 'new', text: 'Composition rules, layout primitives and eight screen recipes, each for phone and desktop.' },
+      { type: 'new', text: 'Kit bench: every part and screen at both widths side by side.' },
+      { type: 'new', text: 'Forms, feedback, overlays, page furniture, tables, list rows, charts, keyboard and selection, state layer.' },
+      { type: 'new', text: 'Agent contract, app check, versioning, vendoring, Qt and Tauri targets, tests and CI.' },
+      { type: 'breaking', text: 'On a phone the shell draws the bottom nav and the primary button. Remove any hand-built one.' },
+    ] },
     { version: '0.3.0', date: '2026-12-28', items: [
       { type: 'new', text: 'One app frame for every VOLPE app: header row and status bar, built by MANTO.shell.' },
       { type: 'new', text: 'Version tag opens this list, with a dot until you have read it.' },

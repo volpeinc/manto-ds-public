@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- MANTO screen recipe: Empty, loading and error. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Empty, loading and error, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page">
+  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">Sessions</h1></div><div class="ds-pagehead__facts"><span>Nothing yet</span></div></header>
+  <div class="ds-notice ds-notice--warn" role="status"><span class="ds-notice__text">Sync is off. Sessions stay on this device.</span><button type="button" class="ds-btn ds-btn--ghost">Turn on</button></div>
+  <div class="ds-split">
+    <section class="ds-card ds-empty"><h2 class="ds-empty__title">No sessions</h2><p class="ds-small">Your first finished session appears here.</p><button type="button" class="ds-btn ds-btn--primary">Start session</button></section>
+    <section class="ds-card" aria-busy="true" aria-label="Loading"><div class="ds-skeleton"><span class="ds-skeleton__line"></span><span class="ds-skeleton__line"></span><span class="ds-skeleton__block"></span></div></section>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+SCREEN({ current: 'home' });
+</script>
+</body>
+</html>

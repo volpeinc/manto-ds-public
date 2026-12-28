@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- MANTO screen recipe: List and detail. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>List and detail, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page">
+  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">Library</h1></div><div class="ds-pagehead__facts"><span>3 exercises</span></div></header>
+  <div class="ds-split ds-split--aside-left">
+    <div class="ds-list" id="items"></div>
+    <section class="ds-card" aria-live="polite"><div class="ds-card__head"><h2 class="ds-title" id="d-title"></h2></div><p class="ds-body" id="d-body"></p><div class="ds-figures" id="d-figs"></div></section>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+SCREEN({ current: 'list-detail' });
+const DATA = [['Ring dips', 'Rings at hip height, elbows close.', '8', '4'], ['Front lever', 'Tuck first, hips level with shoulders.', '10 s', '5'], ['Pistol squat', 'Heel down, free leg straight.', '6', '3']];
+const items = document.getElementById('items');
+function pick(i) {
+  const [name, note, reps, sets] = DATA[i];
+  document.getElementById('d-title').textContent = name;
+  document.getElementById('d-body').textContent = note;
+  document.getElementById('d-figs').innerHTML = [['Reps', reps], ['Sets', sets]].map(([l, v]) => `<div class="ds-figure"><span class="ds-figure__label">${l}</span><span class="ds-num ds-num--md">${v}</span></div>`).join('');
+  items.querySelectorAll('button').forEach((b, n) => { b.classList.toggle('is-selected', n === i); b.setAttribute('aria-pressed', n === i); });
+}
+DATA.forEach(([name], i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ds-listrow ds-state';
+  b.innerHTML = `<span class="ds-listrow__main"><span class="ds-listrow__title"></span></span>`;
+  b.querySelector('.ds-listrow__title').textContent = name; b.onclick = () => pick(i); items.append(b);
+});
+pick(0);
+</script>
+</body>
+</html>

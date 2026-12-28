@@ -1,0 +1,29 @@
+/* dialog.css: native <dialog>. Bottom sheet on a phone, centred on a desktop; --drawer docks right on a desktop.
+   A dialog with a text field sits at the top on a phone, clear of the keyboard. */
+.ds-dialog { position: fixed; inset: 0; margin: auto 0 0; width: 100%; max-width: 100%; max-height: 90dvh; padding: 0; background: var(--s2); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: var(--shadow-float); opacity: 0; translate: 0 100%; transition: opacity var(--dur-exit) var(--ease-out), translate var(--dur-exit) var(--ease-drawer), overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; /* ds-lint-allow: motion-props */ }
+.ds-dialog[open] { display: flex; flex-direction: column; opacity: 1; translate: none; transition-duration: var(--dur-enter); }
+@starting-style { .ds-dialog[open] { opacity: 0; translate: 0 100%; } }
+.ds-dialog::backdrop { background: color-mix(in oklab, black var(--opacity-scrim), transparent); }
+.ds-dialog:has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { margin: 0 0 auto; border-radius: 0 0 var(--r-lg) var(--r-lg); }
+.ds-dialog:has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):not([open]) { translate: 0 -100%; }
+@starting-style { .ds-dialog[open]:has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { translate: 0 -100%; } }
+.ds-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); padding: var(--space-12) var(--space-16) 0; }
+.ds-dialog__title { font: var(--weight-title) var(--text-title)/var(--leading-snug) var(--font-ui); }
+.ds-dialog__close { flex: none; width: var(--size-hit); height: var(--size-hit); color: var(--ts); border-radius: var(--r-sm); }
+.ds-dialog__body { display: flex; flex-direction: column; gap: var(--space-group); padding: var(--space-16); overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.ds-dialog__actions { display: flex; flex-direction: column-reverse; gap: var(--space-control); padding: 0 var(--space-16) calc(var(--space-16) + env(safe-area-inset-bottom)); }
+.ds-dialog[data-instant] { transition: none; }
+@media (min-width: 600px) {
+  .ds-dialog, .ds-dialog:has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { margin: auto; width: min(var(--layout-compact) + var(--space-80), 100% - var(--space-32)); border-radius: var(--r-lg); }
+  .ds-dialog:not([open]), .ds-dialog:has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea):not([open]) { translate: 0 var(--space-8); }
+  @starting-style { .ds-dialog[open], .ds-dialog[open]:has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { translate: 0 var(--space-8); } }
+  .ds-dialog__actions { flex-direction: row; justify-content: flex-end; }
+  .ds-dialog__actions > .ds-btn--primary { width: auto; min-height: var(--size-ctl); font-size: var(--text-body); }
+  .ds-dialog.ds-drawer { margin: 0 0 0 auto; width: var(--size-aside); height: 100%; max-height: 100%; border-radius: var(--r-lg) 0 0 var(--r-lg); }
+  .ds-dialog.ds-drawer:not([open]) { translate: 100% 0; }
+  .ds-dialog.ds-drawer[open] { translate: none; }
+  @starting-style { .ds-dialog.ds-drawer[open] { translate: 100% 0; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-dialog, .ds-dialog:not([open]) { translate: none !important; }
+}

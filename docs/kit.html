@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- The bench: every part and screen, at desktop and phone width side by side. Works from file://. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANTO kit, desktop and phone</title>
+<link rel="stylesheet" href="../css/index.css">
+<link rel="stylesheet" href="../brand/volpe.css">
+<style>
+  body { padding: 0; }
+  #app { display: flex; flex-direction: column; height: 100dvh; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .bench-bar { padding: var(--space-8) var(--space-16); border-bottom: var(--border-hairline) solid var(--line); }
+  .bench-bar select { width: auto; flex: none; }
+  .bench-views { flex: 1; min-height: 0; display: flex; gap: var(--space-16); padding: var(--space-16); overflow: auto; }
+  .bench-views figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+  .bench-views iframe { flex: 1; width: 100%; border: var(--border-hairline) solid var(--line); border-radius: var(--r); background: var(--bg); }
+  #desk { flex: 1 0 640px; }
+  #phone { flex: 0 0 390px; }
+  .bench-views[data-view="desktop"] #phone, .bench-views[data-view="phone"] #desk { display: none; }
+  .bench-views[data-view="phone"] { justify-content: center; }
+  @media (max-width: 839px) { #desk { display: none; } #phone { flex: 1; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <main>
+    <div class="bench-bar ds-cluster">
+      <select id="section" class="ds-input ds-input--select" aria-label="Section"></select>
+      <button class="ds-chip" id="prev">Previous</button><button class="ds-chip" id="next">Next</button>
+      <span class="ds-chips" id="views" role="group" aria-label="View"></span>
+      <span class="ds-chips" id="skins" role="group" aria-label="Skin"></span>
+      <select id="theme" class="ds-input ds-input--select" aria-label="Theme"></select>
+    </div>
+    <div class="bench-views" id="stage" data-view="both">
+      <figure id="desk"><figcaption class="ds-label">Desktop</figcaption><iframe title="Desktop preview"></iframe></figure>
+      <figure id="phone"><figcaption class="ds-label">Phone, 390px</figcaption><iframe title="Phone preview"></iframe></figure>
+    </div>
+  </main>
+</div>
+<script src="../brand/volpe.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/app-shell.js"></script>
+<script src="changelog.js"></script>
+<script src="sections/manifest.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.hash.slice(1));
+  const state = { s: q.get('s') || MANTO_KIT.sections[0][0], view: q.get('view') || 'both', style: q.get('style') || 'material', theme: q.get('theme') || 'tokyo-night' };
+  const opt = (v, t) => new Option(t, v);
+  MANTO_KIT.sections.forEach(([id, t]) => $('section').add(opt(id, t)));
+  ['tokyo-night', 'gruvbox', 'osaka-jade', 'tsukuyomi', 'jet-grind-radio', 'flexoki-light'].forEach((t) => $('theme').add(opt(t, t)));
+  const chips = (host, key, values) => values.forEach((v) => {
+    const b = document.createElement('button'); b.className = 'ds-chip'; b.textContent = v[0].toUpperCase() + v.slice(1); b.dataset[key] = v;
+    b.onclick = () => { state[key] = v; draw(); }; $(host).append(b);
+  });
+  chips('views', 'view', ['both', 'desktop', 'phone']);
+  chips('skins', 'style', ['material', 'terminal']);
+  let shown = '';
+  function draw() {
+    document.documentElement.dataset.theme = state.theme; document.documentElement.dataset.style = state.style;
+    $('section').value = state.s; $('theme').value = state.theme; $('stage').dataset.view = state.view;
+    for (const key of ['view', 'style']) document.querySelectorAll(`button[data-${key}]`).forEach((b) => { const on = b.dataset[key] === state[key]; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    const page = (MANTO_KIT.sections.find((x) => x[0] === state.s) || [])[2];
+    const url = `${page || 'preview.html'}?s=${state.s}&theme=${state.theme}&style=${state.style}`;
+    if (url !== shown) { document.querySelectorAll('iframe').forEach((f) => { f.src = url; }); shown = url; }
+    history.replaceState(null, '', `#${new URLSearchParams(state)}`);
+  }
+  const step = (d) => { const ids = MANTO_KIT.sections.map((x) => x[0]); state.s = ids[(ids.indexOf(state.s) + d + ids.length) % ids.length]; draw(); };
+  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  $('section').onchange = (e) => { state.s = e.target.value; draw(); };
+  $('theme').onchange = (e) => { state.theme = e.target.value; draw(); };
+  MANTO.shell($('app'), { name: 'MANTO', tails: 3, about: 'Kit bench, desktop and phone', changelog: CHANGELOG, status: 'Local', places: [{ id: 'kit', label: 'Kit', href: 'kit.html' }, { id: 'review', label: 'Foundations', href: 'index.html' }], current: 'kit' });
+  draw();
+</script>
+</body>
+</html>

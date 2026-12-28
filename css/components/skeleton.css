@@ -1,0 +1,5 @@
+/* skeleton.css: still shapes where content will land. No shimmer. */
+.ds-skeleton { display: flex; flex-direction: column; gap: var(--space-control); }
+.ds-skeleton__line { height: var(--space-14); background: var(--s3); border-radius: var(--r-sm); }
+.ds-skeleton__line:last-child:not(:only-child) { width: 60%; }
+.ds-skeleton__block { height: calc(var(--size-row) * 2); background: var(--s3); border-radius: var(--r); }

@@ -1,0 +1,22 @@
+# Changelog
+
+Generated from docs/changelog.js.
+
+## 0.4.0, 2026-12-28
+
+- New: Composition rules, layout primitives and eight screen recipes, each for phone and desktop.
+- New: Kit bench: every part and screen at both widths side by side.
+- New: Forms, feedback, overlays, page furniture, tables, list rows, charts, keyboard and selection, state layer.
+- New: Agent contract, app check, versioning, vendoring, Qt and Tauri targets, tests and CI.
+- Breaking: On a phone the shell draws the bottom nav and the primary button. Remove any hand-built one.
+
+## 0.3.0, 2026-12-28
+
+- New: One app frame for every VOLPE app: header row and status bar, built by MANTO.shell.
+- New: Version tag opens this list, with a dot until you have read it.
+- Fixed: Contrast audit and colour swatches read the right colours.
+
+## 0.2.0, 2026-12-20
+
+- New: Sixteen touch and motion recipes.
+- Better: Keyboard actions respond instantly, bounce only follows a drag.

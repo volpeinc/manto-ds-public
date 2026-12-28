@@ -1,0 +1,43 @@
+/* layout: how screens are put together (COMPOSITION.md). Gaps say how related two things are.
+   Layout follows the width of the container, never the device; control size follows the pointer.
+   Components carry no outer margin: the parent's gap spaces them. */
+:root { --size-ctl: var(--size-control); }
+@media (pointer: fine) { :root { --size-ctl: var(--size-control-sm); } }
+
+/* Older parts space themselves with margins; inside a primitive the gap alone does that. */
+.ds-stack > *, .ds-cluster > *, .ds-split > *, .ds-autogrid > *, .ds-page > * { margin-block: 0; }
+.ds-card + .ds-card { margin-top: 0; }
+.ds-page { container-type: inline-size; width: 100%; max-width: var(--layout-expanded); margin: 0 auto; padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-region); }
+.ds-page--reading { max-width: var(--layout-content-max); }
+.ds-page--wide { max-width: none; }
+
+.ds-stack { display: flex; flex-direction: column; gap: var(--space-group); min-width: 0; }
+.ds-stack--tight { gap: var(--space-control); }
+.ds-stack--related { gap: var(--space-related); }
+.ds-stack--region { gap: var(--space-region); }
+.ds-stack--section { gap: var(--space-section); }
+.ds-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-control); min-width: 0; }
+.ds-cluster--end { justify-content: flex-end; }
+.ds-cluster--between { justify-content: space-between; }
+.ds-attached { display: flex; flex-direction: column; gap: var(--space-related); min-width: 0; }
+
+/* Main and aside: one column until the container is expanded. */
+.ds-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-region); }
+/* Equal cards that fill the row. */
+.ds-autogrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--size-aside) - var(--space-64))), 1fr)); gap: var(--space-group); }
+
+/* Workspace: navigate, work, inspect. Narrow containers show the stage and stack the docks under it. */
+.ds-workspace { container-type: inline-size; flex: 1; min-height: 0; overflow: auto; }
+.ds-workspace__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--border-hairline); min-height: 100%; background: var(--line); }
+.ds-workspace__dock, .ds-workspace__stage, .ds-workspace__inspector { background: var(--bg); min-width: 0; padding: var(--space-16); }
+.ds-workspace__stage { order: -1; }
+
+@container (min-width: 700px) {
+  .ds-split { grid-template-columns: minmax(0, 1fr) var(--size-aside); align-items: start; }
+  .ds-split--aside-left { grid-template-columns: var(--size-aside) minmax(0, 1fr); }
+}
+@container (min-width: 840px) {
+  .ds-workspace__grid { grid-template-columns: var(--size-dock) minmax(0, 1fr) var(--size-dock); height: 100%; }
+  .ds-workspace__stage { order: 0; }
+  .ds-workspace__dock, .ds-workspace__inspector { overflow-y: auto; }
+}

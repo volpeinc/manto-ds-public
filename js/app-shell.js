@@ -74,15 +74,30 @@
 
     const nav = el('nav', 'ds-appbar__nav');
     nav.setAttribute('aria-label', 'Main');
-    const setPlace = (id) => nav.querySelectorAll('.ds-appbar__link').forEach((a) => {
-      if (a.dataset.id === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
+    const tabs = el('nav', 'ds-nav ds-nav--flush ds-shell__nav');
+    tabs.setAttribute('aria-label', 'Main');
+    const setPlace = (id) => {
+      nav.querySelectorAll('.ds-appbar__link').forEach((a) => {
+        if (a.dataset.id === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      tabs.querySelectorAll('.ds-nav__item').forEach((a) => {
+        const on = a.dataset.id === id;
+        a.classList.toggle('is-on', on);
+        if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+    };
     places.forEach((p) => {
       const a = el('a', 'ds-appbar__link', p.label);
       a.href = p.href || `#${p.id}`;
       a.dataset.id = p.id;
       if (onPlace) a.addEventListener('click', (e) => { e.preventDefault(); onPlace(p.id); });
       nav.append(a);
+      const t = el('a', 'ds-nav__item');
+      t.href = a.getAttribute('href');
+      t.dataset.id = p.id;
+      t.append(el('span', 'ds-nav__label', p.label));
+      if (onPlace) t.addEventListener('click', (e) => { e.preventDefault(); onPlace(p.id); });
+      tabs.append(t);
     });
     setPlace(current || (places[0] && places[0].id));
     row.append(nav);
@@ -113,10 +128,10 @@
     });
     // Narrow: the same actions move behind one "More" button, so the row never overflows.
     let menu = null;
-    if (actions.length) {
+    if (actions.some((a) => !a.primary)) {
       menu = el('div', 'ds-appbar__menu');
       menu.popover = 'auto';
-      actions.forEach((a) => {
+      actions.filter((a) => !a.primary).forEach((a) => {
         const item = el('button', 'ds-appbar__menu-item', a.label);
         item.type = 'button';
         item.addEventListener('click', () => { menu.hidePopover(); a.onClick(); });
@@ -168,8 +183,20 @@
     };
     version.addEventListener('click', openChangelog);
 
+    const primary = actions.find((a) => a.primary);
+    let thumb = null;
+    if (primary) {
+      thumb = el('div', 'ds-shell__thumb');
+      const b = el('button', 'ds-btn ds-btn--primary ds-btn--block', primary.label);
+      b.type = 'button';
+      b.addEventListener('click', primary.onClick);
+      thumb.append(b);
+    }
+
     const main = host.querySelector(':scope > main');
     if (main) { main.before(bar); main.after(foot); } else { host.prepend(bar); host.append(foot); }
+    if (thumb) foot.before(thumb);
+    if (places.length > 1) foot.after(tabs);
     host.append(dlg);
     if (menu) host.append(menu);
 
@@ -178,7 +205,7 @@
       setStatus: (text) => { statusSlot.textContent = text; },
       destroy() {
         if (onSlash) document.removeEventListener('keydown', onSlash);
-        bar.remove(); foot.remove(); dlg.remove(); if (menu) menu.remove();
+        bar.remove(); foot.remove(); dlg.remove(); tabs.remove(); if (thumb) thumb.remove(); if (menu) menu.remove();
       },
     };
   };

@@ -1,0 +1,244 @@
+/* keys: keycaps, shortcut dialog, multi-select list, selection bar and bulk bar.
+   No animation on keys (D-026). Tokens only. Phone and desktop equal via container and media queries. */
+
+/* Keycap */
+.ds-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--size-icon-sm) + var(--space-inline));
+  padding: var(--space-2) var(--space-6);
+  background: var(--s2);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  box-shadow: 0 var(--border-hairline) 0 var(--line);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: var(--weight-label);
+  line-height: var(--leading-tight);
+  white-space: nowrap;
+}
+
+/* Shortcut list dialog: centred on desktop, bottom sheet on compact screens (top layer). */
+.ds-shortcuts {
+  width: min(100%, var(--size-dialog));
+  max-height: 80dvh;
+  padding: 0;
+  background: var(--s1);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+}
+
+.ds-shortcuts::backdrop {
+  background: color-mix(in oklab, black var(--opacity-scrim), transparent);
+}
+
+.ds-shortcuts[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-shortcuts__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control);
+  padding: var(--space-group);
+  border-bottom: var(--border-hairline) solid var(--line);
+}
+
+.ds-shortcuts__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group);
+  padding: var(--space-group);
+  overflow-y: auto;
+}
+
+.ds-shortcuts__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control);
+}
+
+.ds-shortcuts__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-related);
+  min-height: var(--size-ctl);
+}
+
+.ds-shortcuts__keys {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-inline);
+  flex: none;
+}
+
+@media (max-width: 599px) {
+  .ds-shortcuts {
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 85dvh;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    border-bottom: 0;
+  }
+}
+
+/* Multi-select wrapper: container query decides where the bulk bar sits. */
+.ds-select {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+  min-width: 0;
+}
+
+.ds-selectbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control);
+  min-height: var(--size-ctl);
+  padding: var(--space-control) var(--space-related);
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+}
+
+.ds-selectbar__count {
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: var(--weight-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--tp);
+}
+
+/* Bulk bar: on compact/phone it sits at the bottom in the thumb zone; on wide it sits inline above the list. */
+.ds-bulkbar {
+  order: 2;
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control);
+  min-height: var(--size-hit);
+  padding: var(--space-control) var(--space-related);
+  background: var(--s2);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--ac);
+  border-radius: var(--r);
+  box-shadow: var(--shadow-float);
+}
+
+.ds-bulkbar[hidden] {
+  display: none;
+}
+
+.ds-bulkbar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control);
+}
+
+.ds-select-list {
+  order: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.ds-select-list__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-related);
+  min-height: var(--size-hit);
+  padding: var(--space-control) var(--space-group);
+  color: var(--tp);
+  border-bottom: var(--border-hairline) solid var(--line);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.ds-select-list__item:last-child {
+  border-bottom: 0;
+}
+
+.ds-select-list__item:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: calc(var(--border-focus) * -1);
+}
+
+.ds-select-list__item.is-selected,
+.ds-select-list__item[aria-selected="true"] {
+  background: color-mix(in oklab, var(--ac) var(--opacity-ghost), var(--s2));
+}
+
+.ds-select-list__check {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: var(--text-label);
+  color: transparent;
+}
+
+.ds-select-list__item.is-selected .ds-select-list__check,
+.ds-select-list__item[aria-selected="true"] .ds-select-list__check {
+  background: var(--ac);
+  border-color: var(--ac);
+  color: var(--ac-text);
+}
+
+.ds-select-list__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-select-list__item:hover {
+    background: var(--s2);
+  }
+  .ds-select-list__item.is-selected:hover,
+  .ds-select-list__item[aria-selected="true"]:hover {
+    background: color-mix(in oklab, var(--ac) var(--opacity-ghost), var(--s3));
+  }
+}
+
+@container (min-width: 600px) {
+  .ds-bulkbar {
+    order: 0;
+    position: static;
+    box-shadow: none;
+  }
+  .ds-select-list__item {
+    min-height: var(--size-ctl);
+  }
+}

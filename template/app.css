@@ -5,7 +5,4 @@ html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tp); f
 .app__view { flex: 1; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; outline: none; }
 .app__page { flex: 1 0 auto; width: 100%; max-width: var(--layout-medium); margin: 0 auto; padding: var(--space-16) var(--space-16) var(--space-24); }
 .app__page > * + * { margin-top: var(--space-16); }
-/* Phone: the status bar shows on About, the bottom nav carries the places and the thumb owns the action. */
-@media (max-width: 599px) { .app:not(.is-about) > .ds-appfoot, .ds-appbar__more { display: none; } }
-@media (min-width: 600px) { #tabs { display: none; } }
 .app__about { display: grid; gap: var(--space-8); }

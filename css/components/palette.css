@@ -1,0 +1,15 @@
+/* palette.css: command search. Full screen on a phone, a panel near the top on a desktop. Opens without motion: it is used all day. */
+.ds-palette { position: fixed; inset: 0; margin: 0; width: 100%; height: 100%; max-width: 100%; max-height: 100%; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); background: var(--s2); color: var(--tp); border: 0; }
+.ds-palette[open] { display: flex; flex-direction: column; }
+.ds-palette::backdrop { background: color-mix(in oklab, black var(--opacity-scrim), transparent); }
+.ds-palette__bar { display: flex; align-items: center; gap: var(--space-control); padding: var(--space-8); border-bottom: var(--border-hairline) solid var(--line); }
+.ds-palette__bar > .ds-input { flex: 1; }
+.ds-palette__list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-8); list-style: none; }
+.ds-palette__item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); min-height: var(--size-ctl); padding: 0 var(--space-12); border-radius: var(--r-sm); cursor: pointer; }
+.ds-palette__item[aria-selected="true"] { background: var(--s3); box-shadow: inset 0 0 0 var(--border-hairline) var(--ac); }
+.ds-palette__keys { color: var(--ts); font-size: var(--text-small); }
+.ds-palette__none { padding: var(--space-16); color: var(--ts); text-align: center; }
+@media (min-width: 600px) {
+  .ds-palette { inset: var(--space-80) 0 auto; margin: 0 auto; width: min(var(--layout-medium), 100% - var(--space-32)); height: auto; max-height: 60dvh; padding: 0; border: var(--border-hairline) solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-float); }
+  .ds-palette__bar > .ds-btn { display: none; }
+}

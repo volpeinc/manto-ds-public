@@ -1,0 +1,74 @@
+/* states: one universal state layer (.ds-state) as a translucent overlay of currentColor.
+   Hover 8% (fine pointer only), pressed/selected 12%, dragged 16%. Tokens only. */
+
+.ds-state {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ds-state::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-color: transparent;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.ds-state.is-hovered::after {
+  background-color: color-mix(in oklab, currentColor 8%, transparent);
+}
+
+.ds-state:active::after,
+.ds-state.is-pressed::after,
+.ds-state.is-selected::after,
+.ds-state[aria-selected="true"]::after,
+.ds-state[aria-pressed="true"]::after {
+  background-color: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+.ds-state.is-dragged::after,
+.ds-state.is-dragging::after {
+  background-color: color-mix(in oklab, currentColor 16%, transparent);
+}
+
+.ds-state:focus-visible,
+.ds-state.is-focused {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-2);
+}
+
+.ds-state:disabled,
+.ds-state[aria-disabled="true"],
+.ds-state.is-disabled {
+  opacity: var(--opacity-disabled);
+  pointer-events: none;
+}
+
+.ds-state:disabled::after,
+.ds-state[aria-disabled="true"]::after,
+.ds-state.is-disabled::after {
+  background-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-state:hover::after {
+    background-color: color-mix(in oklab, currentColor 8%, transparent);
+  }
+  .ds-state:active::after,
+  .ds-state.is-pressed::after {
+    background-color: color-mix(in oklab, currentColor 12%, transparent);
+  }
+  .ds-state.is-dragged::after,
+  .ds-state.is-dragging::after {
+    background-color: color-mix(in oklab, currentColor 16%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-state::after {
+    transition: none;
+  }
+}

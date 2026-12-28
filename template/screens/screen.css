@@ -1,0 +1,6 @@
+/* Recipes only position kit parts. */
+body { padding: 0; }
+.app { display: flex; flex-direction: column; height: 100dvh; }
+.app > main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.app--bare { justify-content: center; align-items: center; padding: var(--space-16); }
+.app--bare > main { flex: none; display: flex; justify-content: center; width: 100%; overflow: visible; }

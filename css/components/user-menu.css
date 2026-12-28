@@ -1,0 +1,2 @@
+/* user-menu.css: the account button. Its menu is .ds-menu. */
+.ds-avatar { display: inline-grid; place-items: center; flex: none; width: var(--size-hit); height: var(--size-hit); border-radius: var(--r-full); background: var(--s3); border: var(--border-hairline) solid var(--line); font: var(--weight-title) var(--text-small)/1 var(--font-ui); color: var(--tp); }

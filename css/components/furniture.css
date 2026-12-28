@@ -1,0 +1,72 @@
+/* furniture: the parts that frame a screen (COMPOSITION.md, sections 2 to 4). Width decides layout
+   by container query (the nearest .ds-page or .ds-table-wrap container); the top layer uses media.
+   Components carry no outer margin: the parent's gap spaces them. */
+
+/* Page header: title, facts, actions. One primary action per view. */
+.ds-pagehead { display: flex; flex-direction: column; gap: var(--space-group); min-width: 0; }
+.ds-pagehead__top { display: flex; flex-direction: column; gap: var(--space-inline); min-width: 0; }
+.ds-pagehead__facts { display: flex; flex-wrap: wrap; gap: var(--space-control); color: var(--ts); font-size: var(--text-small); }
+.ds-pagehead__actions { display: flex; flex-wrap: wrap; gap: var(--space-control); }
+/* Phone: the primary action takes the thumb zone, full width, first. Desktop: primary last, at the end of the row. */
+.ds-pagehead__actions > .ds-btn--primary { order: -1; flex: 1 1 100%; }
+
+@container (min-width: 600px) {
+  .ds-pagehead { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: var(--space-region); }
+  .ds-pagehead__actions { justify-content: flex-end; flex-wrap: nowrap; }
+  .ds-pagehead__actions > .ds-btn--primary { order: 0; flex: none; }
+}
+
+/* Section head: a label or title on the left, one optional action on the right. */
+.ds-sechead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); min-width: 0; min-height: var(--size-ctl); }
+.ds-sechead__title { min-width: 0; }
+
+/* Card head and foot: the card's own top and bottom bands, separated by hairlines. */
+.ds-card__head { min-width: 0; }
+.ds-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-control); margin-top: var(--space-group); padding-top: var(--space-group); border-top: var(--border-hairline) solid var(--line); }
+
+/* Figure strip: 3 to 5 figures on one hairline band. Two columns on a phone, one row when wide. */
+.ds-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--border-hairline); background: var(--line); border: var(--border-hairline) solid var(--line); border-radius: var(--r); overflow: hidden; }
+.ds-figures > .ds-figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ds-figure { display: flex; flex-direction: column; gap: var(--space-inline); min-width: 0; padding: var(--space-group); background: var(--bg); }
+.ds-figure__label { color: var(--ts); font-size: var(--text-small); overflow-wrap: anywhere; }
+.ds-figure__delta { color: var(--ts); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.ds-figure__delta.is-up { color: var(--ok); }
+.ds-figure__delta.is-down { color: var(--err); }
+
+@container (min-width: 600px) {
+  .ds-figures { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
+  .ds-figures > .ds-figure:last-child:nth-child(odd) { grid-column: auto; }
+}
+
+/* Tabs, second level: quieter than the primary pill tabs (tab-indicator.css). Never a second pill.
+   Plain text buttons with a hairline underline on the current one. */
+.ds-subtabs { display: flex; gap: var(--space-control); min-width: 0; overflow-x: auto; scrollbar-width: none; border-bottom: var(--border-hairline) solid var(--line); }
+.ds-subtabs::-webkit-scrollbar { display: none; }
+.ds-subtab { position: relative; flex: none; min-height: var(--size-hit); padding: 0 var(--space-control); background: none; border: 0; color: var(--tm); font: inherit; font-size: var(--text-small); white-space: nowrap; cursor: pointer; }
+.ds-subtab[aria-current="true"] { color: var(--ts); }
+.ds-subtab[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--border-strong) * -1); height: var(--border-strong); background: var(--ts); }
+.ds-subtab:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: calc(var(--space-2) * -1); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-subtab:hover { color: var(--ts); }
+}
+
+/* Filter bar attached to its list: one band that sits flush on top of the list or table. */
+.ds-filter { display: flex; flex-direction: column; min-width: 0; }
+.ds-filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-control); padding: var(--space-related); background: var(--s1); border: var(--border-hairline) solid var(--line); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; }
+.ds-filterbar .ds-field { flex: 1 1 100%; }
+.ds-filter > .ds-list, .ds-filter > .ds-table-wrap { border-top: 0; border-radius: 0 0 var(--r) var(--r); }
+@container (min-width: 600px) {
+  .ds-filterbar .ds-field { flex: 1 1 var(--size-tile); }
+}
+
+/* Launcher tiles: a grid of large targets, each with an icon and a label. */
+.ds-launcher { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-group); }
+.ds-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-inline); min-width: 0; min-height: var(--size-tile); padding: var(--space-group) var(--space-control); background: var(--s1); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r); font: inherit; font-size: var(--text-small); text-align: center; cursor: pointer; }
+.ds-tile__icon { width: var(--size-icon); height: var(--size-icon); flex: none; color: var(--ac); }
+.ds-tile:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: var(--space-2); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-tile:hover { border-color: var(--ac); }
+}
+@container (min-width: 600px) {
+  .ds-launcher { grid-template-columns: repeat(auto-fill, minmax(var(--size-tile), 1fr)); }
+}

@@ -12,3 +12,4 @@
 .ds-nav__icon { position: relative; display: flex; width: var(--size-nav-icon); height: var(--size-nav-icon); align-items: center; justify-content: center; font-size: var(--size-icon-sm); line-height: 1; }
 .ds-nav__label { font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: .04em; padding-inline-start: .04em; /* balances the trailing tracking */ text-transform: uppercase; }
 .ds-nav__icon .ds-badge { position: absolute; top: -6px; right: -10px; }
+a.ds-nav__item { text-decoration: none; }

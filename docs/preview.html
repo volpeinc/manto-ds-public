@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Renders one kit section: preview.html?s=<id>&theme=&style= . kit.html frames it at desktop and phone width. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MANTO preview</title>
+<link rel="stylesheet" href="../css/index.css">
+<link rel="stylesheet" href="../brand/volpe.css">
+</head>
+<body>
+<main class="ds-page ds-page--wide" id="preview"></main>
+<script src="../brand/volpe.js"></script>
+<script src="sections/manifest.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), root = document.documentElement;
+  if (q.get('theme')) root.dataset.theme = q.get('theme');
+  if (q.get('style')) root.dataset.style = q.get('style');
+  const sections = {};
+  window.MANTO_SECTION = (s) => { sections[s.id] = s; };
+  const load = (src) => new Promise((done) => { const el = document.createElement('script'); el.src = src; el.onload = el.onerror = done; document.head.append(el); });
+  (async () => {
+    for (const js of MANTO_KIT.scripts) await load(`../js/${js}.js`);
+    const id = q.get('s') || MANTO_KIT.sections[0][0];
+    await load(`sections/${id}.js`);
+    const s = sections[id], host = document.getElementById('preview');
+    if (!s) { host.textContent = `Section "${id}" is not built yet.`; return; }
+    host.innerHTML = s.html;
+    if (s.init) s.init(host);
+  })();
+</script>
+</body>
+</html>

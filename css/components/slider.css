@@ -1,0 +1,4 @@
+/* slider.css: native range with its value beside it. */
+.ds-slider { display: flex; align-items: center; gap: var(--space-related); min-width: 0; }
+.ds-slider > input[type="range"] { flex: 1; min-width: 0; min-height: var(--size-hit); accent-color: var(--pop); cursor: pointer; touch-action: pan-y; }
+.ds-slider__value { min-width: var(--size-stepper-val); text-align: end; font-variant-numeric: tabular-nums; font-weight: var(--weight-title); }

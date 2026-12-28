@@ -1,0 +1,101 @@
+/* data: tables, list rows, chips and small charts. Width decides the table layout by container query:
+   under 600px every row becomes a card with the label beside its value (COMPOSITION.md, section 1).
+   Chart series take their colours from fixed tokens, in order, so the first series is always the accent. */
+
+/* Table: a scroll box with a sticky header. The box is the container for the card layout. */
+.ds-table-wrap { container-type: inline-size; min-width: 0; max-height: calc(var(--size-row) * 8); overflow: auto; background: var(--bg); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
+.ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--weight-regular) var(--text-small)/1.3 var(--font-ui); color: var(--tp); }
+.ds-table th, .ds-table td { padding: var(--space-related) var(--space-group); text-align: left; vertical-align: middle; border-bottom: var(--border-hairline) solid var(--line); min-width: 0; }
+.ds-table thead th { position: sticky; top: 0; z-index: var(--z-base); background: var(--s1); color: var(--ts); font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); letter-spacing: var(--tracking-label); white-space: nowrap; }
+.ds-table--dense th, .ds-table--dense td { padding: var(--space-control) var(--space-related); }
+
+/* Column types. Numbers right, with their header; unit after the value; codes in the numeric face. */
+.ds-table .ds-table__num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-table__unit { margin-left: var(--space-inline); color: var(--ts); }
+.ds-table .ds-table__date { white-space: nowrap; color: var(--ts); font-variant-numeric: tabular-nums; }
+.ds-table .ds-table__code { font-family: var(--font-num); font-size: var(--text-small); white-space: nowrap; }
+.ds-table .ds-table__status { white-space: nowrap; }
+.ds-table .ds-table__actions { text-align: right; white-space: nowrap; }
+.ds-table .ds-table__select { width: var(--size-hit); padding-inline: 0; text-align: center; }
+.ds-table .ds-table__select input { width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--pop); cursor: pointer; vertical-align: middle; }
+@media (pointer: coarse) { .ds-table .ds-table__select input { width: var(--size-icon); height: var(--size-icon); } }
+
+/* Sort: a native button in the header. The arrow shows the direction; aria-sort says it to the reader. */
+.ds-table__sort { display: inline-flex; align-items: center; gap: var(--space-inline); min-height: var(--size-hit); padding: 0; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.ds-table__sort:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: var(--space-2); }
+.ds-table th[aria-sort="ascending"] .ds-table__sort::after { content: "▲"; font-size: var(--text-label); color: var(--ac); }
+.ds-table th[aria-sort="descending"] .ds-table__sort::after { content: "▼"; font-size: var(--text-label); color: var(--ac); }
+.ds-table th.ds-table__num .ds-table__sort { justify-content: flex-end; width: 100%; }
+
+/* Rows: group band, total row, selection. */
+.ds-table__group th, .ds-table__group td { background: var(--s1); color: var(--ts); font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); }
+.ds-table__total td { font-weight: var(--weight-title); border-top: var(--border-hairline) solid var(--tp); }
+.ds-table tr[aria-selected="true"] > * { background: var(--s2); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-table tbody tr[data-row]:hover > * { background: var(--s1); }
+}
+
+/* Empty and loading rows: one full-width cell, no motion. */
+.ds-table__empty td { padding: var(--space-section) var(--space-group); text-align: center; color: var(--ts); }
+.ds-table__skeleton { display: block; height: var(--space-14); width: 100%; background: var(--s2); border-radius: var(--r-sm); }
+.ds-table[aria-busy="true"] tbody { opacity: var(--opacity-ghost); }
+
+/* Phone (under 600px container): one card per row. Headers are replaced by each cell's data-label. */
+@container (max-width: 599px) {
+  .ds-table, .ds-table tbody { display: block; width: 100%; }
+  .ds-table thead { display: none; }
+  .ds-table tr[data-row], .ds-table tr.ds-table__total { display: block; padding: var(--space-related) var(--space-group); border-bottom: var(--border-hairline) solid var(--line); }
+  .ds-table td { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-related); padding: var(--space-inline) 0; border: 0; text-align: right; }
+  .ds-table td[data-label]::before { content: attr(data-label); color: var(--ts); text-align: left; font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+  .ds-table td.ds-table__select { justify-content: flex-start; }
+  .ds-table td.ds-table__select::before { content: none; }
+  .ds-table tr.ds-table__group, .ds-table tr.ds-table__empty { display: block; }
+  .ds-table tr.ds-table__group th, .ds-table tr.ds-table__empty td { display: block; text-align: left; }
+  .ds-table tr.ds-table__empty td { text-align: center; }
+  .ds-table__actions { justify-content: flex-end; }
+}
+
+/* List row: one anatomy for lists, feeds and menus. Lead, title and meta, trail, actions.
+   Dense trims the padding; it keeps the touch height of a control. */
+.ds-listrow { display: flex; align-items: center; gap: var(--space-related); min-width: 0; min-height: var(--size-row); padding: var(--space-control) 0; border-bottom: var(--border-hairline) solid var(--line); color: var(--tp); }
+.ds-listrow__lead { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: var(--size-ctl); }
+.ds-listrow__main { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.ds-listrow__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: var(--weight-title) var(--text-body)/1.25 var(--font-ui); }
+.ds-listrow__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ts); font-size: var(--text-small); }
+.ds-listrow__trail { flex: none; color: var(--tp); font-variant-numeric: tabular-nums; text-align: right; }
+.ds-listrow__actions { display: flex; flex: none; align-items: center; gap: var(--space-inline); }
+button.ds-listrow { padding-inline: var(--space-control); width: 100%; background: transparent; color: inherit; border-width: 0 0 var(--border-hairline); font: inherit; text-align: left; cursor: pointer; }
+.ds-listrow.is-selected { background: color-mix(in oklab, var(--pop) 14%, transparent); }
+.ds-listrow--dense { padding: var(--space-inline) 0; gap: var(--space-control); }
+.ds-listrow--dense .ds-listrow__meta { display: none; }
+
+/* Chips: tones, a removable filter, an action, and a count. Built on .ds-chip (chip.css). */
+.ds-chip--ok { color: var(--ok); border-color: var(--ok); }
+.ds-chip--warn { color: var(--edit); border-color: var(--edit); }
+.ds-chip--err { color: var(--err); border-color: var(--err); }
+.ds-chip--action { color: var(--ac); border-color: var(--ac); }
+.ds-chip--count { color: var(--tp); }
+/* Removable input: the remove control is its own 44px target, the chip keeps its look. */
+.ds-chip__remove { display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-hit); min-height: var(--size-hit); margin: 0 calc(var(--space-control) * -1) 0 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.ds-chip__remove:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: calc(var(--space-2) * -1); }
+.ds-chip .ds-badge { margin-left: var(--space-inline); }
+
+/* Bar list: one labelled bar per row, value at the end. Width is --ds-value (0% to 100%). */
+.ds-bars { --ds-ser-a: var(--ac); --ds-ser-b: var(--ok); --ds-ser-c: var(--edit); --ds-ser-d: var(--err); --ds-ser-e: var(--pop); --ds-ser-f: var(--star); display: flex; flex-direction: column; gap: var(--space-control); min-width: 0; }
+.ds-bars__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: var(--space-related); min-width: 0; }
+.ds-bars__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-small); }
+.ds-bars__track { height: var(--space-8); background: var(--s2); border-radius: var(--r-sm); overflow: hidden; }
+.ds-bars__fill { display: block; height: 100%; width: var(--ds-value, 0%); background: var(--ds-series, var(--ds-ser-a)); border-radius: inherit; }
+.ds-bars__value { font-variant-numeric: tabular-nums; text-align: right; font-size: var(--text-small); }
+/* Series order is fixed by row: 1st accent, 2nd ok, 3rd edit, 4th err, 5th pop, 6th star. */
+.ds-bars__row:nth-child(1) { --ds-series: var(--ds-ser-a); }
+.ds-bars__row:nth-child(2) { --ds-series: var(--ds-ser-b); }
+.ds-bars__row:nth-child(3) { --ds-series: var(--ds-ser-c); }
+.ds-bars__row:nth-child(4) { --ds-series: var(--ds-ser-d); }
+.ds-bars__row:nth-child(5) { --ds-series: var(--ds-ser-e); }
+.ds-bars__row:nth-child(6) { --ds-series: var(--ds-ser-f); }
+
+/* Sparkline: one line, the first series colour unless the chart sets another. Non-scaling stroke. */
+.ds-spark { display: block; width: 100%; height: var(--size-spark); overflow: visible; color: var(--ds-series, var(--ac)); }
+.ds-spark__line { fill: none; stroke: currentColor; stroke-width: var(--border-strong); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ds-spark__dot { fill: currentColor; }

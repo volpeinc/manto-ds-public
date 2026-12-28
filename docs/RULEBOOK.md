@@ -51,9 +51,10 @@ Each rule has a name so a review can cite it ("breaks Flat Log").
 - Scale: label 11, small 12, body 13, title 15, headline 19, display 26, hero 32; read 16 and lead 18 for long text. Prose measure is `--layout-measure` (65ch), leading `--leading-read`.
 
 ### Layout and interaction
-- **One Frame (D-028).** Every app is wrapped by `MANTO.shell`: a header row (lockup, context, places, actions with the primary last) and a one-line status bar (tails, name, what it is, version, data status, updated date, studio mark). Heights are fixed, lines truncate and never wrap, apps pass data and never redraw the chrome. The context slot never disappears, it shows a standby text. Below 600px the bottom nav carries the places.
+- **One Frame (D-028).** Every app is wrapped by `MANTO.shell`: a header row (lockup, context, places, actions with the primary last) and a one-line status bar (tails, name, what it is, version, data status, updated date, studio mark). Heights are fixed, lines truncate and never wrap, apps pass data and never redraw the chrome. The context slot never disappears, it shows a standby text. Below 600px the shell draws the bottom nav and puts the primary action under the thumb. Composition is in `COMPOSITION.md`.
 - **One Version (D-028).** An app's changelog is the only source of its version and release notes. No hand-written version anywhere; the version tag opens the notes and carries a dot until read.
 - **Thumb Zone.** Primary actions live in the lower half. One primary per screen.
+- **Carousel Control.** Every carousel (guides, onboarding, tours) uses `ds-carousel-nav`: the page indicator on top, below it Back on the left and Next on the right. On the last page Next turns into Close (an X, same slot and size). Back stays in its slot, invisible, on page one. Cards keep one fixed size across pages. No other pager.
 - **No Keyboard In Sheets.** Sheets and modals hold no number or text inputs; use wheels, steppers, long-press. Names and notes use the top-anchored modal, fields in the top half, Enter saves.
 - **Scroll, Never Shrink.** A segmented bar with more than four options scrolls horizontally.
 - **Forty Four.** Every hit target is 44px or more (`--size-hit`), whatever the density.
@@ -80,6 +81,22 @@ Each rule has a name so a review can cite it ("breaks Flat Log").
 
 ### Voice
 Direct, dry, honest. Empty states say what is missing and what produces it.
+- **No helper text.** A screen shows data, labels, units, status, warnings and empty states. No intro lines under titles, no card subtitles that explain, no tooltips that explain a control. Explanations live in docs and release notes.
+- **Subtitles carry facts:** a code, a count, a date range.
+- **Sentence case** everywhere; product names and VOLPE keep their capitals.
+- **No dashes as punctuation.** Commas, colons or separate lines.
+- **Numbers:** tabular, unit after the value with a thin gap (`80 kg`), dates as `28 Dec 2026`, times 24 hour.
+- **Buttons are verbs** naming the result (`Delete session`, not `OK`).
+- **One language per app**; English unless the app says otherwise.
+
+### Status colour roles
+Each status (`--ok`, `--edit` as warning, `--err`, `--pop` as info) is used in four jobs only: fill (with `--bg` text on it), text or icon on a neutral surface, container tint (`color-mix(in oklab, var(--x) 14%, transparent)`), outline. Never a side stripe. Colour is never the only signal.
+
+### State layers
+One rule for any surface: a translucent overlay of the text colour. Hover 8%, pressed 12%, selected 14% of `--pop`, dragged 16% with `--shadow-float`. Focus is a 2px `--ac` outline with offset, never a tint alone. Disabled is `--opacity-disabled` and no pointer events.
+
+### Shape
+`--r-sm` things you press or type into, `--r` things that hold content, `--r-full` only counts, dots, switch tracks. The skin sets the values; the meaning does not change.
 
 ### Interactions (D-014)
 - **Finger Is The UI.** While a pointer is down, movement is 1:1. On release a spring (seeded with the velocity) or a transition finishes, never a keyframe, and it can be caught mid-flight.

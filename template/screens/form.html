@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- MANTO screen recipe: Form. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Form, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page ds-page--reading">
+  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">New exercise</h1></div></header>
+  <form class="ds-form" id="f" novalidate>
+    <label class="ds-formfield"><span class="ds-formfield__label">Name</span><input class="ds-input" required maxlength="60"></label>
+    <div class="ds-form__row">
+      <label class="ds-formfield"><span class="ds-formfield__label">Sets</span><input class="ds-input" type="number" min="1" max="20" value="3" inputmode="numeric" required></label>
+      <label class="ds-formfield"><span class="ds-formfield__label">Rest</span><span class="ds-affix"><input class="ds-input" type="number" min="0" value="90" inputmode="numeric"><span class="ds-affix__unit">s</span></span></label>
+    </div>
+    <label class="ds-formfield"><span class="ds-formfield__label">Notes</span><textarea class="ds-input" rows="4"></textarea></label>
+    <div class="ds-form__actions"><button type="reset" class="ds-btn ds-btn--ghost">Clear</button><button type="submit" class="ds-btn ds-btn--primary">Save exercise</button></div>
+  </form>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+SCREEN({ current: 'list-detail' });
+const toast = MANTO.toasts(), form = document.getElementById('f');
+let dirty = false;
+form.addEventListener('input', () => { dirty = true; });
+MANTO.validate(form, { onSubmit: () => { dirty = false; toast.push({ text: 'Exercise saved' }); } });
+MANTO.leaveGuard({ isDirty: () => dirty });
+</script>
+</body>
+</html>

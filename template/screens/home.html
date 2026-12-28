@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- MANTO screen recipe: Home. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="material">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Home, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page">
+  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">Today</h1></div><div class="ds-pagehead__facts"><span>Monday 28 Dec</span><span>Push day</span></div></header>
+  <div class="ds-figures"><div class="ds-figure"><span class="ds-figure__label">Sessions</span><span class="ds-num ds-num--md">12</span></div><div class="ds-figure"><span class="ds-figure__label">Volume</span><span class="ds-num ds-num--md">4.2 t</span></div><div class="ds-figure"><span class="ds-figure__label">Streak</span><span class="ds-num ds-num--md">9 d</span></div></div>
+  <div class="ds-split">
+    <section class="ds-card"><div class="ds-card__head"><h2 class="ds-title">Next up</h2></div><div class="ds-list"><div class="ds-listrow"><span class="ds-listrow__main"><span class="ds-listrow__title">Ring dips</span><span class="ds-listrow__meta">4 sets of 8</span></span><span class="ds-listrow__trail">Bodyweight</span></div><div class="ds-listrow"><span class="ds-listrow__main"><span class="ds-listrow__title">Pike push-ups</span><span class="ds-listrow__meta">3 sets of 10</span></span><span class="ds-listrow__trail">Bodyweight</span></div><div class="ds-listrow"><span class="ds-listrow__main"><span class="ds-listrow__title">L-sit</span><span class="ds-listrow__meta">4 holds</span></span><span class="ds-listrow__trail">20 s</span></div></div></section>
+    <section class="ds-card"><div class="ds-card__head"><h2 class="ds-title">Recent</h2></div><div class="ds-list"><div class="ds-listrow"><span class="ds-listrow__main"><span class="ds-listrow__title">Pull day</span><span class="ds-listrow__meta">26 Dec</span></span><span class="ds-listrow__trail">46 min</span></div><div class="ds-listrow"><span class="ds-listrow__main"><span class="ds-listrow__title">Legs</span><span class="ds-listrow__meta">24 Dec</span></span><span class="ds-listrow__trail">38 min</span></div></div></section>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+const toast = MANTO.toasts();
+SCREEN({ current: 'home', context: 'Plan A', actions: [{ label: 'Start session', primary: true, onClick: () => toast.push({ text: 'Session started' }) }] });
+</script>
+</body>
+</html>

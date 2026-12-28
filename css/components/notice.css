@@ -1,0 +1,10 @@
+/* notice.css: a message that belongs to the page. Tone is a tint, a full border, a glyph and a word. */
+.ds-notice { --ds-tone: var(--ac); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-control) var(--space-related); padding: var(--space-12) var(--space-16); background: color-mix(in oklab, var(--ds-tone) 10%, var(--s1)); border: var(--border-hairline) solid color-mix(in oklab, var(--ds-tone) 45%, transparent); border-radius: var(--r); }
+.ds-notice::before { content: "i"; flex: none; font-weight: var(--weight-display); color: var(--ds-tone); }
+.ds-notice__text { flex: 1 1 0; min-width: calc(var(--size-aside) / 2); }
+.ds-notice--ok { --ds-tone: var(--ok); }
+.ds-notice--ok::before { content: "\2713"; }
+.ds-notice--warn { --ds-tone: var(--edit); }
+.ds-notice--warn::before { content: "!"; }
+.ds-notice--err { --ds-tone: var(--err); }
+.ds-notice--err::before { content: "\00d7"; }

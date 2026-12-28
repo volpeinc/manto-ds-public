@@ -37,3 +37,7 @@
   .ds-appbar__search-text { display: inline; margin-right: auto; }
   .ds-appbar__key { display: inline-block; }
 }
+/* Phone only, drawn by the shell: primary action under the thumb, places in a bottom bar. */
+.ds-shell__thumb { flex: none; padding: var(--space-8) var(--space-16); }
+.ds-shell__nav { flex: none; }
+@media (min-width: 600px) { .ds-shell__thumb, .ds-shell__nav { display: none; } }
