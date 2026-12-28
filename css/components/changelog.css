@@ -1,0 +1,17 @@
+/* changelog: the dialog behind the version tag (D-028). Native dialog, so focus and Escape come free. */
+.ds-changelog { width: min(var(--layout-medium), calc(100% - var(--space-24))); max-height: 80dvh; margin: auto; padding: 0; background: var(--s2); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float); opacity: 0; transform: translateY(var(--space-8)); transition: opacity var(--dur-exit) var(--ease-out), transform var(--dur-exit) var(--ease-out), overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; } /* ds-lint-allow: motion-props */
+.ds-changelog[open] { opacity: 1; transform: none; transition-duration: var(--dur-enter); }
+@starting-style { .ds-changelog[open] { opacity: 0; transform: translateY(var(--space-8)); } }
+.ds-changelog.is-instant { transition: none; }
+.ds-changelog::backdrop { background: color-mix(in srgb, var(--bg) var(--opacity-scrim), transparent); }
+.ds-changelog__head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) var(--space-16); background: var(--s2); border-bottom: var(--border-hairline) solid var(--line); }
+.ds-changelog__close { width: auto; flex: none; }
+.ds-changelog__body { display: grid; gap: var(--space-20); padding: var(--space-16); }
+.ds-changelog__version { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 var(--space-8); font: var(--weight-title) var(--text-body)/1.2 var(--font-num); }
+.ds-changelog__date { color: var(--ts); font: var(--weight-regular) var(--text-small)/1.2 var(--font-ui); }
+.ds-changelog__items { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.ds-changelog__item { display: grid; grid-template-columns: var(--size-tile) 1fr; gap: var(--space-8); align-items: baseline; font: var(--weight-regular) var(--text-small)/var(--leading-normal) var(--font-ui); }
+.ds-changelog__type { color: var(--ts); font-size: var(--text-label); font-weight: var(--weight-label); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.ds-changelog__type--new { color: var(--pop); }
+.ds-changelog__type--fixed { color: var(--ok); }
+.ds-changelog__type--breaking { color: var(--err); }

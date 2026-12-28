@@ -51,7 +51,8 @@ Each rule has a name so a review can cite it ("breaks Flat Log").
 - Scale: label 11, small 12, body 13, title 15, headline 19, display 26, hero 32; read 16 and lead 18 for long text. Prose measure is `--layout-measure` (65ch), leading `--leading-read`.
 
 ### Layout and interaction
-- **One Frame (D-027).** Every app opens with `ds-appbar` (lockup, places, actions) and closes with `ds-appfoot` (lockup and promise, links, version and tails). Below 600px the header drops its places and the bottom nav carries them; the footer then lives on the About view, not under every screen.
+- **One Frame (D-028).** Every app is wrapped by `MANTO.shell`: a header row (lockup, context, places, actions with the primary last) and a one-line status bar (tails, name, what it is, version, data status, updated date, studio mark). Heights are fixed, lines truncate and never wrap, apps pass data and never redraw the chrome. The context slot never disappears, it shows a standby text. Below 600px the bottom nav carries the places.
+- **One Version (D-028).** An app's changelog is the only source of its version and release notes. No hand-written version anywhere; the version tag opens the notes and carries a dot until read.
 - **Thumb Zone.** Primary actions live in the lower half. One primary per screen.
 - **No Keyboard In Sheets.** Sheets and modals hold no number or text inputs; use wheels, steppers, long-press. Names and notes use the top-anchored modal, fields in the top half, Enter saves.
 - **Scroll, Never Shrink.** A segmented bar with more than four options scrolls horizontally.

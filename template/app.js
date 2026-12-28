@@ -1,8 +1,9 @@
 // MANTO starter. Framework-free on purpose; the structure (shell, tabs, views) is what to keep.
 const APP = {
   name: 'STARTER',            // TODO 1: the app name, shown in "<name> by VOLPE"
-  version: '0.1.0',           // TODO 2: read from package.json / build stamp in a real app
+  about: 'MANTO starter app', // TODO 2: what it is, in a few words (status bar)
   tails: 1,                   // TODO 3: maturity, 1 to 9 (volpe/docs/NAMING.md)
+  // The version is not here: changelog.js is its only source.
 };
 const VIEWS = {
   today: { label: 'Today', render: () => `
@@ -15,17 +16,12 @@ const VIEWS = {
   about: { label: 'About', render: () => `
       <section class="ds-card app__about">
         ${VOLPE.byline(APP.name, { ds: true, stack: true, fire: true })}
-        <p class="ds-small">Version ${APP.version}</p>
+        <p class="ds-small">Version ${CHANGELOG.releases[0].version}</p>
         <div>${VOLPE.tails(APP.tails, 'ds-volpe')}</div>
         <p class="ds-small">Verified, Opinionated, Local-first, Private, Ethical.</p>
       </section>` },
 };
-const view = document.getElementById('view'), tabs = document.getElementById('tabs'), places = document.getElementById('places');
-document.getElementById('brand').innerHTML = VOLPE.byline(APP.name, { ds: true });
-const footer = () => `<footer class="ds-appfoot"><div class="ds-appfoot__row">
-  <div class="ds-appfoot__brand">${VOLPE.byline(APP.name, { ds: true })}<span>Verified, Opinionated, Local-first, Private, Ethical.</span></div>
-  <nav class="ds-appfoot__links" aria-label="About">${['About', 'Changelog', 'Privacy'].map((n) => `<a class="ds-appfoot__link" href="#">${n}</a>`).join('')}</nav>
-  <div class="ds-appfoot__meta"><span>v${APP.version}</span>${VOLPE.tails(APP.tails, 'ds-volpe')}</div></div></footer>`;
+const view = document.getElementById('view'), tabs = document.getElementById('tabs');
 const sheet = document.getElementById('sheet'), scrim = document.getElementById('scrim');
 const setSheet = (on) => { sheet.classList.toggle('is-open', on); scrim.classList.toggle('is-open', on); };
 view.addEventListener('click', (e) => { if (e.target.closest('[data-open]')) setSheet(true); });
@@ -36,16 +32,21 @@ let mounted = [];
 function show(id) {
   const v = VIEWS[id];
   mounted.forEach((m) => m.destroy());
-  view.innerHTML = `<div class="app__page">${v.render()}</div>${footer()}`;
-  places.querySelectorAll('.ds-appbar__link').forEach((a) => a.dataset.id === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  view.classList.toggle('is-about', id === 'about');
+  view.innerHTML = `<div class="app__page">${v.render()}</div>`;
+  shell.setPlace(id);
+  document.getElementById('app').classList.toggle('is-about', id === 'about');
   mounted = v.mount ? v.mount(view) : [];
   tabs.querySelectorAll('.ds-nav__item').forEach(b => { const on = b.dataset.id === id; b.classList.toggle('is-on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
 }
 tabs.innerHTML = Object.entries(VIEWS).map(([id, v]) => `<button class="ds-nav__item" data-id="${id}"><span class="ds-nav__label">${v.label}</span></button>`).join('');
 tabs.addEventListener('click', e => { const b = e.target.closest('.ds-nav__item'); if (b) show(b.dataset.id); });
-places.innerHTML = Object.entries(VIEWS).map(([id, v]) => `<a class="ds-appbar__link" href="#${id}" data-id="${id}">${v.label}</a>`).join('');
-places.addEventListener('click', (e) => { const a = e.target.closest('.ds-appbar__link'); if (a) { e.preventDefault(); show(a.dataset.id); } });
+const shell = MANTO.shell(document.getElementById('app'), {
+  name: APP.name, tails: APP.tails, about: APP.about, changelog: CHANGELOG,
+  places: Object.entries(VIEWS).map(([id, v]) => ({ id, label: v.label })), onPlace: show,
+  context: { label: 'Open', value: '', empty: 'Nothing open' },
+  status: 'Saved on this device',
+  actions: [{ label: 'Primary action', primary: true, onClick: () => setSheet(true) }],
+});
 show('today');
 
 // The browser chrome takes the colour of the current theme.

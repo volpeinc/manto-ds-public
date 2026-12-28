@@ -22,6 +22,7 @@
 @import url("components/byline.css") layer(ds.components);
 @import url("components/app-header.css") layer(ds.components);
 @import url("components/app-footer.css") layer(ds.components);
+@import url("components/changelog.css") layer(ds.components);
 @import url("skins/terminal.css") layer(ds.skins);
 @import url("skins/material.css") layer(ds.skins);
 @import url("motion.css") layer(ds.motion);

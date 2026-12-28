@@ -11,7 +11,8 @@
 html { scroll-padding-top: 120px; }
 body { overflow-x: hidden; }
 .pg { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-16) 96px; }
-.top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); padding: calc(var(--space-10) + env(safe-area-inset-top)) max(var(--space-16), env(safe-area-inset-right)) var(--space-10) max(var(--space-16), env(safe-area-inset-left)); }
+.top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0 max(var(--space-16), env(safe-area-inset-right)) var(--space-10) max(var(--space-16), env(safe-area-inset-left)); }
+#page-head { margin: 0 calc(max(var(--space-16), env(safe-area-inset-right)) * -1) var(--space-8); }
 .top__in { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-8); }
 .top__brand { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
 #b-word > .volpe:not([width]) { height: var(--size-hit); }
@@ -36,6 +37,7 @@ section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--fo
 .frame-demo { border: var(--border-hairline) solid var(--line); background: var(--bg); margin-bottom: var(--space-16); overflow: hidden; }
 .frame-demo--phone { max-width: 360px; }
 .frame-demo__body { padding: var(--space-24) var(--space-16); color: var(--ts); }
+body { padding-bottom: var(--size-appfoot); }
 section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-width: 70ch; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-24); align-items: start; }
 .why { border-left: 2px solid var(--ac); padding: var(--space-4) 0 var(--space-4) var(--space-12); font-size: var(--text-small); color: var(--ts); }
@@ -102,8 +104,8 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 </head>
 <body>
 <header class="top">
+  <div id="page-head"></div>
   <div class="top__in">
-    <header class="ds-appbar"><div class="ds-appbar__row"><span class="ds-appbar__brand" id="brand-top"></span><nav class="ds-appbar__nav" aria-label="Page"><a class="ds-appbar__link" href="#system" aria-current="page">System</a><a class="ds-appbar__link" href="#interactions">Interactions</a><a class="ds-appbar__link" href="#frame">Frame</a><a class="ds-appbar__link" href="#components">Components</a></nav><div class="ds-appbar__actions"><span class="ds-small">review page, v0.2.0</span></div></div></header>
     <div class="top__ctl" role="toolbar" aria-label="Theme and skin">
       <div class="ds-seg" id="skin" role="group" aria-label="Skin">
         <button class="ds-seg__opt is-on" data-style="terminal" aria-pressed="true">Terminal</button>
@@ -252,11 +254,11 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 
 <section class="doc" id="frame">
   <h2>App frame</h2>
-  <p class="lead">One header row and one footer for every VOLPE app (D-027). Same markup on desktop and phone: each adapts to its own width. Switch skin and theme above.</p>
+  <p class="lead">One header row and one status bar for every VOLPE app (D-028), drawn by MANTO.shell from data. Click the version tag, switch skin and theme above.</p>
   <div class="sub">Desktop</div>
-  <div class="frame-demo" id="frame-wide"></div>
+  <div class="frame-demo" id="frame-wide"><main class="frame-demo__body ds-body">App content</main></div>
   <div class="sub">Phone width</div>
-  <div class="frame-demo frame-demo--phone" id="frame-phone"></div>
+  <div class="frame-demo frame-demo--phone" id="frame-phone"><main class="frame-demo__body ds-body">App content</main></div>
 </section>
 
 <section class="doc" id="components">
@@ -458,7 +460,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <tr><td>D-024</td><td>No blanket hover outline, each component keeps its own hover style; wheels mark the value by weight</td><td>Every control, wheel dial</td></tr>
   <tr><td>D-025</td><td>Scroll header keeps size and place, a bar slides in behind it</td><td>Interactions, scroll header</td></tr>
   <tr><td>D-026</td><td>Audit fixes: reduced motion keeps state, hold times are fixed, controls are not selectable</td><td>Interactions, starter app</td></tr>
-  <tr><td>D-027</td><td>One app header and footer for every app</td><td>Frame section, starter app</td></tr>
+  <tr><td>D-028</td><td>App frame built from data: fixed heights, status bar, one version source</td><td>Frame section, this page, starter app</td></tr>
   </tbody></table>
 </section>
 
@@ -615,7 +617,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <p class="note">Gating pairs need 4.5:1 (text) or 3:1 (graphics). Informational: <code>--tm</code> (decoration only by rule) and hairline-vs-ground. Node version of the same audit: <code>node scripts/contrast.mjs</code> (raw tokens, Terminal).</p>
 </section>
 </main>
-<footer class="ds-appfoot" id="page-foot"></footer>
+
 
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -723,6 +725,8 @@ setStyle(['terminal','material'].includes(hp.get('style')) ? hp.get('style') : '
 document.fonts && document.fonts.ready.then(refresh);
 </script>
 <script src="../js/core.js"></script>
+<script src="../js/app-shell.js"></script>
+<script src="changelog.js"></script>
 <script src="../js/sheet-drag.js"></script>
 <script src="../js/swipe.js"></script>
 <script src="../js/toggle.js"></script>
@@ -775,23 +779,14 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
 <script>
 (function(){
   const $=id=>document.getElementById(id);
-  $('brand-top').innerHTML=VOLPE.byline('MANTO',{ds:true});
-  const icon=(d)=>'<svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">'+d+'</svg>';
-  const frame=(app,tails)=>'<header class="ds-appbar"><div class="ds-appbar__row"><span class="ds-appbar__brand">'+VOLPE.byline(app,{ds:true})+'</span>'
-    +'<nav class="ds-appbar__nav" aria-label="Main">'+['Today','Plans','History','Stats'].map((n,i)=>'<a class="ds-appbar__link" href="#frame"'+(i?'':' aria-current="page"')+'>'+n+'</a>').join('')+'</nav>'
-    +'<div class="ds-appbar__actions"><button class="ds-btn ds-btn--icon" aria-label="Search">'+icon('<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/>')+'</button><button class="ds-btn ds-btn--icon" aria-label="Settings">'+icon('<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>')+'</button></div></div></header>'
-    +'<div class="frame-demo__body ds-body">App content</div>'
-    +'<footer class="ds-appfoot"><div class="ds-appfoot__row"><div class="ds-appfoot__brand">'+VOLPE.byline(app,{ds:true})+'<span>Verified, Opinionated, Local-first, Private, Ethical.</span></div>'
-    +'<nav class="ds-appfoot__links" aria-label="About">'+['About','Changelog','Privacy','Feedback'].map(n=>'<a class="ds-appfoot__link" href="#frame">'+n+'</a>').join('')+'</nav>'
-    +'<div class="ds-appfoot__meta"><span>v0.2.0</span>'+VOLPE.tails(tails,'ds-volpe')+'</div></div></footer>';
-  $('page-foot').innerHTML='<div class="ds-appfoot__row"><div class="ds-appfoot__brand">'+VOLPE.byline('MANTO',{ds:true})+'<span>Verified, Opinionated, Local-first, Private, Ethical.</span></div>'
-    +'<nav class="ds-appfoot__links" aria-label="About">'+[['System','#system'],['Components','#components'],['Decisions','#decisions'],['Source','https://github.com/volpeinc/manto-ds-public']].map(l=>'<a class="ds-appfoot__link" href="'+l[1]+'">'+l[0]+'</a>').join('')+'</nav>'
-    +'<div class="ds-appfoot__meta"><span>v0.2.0</span>'+VOLPE.tails(3,'ds-volpe')+'</div></div>';
-  // The header marks the last section scrolled past.
-  const links=[...document.querySelectorAll('.top .ds-appbar__link')];
-  addEventListener('scroll',()=>{ const y=$('brand-top').closest('.top').offsetHeight+80; const on=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<y).pop()||links[0]; links.forEach(a=>a===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')); },{passive:true});
-  $('frame-wide').innerHTML=frame('GRAVVA',5);
-  $('frame-phone').innerHTML=frame('SERIGRAPH',2);
+  // The page wears the same frame it documents.
+  const places=['system','interactions','frame','components'].map(id=>({id,label:id[0].toUpperCase()+id.slice(1),href:'#'+id}));
+  const page=MANTO.shell($('page-head'),{name:'MANTO',tails:3,about:'Design system review page',changelog:CHANGELOG,places,status:'Public review copy',fixed:true});
+  addEventListener('scroll',()=>{ const y=document.querySelector('.top').offsetHeight+80; const on=places.filter(p=>document.getElementById(p.id).getBoundingClientRect().top<y).pop()||places[0]; page.setPlace(on.id); },{passive:true});
+  const demo=(box,app,tails,extra)=>MANTO.shell(box,Object.assign({name:app,tails,changelog:{releases:[{version:'0.2.0',date:'2026-12-28',items:[{type:'new',text:'Sample release note.'},{type:'fixed',text:'Sample fix.'}]}]},
+    places:['Today','Plans','History','Stats'].map(n=>({id:n,label:n})),onPlace:(id)=>box.shell.setPlace(id)},extra));
+  $('frame-wide').shell=demo($('frame-wide'),'GRAVVA',5,{about:'Calisthenics tracker',context:{label:'Plan',value:'Plan A, push day',empty:'No plan open'},status:'Saved on this device, 16:20',search:{label:'Search',onOpen:()=>{}},actions:[{label:'Settings',onClick:()=>{}},{label:'Start session',primary:true,onClick:()=>{}}]});
+  $('frame-phone').shell=demo($('frame-phone'),'SERIGRAPH',2,{about:'Silkscreen prep',context:{label:'File',value:'',empty:'No file open'},status:'Offline',search:{label:'Search',onOpen:()=>{}}});
   $('b-word').innerHTML=VOLPE.wordmark('ds-volpe')+'<p>'+VOLPE.wordmark('ds-volpe','md')+'</p><p>'+VOLPE.wordmark('ds-volpe','sm')+'</p>';
   $('b-mono').innerHTML=VOLPE.monogram('ds-volpe')+' '+VOLPE.monogram('ds-volpe','md')+' '+VOLPE.monogram('ds-volpe','sm');
   $('b-tails').innerHTML=[1,3,5,9].map(n=>VOLPE.tails(n,'ds-volpe')).join('&nbsp;&nbsp;');

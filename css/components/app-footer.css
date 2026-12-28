@@ -1,16 +1,18 @@
-/* app-footer: the one closing block of every VOLPE app (D-027). Lockup and promise, links, version and tails.
-   The dot-matrix rule on top is the studio's signature. One column when narrow, three from medium up. */
-.ds-appfoot { container-type: inline-size; flex: none; background: var(--s1); color: var(--ts); padding-bottom: env(safe-area-inset-bottom); }
-.ds-appfoot::before { content: ""; display: block; height: var(--space-4); background: radial-gradient(circle, var(--tm) 40%, transparent 45%) 0 0 / var(--space-8) var(--space-4); opacity: var(--opacity-disabled); }
-.ds-appfoot__row { display: grid; gap: var(--space-20); max-width: var(--layout-expanded); margin: 0 auto; padding: var(--space-20) var(--space-16); font: var(--weight-regular) var(--text-small)/var(--leading-normal) var(--font-ui); }
-.ds-appfoot__brand, .ds-appfoot__meta { display: grid; gap: var(--space-8); align-content: start; }
-.ds-appfoot__brand .ds-byline { font-size: var(--text-headline); }
-.ds-appfoot__links { display: flex; flex-wrap: wrap; column-gap: var(--space-16); align-content: start; }
-.ds-appfoot__link { display: inline-flex; align-items: center; min-height: var(--size-hit); color: var(--ts); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
-.ds-appfoot__meta { font-variant-numeric: tabular-nums; }
-.ds-appfoot__meta .ds-volpe { font-size: var(--size-icon); } /* the brand sheet sizes this mark as 1em */
-@media (hover: hover) and (pointer: fine) { .ds-appfoot__link:hover { color: var(--tp); text-decoration: underline; } }
-@container (min-width: 600px) {
-  .ds-appfoot__row { grid-template-columns: 2fr 2fr 1fr; align-items: start; }
-  .ds-appfoot__meta { justify-items: end; text-align: right; }
-}
+/* app-footer: the status bar of every VOLPE app (D-028), drawn by MANTO.shell and never by hand.
+   One line that truncates and never wraps. Left: tails, name, what it is, version (opens the changelog,
+   dot until read). Right: where the data is, when it was last updated, the studio mark. */
+.ds-appfoot { container-type: inline-size; flex: none; background: var(--s1); color: var(--ts); border-top: var(--border-hairline) solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.ds-appfoot--fixed { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-nav); }
+.ds-appfoot__row { display: flex; align-items: center; gap: var(--space-12); height: var(--size-appfoot); padding: 0 var(--space-16); font: var(--weight-regular) var(--text-label)/1 var(--font-ui); white-space: nowrap; }
+.ds-appfoot__tails { display: flex; flex: none; }
+.ds-appfoot__tails .ds-volpe { font-size: var(--size-icon-sm); } /* the brand sheet sizes this mark as 1em */
+.ds-appfoot__name { flex: none; color: var(--tp); font-weight: var(--weight-title); }
+.ds-appfoot__about { display: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ds-appfoot__version { position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--space-6); padding: var(--space-4) var(--space-8); background: transparent; color: var(--ts); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-label)/1 var(--font-num); font-variant-numeric: tabular-nums; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.ds-appfoot__version::before { content: ""; position: absolute; inset: calc(var(--space-12) * -1) calc(var(--space-8) * -1); }
+.ds-appfoot__version.is-unread::after { content: ""; width: var(--size-pip); height: var(--size-pip); background: var(--pop); border-radius: var(--r-pip, 0); }
+.ds-appfoot__status { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.ds-appfoot__updated { display: none; flex: none; }
+.ds-appfoot__studio { display: none; flex: none; align-items: center; gap: var(--space-4); }
+@media (hover: hover) and (pointer: fine) { .ds-appfoot__version:hover { color: var(--tp); border-color: var(--ac); } }
+@container (min-width: 600px) { .ds-appfoot__about, .ds-appfoot__updated { display: block; } .ds-appfoot__studio { display: inline-flex; } }

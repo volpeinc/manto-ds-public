@@ -326,14 +326,15 @@
     "default",
     "current",
     "hover",
-    "focus"
+    "focus",
+    "empty context"
    ],
-   "a11y": "header landmark, nav with aria-label, aria-current on the open place",
+   "a11y": "header landmark, nav with aria-label, aria-current, slash opens search",
    "skins": [
     "terminal",
     "material"
    ],
-   "rule": "One Frame: every app opens with the same row"
+   "rule": "One Frame: built by MANTO.shell from data"
   },
   {
    "id": "app-footer",
@@ -343,15 +344,33 @@
    "variants": [],
    "states": [
     "default",
+    "unread",
     "hover",
     "focus"
    ],
-   "a11y": "footer landmark, links in a nav with aria-label, 44px targets",
+   "a11y": "footer landmark, version button with dialog popup, live status",
    "skins": [
     "terminal",
     "material"
    ],
-   "rule": "One Frame: every app closes with the same block"
+   "rule": "One Frame: one line, version from the changelog"
+  },
+  {
+   "id": "changelog",
+   "class": "ds-changelog",
+   "file": "css/components/changelog.css",
+   "kind": "overlay",
+   "variants": [],
+   "states": [
+    "open",
+    "closed"
+   ],
+   "a11y": "native modal dialog, Escape and backdrop close, labelled",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "Release notes live behind the version tag"
   }
  ],
  "recipes": [

@@ -19,5 +19,6 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | stepper | `.ds-stepper` |  | default, pressed, disabled | two native buttons around the value, 44px min | No Keyboard In Sheets |
 | set-tile | `.ds-set` |  | pending, pressed, done, disabled | aria-pressed, done differs by shape | Shared Silhouette |
 | byline | `.ds-byline` | stack, lg, fire | default | the mark is role=img with label VOLPE; the name is real text | D-002: always '<element> by VOLPE' |
-| app-header | `.ds-appbar` |  | default, current, hover, focus | header landmark, nav with aria-label, aria-current on the open place | One Frame: every app opens with the same row |
-| app-footer | `.ds-appfoot` |  | default, hover, focus | footer landmark, links in a nav with aria-label, 44px targets | One Frame: every app closes with the same block |
+| app-header | `.ds-appbar` |  | default, current, hover, focus, empty context | header landmark, nav with aria-label, aria-current, slash opens search | One Frame: built by MANTO.shell from data |
+| app-footer | `.ds-appfoot` |  | default, unread, hover, focus | footer landmark, version button with dialog popup, live status | One Frame: one line, version from the changelog |
+| changelog | `.ds-changelog` |  | open, closed | native modal dialog, Escape and backdrop close, labelled | Release notes live behind the version tag |
