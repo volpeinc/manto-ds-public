@@ -1,6 +1,6 @@
 // What the bench shows, in order. scripts: js/<name>.js loaded before a section.
 window.MANTO_KIT = {
-  scripts: ['core', 'app-shell', 'sheet-drag', 'swipe', 'toggle', 'tab-indicator', 'long-press', 'popover', 'forms', 'feedback', 'overlays', 'keys', 'data', 'stepper', 'place', 'term', 'jump-rail'],
+  scripts: ['core', 'app-shell', 'sheet-drag', 'swipe', 'toggle', 'tab-indicator', 'long-press', 'popover', 'forms', 'feedback', 'overlays', 'keys', 'data', 'stepper', 'place', 'term', 'jump-rail', 'keep-selected'],
   sections: [
     ['layout', 'Layout and composition'],
     ['furniture', 'Page furniture'],

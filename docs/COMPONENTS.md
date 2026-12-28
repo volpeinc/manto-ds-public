@@ -5,12 +5,12 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | Component | Class | Variants | States | Accessibility | Rule |
 |---|---|---|---|---|---|
 | button | `.ds-btn` | primary, ghost, danger, block, icon, warn, bare, label clamp (ds-btn__label) | default, pressed, disabled, focus | native button, 44px min, aria-disabled mirrors disabled | One Action Colour: one primary per screen |
-| chip | `.ds-chip` | pip, badge, ds-chips--scroll | default, on, pressed, disabled | aria-pressed on toggle chips, hit area expanded to 44px | Forty Four |
-| segmented | `.ds-seg` | scroll, sub | default, on, pressed, disabled | role=tablist/tab or radiogroup, arrow keys move | Scroll, Never Shrink beyond four options |
+| chip | `.ds-chip` | pip, badge, ds-chips--scroll, ds-badge--neutral, ds-badge--muted, ds-badge--ok | default, on, pressed, disabled | aria-pressed on toggle chips, hit area expanded to 44px | Forty Four |
+| segmented | `.ds-seg` | scroll, sub, sub wraps | default, on, pressed, disabled | role=tablist/tab or radiogroup, arrow keys move | Scroll, Never Shrink beyond four options |
 | card | `.ds-card` | raised, today, dashed, resume, press | default, pressed, focus | landmark only when it is a region | Flat Log |
 | metric | `.ds-metric` | hero, empty | default, pressed, empty | button when tappable, value and unit in one text run | Numbers Are Heavy |
 | sheet | `.ds-sheet` | modal, scrim, field | closed, open | role=dialog, aria-modal, Escape closes, focus returns to trigger | No Keyboard In Sheets |
-| nav | `.ds-nav` | flush | default, on, pressed | nav landmark, aria-current=page on the active item | Five destinations max, colour change only on switch |
+| nav | `.ds-nav` | flush, ds-nav__item--feature, ds-nav__badge--ok, ds-nav__badge--muted | default, on, pressed | nav landmark, aria-current=page on the active item | Five destinations max, colour change only on switch |
 | list-row | `.ds-rowitem` | swipe | default, pressed, swiped, disabled | swipe action has a non-gesture equivalent | Long-Press Edits |
 | progress | `.ds-bar` | pop, ok, thick, wavy, gauge, balance, ring, warn, wash | default, empty | role=progressbar with value, or text twin | Colour Is Never Alone |
 | heat-grid | `.ds-heat` |  | level 0-4, today, future | role=img with a summary label | Five discrete steps, never continuous opacity |
@@ -55,7 +55,7 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | kbd | `.ds-kbd` |  | default | native kbd element, no motion, decorative hints paired with visible controls | Keycap for visible shortcuts with zero animation; on a phone every shortcut stays reachable from a button. |
 | shortcuts | `.ds-shortcuts` |  | closed, open | native dialog with aria-labelledby, opens on ?, Escape closes and returns focus, no animation | Centred shortcut dialog on desktop triggered by ? or a button; on a phone it becomes a bottom sheet. |
 | multi-select | `.ds-select-list` | selectbar, bulkbar | default, selected, focus, selecting | role=listbox aria-multiselectable=true, role=option aria-selected, Shift+click range, Ctrl+A, Escape, Delete, live count | Multi-select list with inline bulk bar on wide containers; on a phone long press enters selection mode and the bulk bar docks at the bottom. |
-| dialog | `.ds-dialog` | drawer | closed, open | native dialog with showModal, labelled, Escape closes, focus returns | Bottom sheet on a phone (top sheet if it holds a text field), centred dialog or right drawer from 600px. |
+| dialog | `.ds-dialog` | drawer, actions inside body | closed, open | native dialog with showModal, labelled, Escape closes, focus returns | Bottom sheet on a phone (top sheet if it holds a text field), centred dialog or right drawer from 600px. |
 | menu | `.ds-menu` | danger, radio | closed, open, disabled | popover with role=menu, arrows, Home, End, Escape | Action sheet on a phone, popover at the trigger from 600px. |
 | tooltip | `.ds-tooltip` |  | hidden, shown | role=tooltip via aria-describedby, control keeps its own name | Never shown on touch; a phone relies on visible labels. |
 | palette | `.ds-palette` |  | closed, open, empty | combobox with listbox, / or Ctrl+K, arrows and Enter | Full screen search on a phone, palette near the top from 600px. |

@@ -124,6 +124,8 @@ Shown live in the review page, section Craft.
 
 ## Geometry
 
+Stacked cards take their spacing from a container (`ds-card-group`, `ds-stack`), never from the card. Custom properties starting `--ds-` belong to MANTO. An app must not ship unlayered element or `*` resets: they beat every layered MANTO rule.
+
 An app screen never scrolls as a whole: header and footer stay, `main` scrolls (rule `page-scroll`). (measured, D-030)
 
 Checked on the rendered page by `scripts/geometry-check.mjs` (every recipe, kit section and the review page, both skins, 1280 and 360px). `npm run check` fails on any finding.

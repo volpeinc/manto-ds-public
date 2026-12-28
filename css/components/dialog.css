@@ -16,6 +16,9 @@
 .ds-dialog__close { flex: none; width: var(--size-hit); height: var(--size-hit); color: var(--ts); border-radius: var(--r-sm); }
 .ds-dialog__body { display: flex; flex-direction: column; gap: var(--space-group); padding: var(--space-16); overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
 .ds-dialog__actions { display: flex; flex-direction: column-reverse; gap: var(--space-control); padding: 0 var(--space-16) calc(var(--space-16) + env(safe-area-inset-bottom)); }
+/* The actions may also sit inside the body, for instance at the end of a form: the body already pads them. */
+.ds-dialog__body .ds-dialog__actions { flex: none; padding: 0; }
+.ds-dialog__body:has(.ds-dialog__actions) { padding-bottom: calc(var(--space-group) + env(safe-area-inset-bottom)); }
 .ds-dialog[data-instant] { transition: none; }
 @media (min-width: 600px) {
   .ds-dialog, .ds-dialog--top, .ds-dialog:has(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea) { margin: auto; width: min(var(--layout-compact) + var(--space-80), 100% - var(--space-32)); border-radius: var(--r-lg); }

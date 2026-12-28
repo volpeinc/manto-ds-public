@@ -4,8 +4,9 @@
 .ds-card--raised { background: var(--s2); }
 .ds-card--today { border-color: var(--pop); }
 .ds-card--dashed { background: transparent; border-style: dashed; color: var(--ts); }
+/* Row layout: children sit side by side and centre on the cross axis. The box is unchanged. */
+.ds-card--row { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); }
 .ds-card__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
-.ds-card + .ds-card { margin-top: var(--space-related); }
 .ds-card-group { display: flex; flex-direction: column; gap: var(--space-related); }
 /* A box inside a box is closed too: same border, no fill, no lift. */
 .ds-card > .ds-card { border-radius: var(--r-sm); padding: var(--space-12); background: transparent; box-shadow: none; }

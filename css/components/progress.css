@@ -7,7 +7,8 @@
 .ds-bar.is-empty { background: transparent; border: var(--border-hairline) dashed var(--line); }
 
 /* Segmented gauge: N discrete cells, readable without colour (count is also printed) */
-.ds-gauge { display: grid; grid-template-columns: repeat(var(--n, 10), 1fr); gap: var(--space-inline); height: var(--size-gauge); }
+/* One column per cell, whatever the count: the cells are the children, so no --n. */
+.ds-gauge { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-inline); height: var(--size-gauge); }
 .ds-gauge > i { background: var(--s3); border-radius: var(--r-xs); }
 .ds-gauge > i.on { background: var(--ac); }
 .ds-gauge--pop > i.on { background: var(--pop); }

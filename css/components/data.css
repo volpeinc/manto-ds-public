@@ -111,6 +111,8 @@ button.ds-listrow { width: 100%; color: inherit; border: 0; font: inherit; text-
 .ds-bars__row:nth-child(4) { --ds-series: var(--ds-ser-d); }
 .ds-bars__row:nth-child(5) { --ds-series: var(--ds-ser-e); }
 .ds-bars__row:nth-child(6) { --ds-series: var(--ds-ser-f); }
+/* Single series: every row takes the accent. Higher specificity than the per-row colours above. */
+.ds-bars.ds-bars--single .ds-bars__row { --ds-series: var(--ac); }
 
 /* Sparkline: one line, the first series colour unless the chart sets another. Non-scaling stroke. */
 .ds-spark { display: block; width: 100%; height: var(--size-spark); overflow: visible; color: var(--ds-series, var(--ac)); }
@@ -124,3 +126,5 @@ button.ds-listrow { width: 100%; color: inherit; border: 0; font: inherit; text-
 .ds-listrow--header .ds-listrow__title { font: var(--weight-label) var(--text-label)/var(--leading-snug) var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 /* Wrapping row: titles and meta run to as many lines as they need (a contents list). */
 .ds-listrow--wrap .ds-listrow__title, .ds-listrow--wrap .ds-listrow__meta { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+/* Meta only: the title stays on one line, the meta wraps and long words break. */
+.ds-listrow__meta--wrap { overflow: visible; white-space: normal; overflow-wrap: anywhere; }

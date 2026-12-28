@@ -38,7 +38,10 @@
       "variants": [
         "pip",
         "badge",
-        "ds-chips--scroll"
+        "ds-chips--scroll",
+        "ds-badge--neutral",
+        "ds-badge--muted",
+        "ds-badge--ok"
       ],
       "states": [
         "default",
@@ -60,7 +63,8 @@
       "kind": "navigation",
       "variants": [
         "scroll",
-        "sub"
+        "sub",
+        "sub wraps"
       ],
       "states": [
         "default",
@@ -147,7 +151,10 @@
       "file": "css/components/nav.css",
       "kind": "navigation",
       "variants": [
-        "flush"
+        "flush",
+        "ds-nav__item--feature",
+        "ds-nav__badge--ok",
+        "ds-nav__badge--muted"
       ],
       "states": [
         "default",
@@ -1058,7 +1065,8 @@
       "file": "css/components/dialog.css",
       "kind": "overlay",
       "variants": [
-        "drawer"
+        "drawer",
+        "actions inside body"
       ],
       "states": [
         "closed",

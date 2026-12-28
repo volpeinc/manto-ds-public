@@ -3,6 +3,12 @@
 .ds-scroll-header { position: sticky; top: 0; z-index: var(--z-raised); isolation: isolate; margin: 0; padding: var(--space-12) var(--space-16); color: var(--tp); font: var(--weight-display) var(--text-headline)/var(--leading-snug) var(--font-display); }
 .ds-scroll-header::before { content: ""; position: absolute; inset: 0; z-index: var(--z-under); background: var(--s2); box-shadow: var(--shadow-card); transform: translateY(-100%); visibility: hidden; transition: transform var(--dur-exit) var(--ease-out), visibility 0s var(--dur-exit); }
 .ds-scroll-header.is-scrolled::before { transform: none; visibility: visible; transition: transform var(--dur-fast) var(--ease-out), visibility 0s; }
+/* Slots, all optional: side (leading), centre (takes the free width), action (trailing). A plain title needs none. */
+.ds-scroll-header:has(> .ds-scroll-header__side, > .ds-scroll-header__centre, > .ds-scroll-header__action) { display: flex; align-items: center; gap: var(--space-related); }
+.ds-scroll-header > :is(h1, h2, h3) { font: inherit; }
+.ds-scroll-header__side, .ds-scroll-header__action { flex: none; display: flex; align-items: center; gap: var(--space-control); font: var(--weight-regular) var(--text-body)/var(--leading-snug) var(--font-ui); }
+.ds-scroll-header__centre { flex: 1; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+.ds-scroll-header__action { margin-left: auto; }
 .ds-scroll-header__demo { scrollbar-width: none; isolation: isolate; flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
 .ds-scroll-header__list { list-style: none; margin: 0; padding: 0 var(--space-16) var(--space-16); }
 .ds-scroll-header__list > li { padding: var(--space-8) var(--space-12); }

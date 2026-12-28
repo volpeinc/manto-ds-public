@@ -3,6 +3,9 @@
 .ds-spark { display: flex; align-items: flex-end; gap: var(--space-inline); height: var(--size-spark); }
 .ds-spark > i { flex: 1; min-width: var(--space-2); height: calc(var(--l, 1) / 8 * 100%); background: var(--ac); border-radius: var(--r-xs, 0); }
 .ds-spark > i[style*="--l:0"] { height: 1px; background: var(--line); }
+/* data-v="0..100" (values.css) sets the bar height as a percentage; data-v="0" is the flat baseline. */
+.ds-spark > i[data-v] { height: calc(var(--v, 0) * 1%); }
+.ds-spark > i[data-v="0"] { height: 1px; background: var(--line); }
 .ds-spark > i:last-child { background: var(--pop); }
 .ds-spark--tall { height: var(--size-spark-tall); }
 

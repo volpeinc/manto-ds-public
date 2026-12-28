@@ -17,3 +17,10 @@
 .ds-nav__badge--dot { min-width: 0; width: var(--size-swatch); height: var(--size-swatch); padding: 0; border-radius: var(--r-pip); }
 .ds-nav__icon .ds-badge { position: absolute; top: calc(-1 * var(--space-4)); right: calc(-1 * var(--space-10)); }
 a.ds-nav__item { text-decoration: none; }
+/* Feature: the one destination that matters most. Its icon sits in a filled box; the bar keeps its height. */
+.ds-nav__item--feature { gap: var(--space-8); padding-block: var(--space-8); }
+.ds-nav__item--feature .ds-nav__icon { width: var(--size-ctl); height: var(--size-control-sm); border-radius: var(--r-sm); background: var(--pop); color: var(--pop-text); }
+.ds-nav__item--feature.is-on { color: var(--pop); }
+.ds-nav__badge--ok { background: var(--ok); color: var(--bg); }
+.ds-nav__badge--muted { background: var(--s3); color: var(--ts); }
+.ds-nav__badge--dot.ds-nav__badge--muted { background: var(--tm); }

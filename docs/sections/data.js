@@ -66,7 +66,23 @@ MANTO_SECTION({
     <section class="ds-stack ds-stack--related"><span class="ds-label">Sparkline: first series colour</span>
       <svg class="ds-spark" viewBox="0 0 120 40" preserveAspectRatio="none" role="img" aria-label="Minutes per week, rising">
         <polyline class="ds-spark__line" points="0,32 20,28 40,30 60,18 80,20 100,8 120,6"/>
-      </svg></section>`,
+      </svg></section>
+
+    <section class="ds-stack ds-stack--related"><span class="ds-label">Sparkline: level from data-v</span>
+      <span class="ds-spark" aria-label="Sessions, rising"><i data-v="0"></i><i data-v="30"></i><i data-v="55"></i><i data-v="40"></i><i data-v="80"></i><i data-v="100"></i></span></section>
+
+    <section class="ds-stack ds-stack--related"><span class="ds-label">Gauge: cells are the children</span>
+      <div class="ds-gauge"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></section>
+
+    <section class="ds-stack ds-stack--related"><span class="ds-label">Bar list: single series</span>
+      <div class="ds-bars ds-bars--single">
+        <div class="ds-bars__row"><span class="ds-bars__label">Week 1</span><span class="ds-bars__track"><span class="ds-bars__fill" style="--ds-value: 40%"></span></span><span class="ds-bars__value">40%</span></div>
+        <div class="ds-bars__row"><span class="ds-bars__label">Week 2</span><span class="ds-bars__track"><span class="ds-bars__fill" style="--ds-value: 75%"></span></span><span class="ds-bars__value">75%</span></div>
+      </div></section>
+
+    <section class="ds-stack ds-stack--related"><span class="ds-label">Card row and wrapping meta</span>
+      <div class="ds-card ds-card--row"><span class="ds-title">Pull day A</span><span class="ds-small">4 sets, 32 min</span></div>
+      <div class="ds-listrow"><span class="ds-listrow__main"><span class="ds-listrow__title">Weighted pull-up</span><span class="ds-listrow__meta ds-listrow__meta--wrap">Last time 3 x 7 at 12.5 kg, PR at 14 kg, logged on the Tuesday session after the rest week</span></span></div></section>`,
   init(root) {
     const el = root.querySelector('[data-table-demo]');
     const table = MANTO.table(el);

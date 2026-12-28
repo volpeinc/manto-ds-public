@@ -2,6 +2,11 @@
 
 Generated from docs/changelog.js.
 
+## 0.11.0, 2026-12-28
+
+- New: From Gravva: swipe rows can ignore zones, take a tap and use keys; reorder works with React lists, long press and across lists; long press can show a ring; header slots, a feature nav item, badge tones, card rows and more.
+- Better: Scrolling rows can keep the chosen option in view.
+
 ## 0.10.1, 2026-12-28
 
 - Fixed: App screens no longer scroll by a few pixels: the header and footer stay put and only the content scrolls.

@@ -25,13 +25,13 @@ Files: [`js/sheet-drag.js`](../js/sheet-drag.js), [`css/recipes/sheet-drag.css`]
 
 **Fixed Sides: Edit is always left, Delete is always right. Short shows, full does.**
 
-Drag a row right for Edit or left for Delete. A short swipe waits for a tap, a swipe across performs it. Tab reaches the buttons.
+Drag right for Edit or left for Delete, tap to open, or focus a row and press E or Delete. Last row uses bare content, no half-open rest, and an ignored handle.
 
 ```text
 Swipe rows with fixed sides (D-019): Edit on the left (swipe right), Delete on the right (swipe left).
 Short swipe: the button shows and waits for a tap. Full swipe: the action runs.
 Markup: .ds-swipe > .ds-swipe__side--start > button, .ds-swipe__side--end > button, .ds-swipe__content.
-A full swipe clicks the side's button, so an app handles both paths with one click listener.
+opts: { ignore = '[data-swipe-ignore]', onClick, rest = true, noRest = false, keys = true }.
 ```
 
 Files: [`js/swipe.js`](../js/swipe.js), [`css/recipes/swipe.css`](../css/recipes/swipe.css), [demo](../docs/recipes/swipe.js).
@@ -70,13 +70,14 @@ Files: [`js/tab-indicator.js`](../js/tab-indicator.js), [`css/recipes/tab-indica
 
 ## Long press
 
-**Show the wait: the button fills while held, and letting go early costs nothing.**
+**Show the wait: the button fills or draws a ring while held, and letting go early costs nothing.**
 
-Touch: press and hold the card. Mouse: hold or right click. Keyboard: Menu key or Shift+F10.
+Hold the first button for a menu, or hold the ring tile for a callback (tap still increments, hold swallows click).
 
 ```text
-long-press: the button fills from the bottom while held, then the actions open.
-opts: { menu, duration, onOpen(el), onClose() }. menu is an optional [role=menu] element.
+long-press: fills while held (default) or shows a progress ring (ring: true / indicator: 'ring'),
+then opens a menu or calls onLongPress / onOpen, swallowing the click that follows.
+opts: { menu, duration, onOpen(el), onClose(), onLongPress(el), ring, indicator: 'fill'|'ring' }.
 ```
 
 Files: [`js/long-press.js`](../js/long-press.js), [`css/recipes/long-press.css`](../css/recipes/long-press.css), [demo](../docs/recipes/long-press.js).
@@ -111,12 +112,13 @@ Files: [`js/pull-refresh.js`](../js/pull-refresh.js), [`css/recipes/pull-refresh
 
 **The held row follows the finger 1:1, everyone else makes room.**
 
-Drag a handle with finger or mouse. Keyboard: focus a handle, Alt+Up or Alt+Down. Escape aborts a drag.
+Drag a handle (or long-press a row in the second list) to reorder or drop across lists. Keyboard: Alt+Up or Alt+Down. Escape aborts.
 
 ```text
 reorder: drag list rows, siblings move with FLIP, Alt+arrows from the keyboard.
-el is the list, its element children are rows. A .ds-reorder__handle limits where a drag starts.
-opts: { onReorder(from, to, row) }.
+Supports React-controlled lists (mutate: false / controlled: true), long-press whole-row drag
+(longPress: true|ms), and cross-list drops (group: 'name').
+opts: { onReorder(from, to, row, meta), mutate = true, controlled = false, longPress = false, group = null }.
 ```
 
 Files: [`js/reorder.js`](../js/reorder.js), [`css/recipes/reorder.css`](../css/recipes/reorder.css), [demo](../docs/recipes/reorder.js).

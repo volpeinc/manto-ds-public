@@ -14,8 +14,8 @@ MANTO_SECTION({
       <button type="button" class="ds-btn ds-btn--primary ds-btn--warn"><span class="ds-btn__label">Resume session</span></button>
     </section>
     <section class="ds-stack ds-stack--related"><span class="ds-label">Scrolling chips and sub-tabs</span>
-      <div class="ds-chips ds-chips--scroll" role="group" aria-label="Period" data-pick>${['Week', 'Month', 'Quarter', 'Six months', 'Year', 'Since the start', 'Custom range'].map((t, i) => `<button type="button" class="ds-chip${i ? '' : ' is-on'}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
-      <div class="ds-seg ds-seg--sub" role="group" aria-label="View" data-pick><button type="button" class="ds-seg__opt is-on" aria-pressed="true">Volume</button><button type="button" class="ds-seg__opt" aria-pressed="false">Reps</button><button type="button" class="ds-seg__opt" aria-pressed="false">Time</button></div>
+      <div class="ds-chips ds-chips--scroll" role="group" aria-label="Period" data-pick data-keep>${['Week', 'Month', 'Quarter', 'Six months', 'Year', 'Since the start', 'Custom range'].map((t, i) => `<button type="button" class="ds-chip${i === 5 ? ' is-on' : ''}" aria-pressed="${i === 5}">${t}</button>`).join('')}</div>
+      <div class="ds-seg ds-seg--sub ds-seg--scroll" role="group" aria-label="View" data-pick><button type="button" class="ds-seg__opt is-on" aria-pressed="true">Volume</button><button type="button" class="ds-seg__opt" aria-pressed="false">Reps</button><button type="button" class="ds-seg__opt" aria-pressed="false">Time</button><button type="button" class="ds-seg__opt" aria-pressed="false">Personal records</button><button type="button" class="ds-seg__opt" aria-pressed="false">Body weight</button></div>
     </section>
     <section class="ds-stack ds-stack--related"><span class="ds-label">List: header with icon, danger row, staggered entrance</span>
       <div class="ds-list ds-enter-list" data-list>
@@ -45,6 +45,7 @@ MANTO_SECTION({
       if (!picked) return;
       group.querySelectorAll('button').forEach((b) => { b.classList.toggle('is-on', b === picked); b.setAttribute('aria-pressed', String(b === picked)); });
     }));
+    MANTO.keepSelected(root.querySelector('[data-keep]'));
     const list = root.querySelector('[data-list]');
     root.querySelector('[data-replay]').addEventListener('click', (e) => {
       list.classList.remove('ds-enter-list');

@@ -4,12 +4,17 @@
 .ds-longpress > .ds-fillbtn__level { transition: transform var(--dur-exit) var(--ease-out); }
 .ds-longpress.is-pressing > .ds-fillbtn__level { transform: none; transition: transform var(--ds-hold) var(--ease-hold) var(--dur-tick); }
 .ds-longpress.is-open > .ds-fillbtn__level { transform: none; }
+.ds-longpress--ring { position: relative; }
+.ds-longpress--ring.is-pressing { color: inherit; transition: transform var(--dur-press) var(--ease-out); }
+.ds-longpress__ring { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; z-index: var(--z-raised); opacity: 0; }
+.ds-longpress__ring > svg { position: absolute; width: var(--size-ring); height: var(--size-ring); top: calc(var(--size-ring) / -2); left: calc(var(--size-ring) / -2); transform: rotate(-90deg); }
+.ds-longpress__ring circle { fill: none; stroke: var(--ac); stroke-width: var(--border-focus); stroke-dasharray: 100; stroke-dashoffset: 100; }
 .ds-actions { display: flex; flex-direction: column; background: var(--s2); border: var(--border-hairline) solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float); transform-origin: top center; transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out); }
 .ds-actions[hidden] { display: none; }
 .ds-actions.is-leaving { opacity: 0; transform: scale(var(--press-scale)); transition-duration: var(--dur-exit); pointer-events: none; }
 .ds-actions.is-instant { transition: none; }
 @starting-style { .ds-actions { opacity: 0; transform: scale(var(--press-scale)); } }
-.ds-actions__item { min-height: var(--size-hit); padding: var(--space-8) var(--space-16); text-align: left; background: none; border: 0; color: var(--tp); font: inherit; cursor: pointer; }
+.ds-actions__item { min-height: var(--size-hit); padding: var(--space-control) var(--space-group); text-align: left; background: none; border: 0; color: var(--tp); font: inherit; cursor: pointer; }
 .ds-actions__item:focus-visible { background: var(--s3); }
 @media (hover: hover) and (pointer: fine) { .ds-actions__item:hover { background: var(--s3); } }
 @media (prefers-reduced-motion: reduce) {
