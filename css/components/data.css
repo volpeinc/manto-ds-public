@@ -3,7 +3,7 @@
    Chart series take their colours from fixed tokens, in order, so the first series is always the accent. */
 
 /* Table: a scroll box with a sticky header. The box is the container for the card layout. */
-.ds-table-wrap { container-type: inline-size; min-width: 0; overflow-x: auto; background: var(--bg); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
+.ds-table-wrap { container-type: inline-size; position: relative; min-width: 0; overflow-x: auto; background: var(--bg); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
 .ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font: var(--weight-regular) var(--text-small)/1.3 var(--font-ui); color: var(--tp); }
 .ds-table th, .ds-table td { padding: var(--space-related) var(--space-group); text-align: left; vertical-align: middle; min-width: 0; }
 .ds-table tbody tr:nth-child(even) > * { background: var(--s1); }
@@ -45,7 +45,8 @@
 /* Phone (under 600px container): one card per row. Headers are replaced by each cell's data-label. */
 @container (max-width: 599px) {
   .ds-table, .ds-table tbody { display: block; width: 100%; }
-  .ds-table thead { display: none; }
+  /* Visually hidden, not removed: the column names stay in the accessibility tree. */
+  .ds-table thead { position: absolute; width: var(--border-hairline); height: var(--border-hairline); margin: calc(-1 * var(--border-hairline)); overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .ds-table tr[data-row], .ds-table tr.ds-table__total { display: block; padding: var(--space-12) var(--space-16); }
   .ds-table tbody tr[data-row]:nth-child(even) { background: var(--s1); }
   .ds-table td { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-related); padding: var(--space-inline) 0; border: 0; text-align: right; }

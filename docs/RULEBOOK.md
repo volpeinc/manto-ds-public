@@ -143,7 +143,7 @@ Markup carries no `style` attribute. A fill level is `data-v="0..100"`. A value 
 
 ## Text size (D-033)
 
-`data-scale="small|default|large"` on the root multiplies the type ramp. Apps never override `--text-*`.
+`data-scale="small|default|large|xlarge"` on the root multiplies the type ramp. Apps never override `--text-*`.
 
 ## Reading screens (D-034)
 

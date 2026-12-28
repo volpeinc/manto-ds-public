@@ -63,6 +63,17 @@ Skip what a screen does not need, never reorder.
 6. Content (filter bar attached to its list or table)
 7. Secondary content (aside, or below on a phone)
 
+### Shell options that shape the header
+
+`MANTO.shell(host, opts)` draws regions 1 and 2's frame; `js/app-shell.js` lists every option.
+
+| Option | Effect |
+|---|---|
+| `title: text` or `{ text, onClick }` | names the screen instead of the lockup, two lines at most; with `onClick` it is a button that fills the free width, shows a chevron and announces a dialog. `setTitle(text)` renames it |
+| `fold: true` | reading header: secondary actions stay behind "More" below 1000px |
+| `actions[].primary` | last in the header; on a phone it moves to the thumb zone |
+| `actions[].pinned` | a button at every width, phone included, never in "More"; a pinned primary gets no thumb button |
+
 ## 5. Containers
 
 - Group with distance first. A card is for an object that can be opened, moved or refreshed by itself.

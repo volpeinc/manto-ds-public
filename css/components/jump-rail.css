@@ -69,7 +69,7 @@
   position: absolute;
   z-index: var(--z-toast);
   right: calc(var(--size-hit) + var(--space-inline));
-  max-width: calc(100% - var(--size-hit) - var(--space-region));
+  max-width: calc(100% - var(--size-hit) - var(--space-group));
   transform: translateY(-50%);
   padding: var(--space-control) var(--space-related);
   background: var(--s2);
@@ -79,9 +79,13 @@
   box-shadow: var(--shadow-float);
   font: var(--weight-title) var(--text-body)/var(--leading-snug) var(--font-ui);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
   pointer-events: none;
 }
 

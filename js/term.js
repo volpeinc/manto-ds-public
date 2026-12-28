@@ -26,17 +26,30 @@
       open = term;
       term.setAttribute('aria-expanded', 'true');
       term.setAttribute('aria-controls', note.id);
-      const block = term.closest('p, li, dd, td') || term.parentElement;
+      const block = term.classList.contains('ds-term--chip')
+        ? (term.closest('.ds-cluster, .ds-chips') || term.parentElement)
+        : (term.closest('p, li, dd, td') || term.parentElement);
       if (block.tagName === 'LI') block.appendChild(note);
       else block.insertAdjacentElement('afterend', note);
     };
 
+    const scrollParent = (el) => {
+      for (let p = el.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) {
+        const oy = getComputedStyle(p).overflowY;
+        if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && p.scrollHeight > p.clientHeight) return p;
+      }
+      return window;
+    };
+
     // Opening or closing a note changes the height of the page; keep the element at `el` where it was on screen.
     const keepAt = (el, fn) => {
+      const scroller = scrollParent(el);
       const y = el.getBoundingClientRect().top;
       fn();
       const delta = el.getBoundingClientRect().top - y;
-      if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
+      if (!delta) return;
+      if (scroller === window) window.scrollBy({ top: delta, behavior: 'instant' });
+      else scroller.scrollTop += delta;
     };
 
     root.addEventListener('click', (ev) => {

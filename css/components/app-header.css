@@ -43,7 +43,13 @@
 .ds-appbar__nav[hidden] { display: none; }
 /* Fold: a reading header keeps its actions behind More until there is real room. */
 @container (max-width: 999px) { .ds-appbar--fold .ds-appbar__action { display: none; } .ds-appbar--fold .ds-appbar__more { display: inline-flex; } }
+/* The primary has no place in More: from medium up, where the thumb button is gone, it stays in the row. */
+@container (min-width: 600px) and (max-width: 999px) { .ds-appbar--fold .ds-appbar__action--primary { display: inline-flex; } }
+/* Pinned: a button at every width, folded or not. */
+.ds-appbar .ds-appbar__action.ds-appbar__action--pinned { display: inline-flex; flex: none; }
 /* Screen-title mode: two lines at most, then an ellipsis. */
 .ds-appbar__title { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; min-height: var(--size-ctl); margin: 0; padding: 0; background: none; border: var(--border-hairline) solid transparent; color: inherit; text-align: left; font: var(--weight-title) var(--text-body)/1.2 var(--font-ui); white-space: normal; }
-button.ds-appbar__title { padding: 0 var(--space-12); border-color: var(--line-control); border-radius: var(--r-sm); cursor: pointer; }
-.ds-appbar__title-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* A title that opens something takes the free width and ends in a chevron. */
+button.ds-appbar__title { flex: 1 1 0; min-width: var(--size-control-lg); justify-content: space-between; gap: var(--space-control); padding: 0 var(--space-12); border-color: var(--line-control); border-radius: var(--r-sm); cursor: pointer; }
+button.ds-appbar__title::after { content: ""; flex: none; width: var(--space-12); height: var(--space-8); background: var(--ts); clip-path: polygon(0 0, 18% 0, 50% 62%, 82% 0, 100% 0, 50% 100%); }
+.ds-appbar__title-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; overflow-wrap: anywhere; }

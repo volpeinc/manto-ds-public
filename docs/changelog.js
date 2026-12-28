@@ -1,6 +1,10 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.10.0', date: '2026-12-28', items: [
+      { type: 'new', text: 'Term chips, a fourth text size (xlarge), and header actions that stay visible when the rest fold.' },
+      { type: 'fixed', text: 'Terms no longer jump the page inside an app, toasts show above dialogs, narrow tables keep their column names for screen readers, long chapter titles wrap, and setTitle works.' },
+    ] },
     { version: '0.9.1', date: '2026-12-28', items: [
       { type: 'fixed', text: 'The jump rail ticks are visible.' },
       { type: 'new', text: 'An interaction check clicks and types through the parts that only exist once used.' },

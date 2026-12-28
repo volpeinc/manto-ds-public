@@ -3,5 +3,10 @@
    (the demo marks it with data-geo-allow). Text stays selectable, so copied sentences keep the word. */
 .ds-term { display: inline; margin: 0; padding: 0; background: none; border: 0; border-radius: var(--r-sm); font: inherit; color: inherit; text-align: start; text-decoration: underline dashed var(--ac); text-underline-offset: var(--space-4); cursor: pointer; user-select: text; -webkit-tap-highlight-color: transparent; }
 .ds-term[aria-expanded="true"] { color: var(--ac); text-decoration-style: solid; }
-.ds-term:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: var(--space-2); }
-.ds-termnote { display: block; margin-block: var(--space-control); padding: var(--space-12) var(--space-16); background: var(--s2); color: var(--ts); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-regular) var(--text-body)/var(--leading-read) var(--font-read); user-select: text; }
+.ds-term:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: var(--space-inline); }
+.ds-term--chip { display: inline-flex; align-items: center; min-height: var(--size-hit); padding: var(--space-control) var(--space-related); background: var(--s2); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); text-decoration: none; white-space: normal; text-wrap: balance; }
+.ds-term--chip[aria-expanded="true"] { background: color-mix(in oklab, var(--ac) var(--opacity-ghost), var(--s2)); border-color: var(--ac); color: var(--ac); }
+@media (hover: hover) and (pointer: fine) {
+  .ds-term--chip:hover { border-color: var(--ac); }
+}
+.ds-termnote { display: block; margin-block: var(--space-control); padding: var(--space-related) var(--space-group); background: var(--s2); color: var(--ts); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-regular) var(--text-body)/var(--leading-read) var(--font-read); user-select: text; }

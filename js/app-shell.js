@@ -2,7 +2,9 @@
 // and the status bar around the app's <main>. The version has one source: the changelog passed in.
 //   MANTO.shell(host, { name, tails, about, changelog, places, current, onPlace, context, status, search, actions, fixed })
 //   changelog: { releases: [{ version, date: 'YYYY-MM-DD', items: [{ type: 'new'|'better'|'fixed'|'breaking', text }] }] }
-//   returns { setPlace(id), setContext(value), setStatus(text), openChangelog(), destroy() }
+//   title: text or { text, onClick } names the screen instead of the lockup; with onClick it is a button that opens a dialog
+//   actions: [{ label, onClick, primary, pinned }]; fold keeps the others behind More below 1000px, pinned ones stay buttons at every width
+//   returns { setPlace(id), setContext(value), setStatus(text), setTitle(text), openChangelog(), destroy() }
 (function () {
   'use strict';
   const M = window.MANTO;
@@ -59,7 +61,11 @@
     if (title !== undefined) {
       const spec = typeof title === 'string' ? { text: title } : title;
       const box = el(spec.onClick ? 'button' : 'h1', 'ds-appbar__title');
-      if (spec.onClick) { box.type = 'button'; box.addEventListener('click', spec.onClick); }
+      if (spec.onClick) {
+        box.type = 'button';
+        box.setAttribute('aria-haspopup', 'dialog');
+        box.addEventListener('click', spec.onClick);
+      }
       const label = el('span', 'ds-appbar__title-text', spec.text);
       box.append(label);
       row.append(box);
@@ -135,17 +141,18 @@
       document.addEventListener('keydown', onSlash);
     }
     [...actions].sort((a, b) => Number(!!a.primary) - Number(!!b.primary)).forEach((a) => {
-      const b = el('button', `ds-appbar__action${a.primary ? ' ds-appbar__action--primary' : ''}`, a.label);
+      const b = el('button', `ds-appbar__action${a.primary ? ' ds-appbar__action--primary' : ''}${a.pinned ? ' ds-appbar__action--pinned' : ''}`, a.label);
       b.type = 'button';
       b.addEventListener('click', a.onClick);
       tools.append(b);
     });
     // Narrow: the same actions move behind one "More" button, so the row never overflows.
     let menu = null;
-    if (actions.some((a) => !a.primary)) {
+    const folded = actions.filter((a) => !a.primary && !a.pinned);
+    if (folded.length) {
       menu = el('div', 'ds-appbar__menu');
       menu.popover = 'auto';
-      actions.filter((a) => !a.primary).forEach((a) => {
+      folded.forEach((a) => {
         const item = el('button', 'ds-appbar__menu-item', a.label);
         item.type = 'button';
         item.addEventListener('click', () => { menu.hidePopover(); a.onClick(); });
@@ -199,7 +206,7 @@
 
     const primary = actions.find((a) => a.primary);
     let thumb = null;
-    if (primary) {
+    if (primary && !primary.pinned) { // a pinned primary is already in the header at every width
       thumb = el('div', 'ds-shell__thumb');
       const b = el('button', 'ds-btn ds-btn--primary ds-btn--block', primary.label);
       b.type = 'button';
@@ -215,7 +222,7 @@
     if (menu) host.append(menu);
 
     return {
-      setPlace, setContext, openChangelog,
+      setPlace, setContext, setTitle, openChangelog,
       setStatus: (text) => { statusSlot.textContent = text; },
       destroy() {
         if (onSlash) document.removeEventListener('keydown', onSlash);

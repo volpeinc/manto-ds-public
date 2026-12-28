@@ -2,6 +2,11 @@
 
 Generated from docs/changelog.js.
 
+## 0.10.0, 2026-12-28
+
+- New: Term chips, a fourth text size (xlarge), and header actions that stay visible when the rest fold.
+- Fixed: Terms no longer jump the page inside an app, toasts show above dialogs, narrow tables keep their column names for screen readers, long chapter titles wrap, and setTitle works.
+
 ## 0.9.1, 2026-12-28
 
 - Fixed: The jump rail ticks are visible.

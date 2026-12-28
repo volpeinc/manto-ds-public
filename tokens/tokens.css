@@ -494,3 +494,4 @@
 
 :root[data-scale="small"] { --type-scale: 0.92; }
 :root[data-scale="large"] { --type-scale: 1.15; }
+:root[data-scale="xlarge"] { --type-scale: 1.3; }

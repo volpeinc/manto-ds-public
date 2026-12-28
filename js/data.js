@@ -69,6 +69,16 @@
       MANTO.emit(el, 'select', { count });
     };
 
+    // Under the card layout the header is visually hidden (data.css). Its sort buttons keep their names for
+    // screen readers but leave the tab order; the container query decides, so read the computed style.
+    const syncTabs = () => {
+      const hidden = !!el.tHead && getComputedStyle(el.tHead).position === 'absolute';
+      el.querySelectorAll('thead .ds-table__sort').forEach((b) => { if (hidden) b.tabIndex = -1; else b.removeAttribute('tabindex'); });
+    };
+    const resizer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(syncTabs) : null;
+    resizer && resizer.observe(el.closest('.ds-table-wrap') || el);
+    syncTabs();
+
     el.addEventListener('click', onClick);
     el.addEventListener('change', onChange);
     // Start from what the markup says, so the header is right on first paint.
@@ -82,6 +92,7 @@
         sort(th);
       },
       destroy() {
+        resizer && resizer.disconnect();
         el.removeEventListener('click', onClick);
         el.removeEventListener('change', onChange);
       },

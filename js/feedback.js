@@ -15,6 +15,21 @@
     const waiting = [], live = new Set();
     let paused = false;
 
+    // A modal dialog covers the page and makes it inert. While one is open the stack lives inside it, so toasts
+    // show above and Undo can be clicked; it goes home when the dialog closes. Otherwise nothing is re-shown.
+    let home = null;
+    const raise = () => {
+      home = home || stack.parentElement || document.body;
+      const modal = [...document.querySelectorAll('dialog:modal')].pop();
+      const target = modal || home;
+      if (stack.parentElement !== target) {
+        if (stack.matches(':popover-open')) stack.hidePopover();
+        target.appendChild(stack);
+        if (modal) modal.addEventListener('close', raise, { once: true });
+      }
+      if (!stack.matches(':popover-open')) stack.showPopover();
+    };
+
     const run = (item) => {
       if (paused || item.sticky) return;
       item.started = performance.now();
@@ -52,7 +67,7 @@
       const button = (label, act) => { const b = el('button', 'ds-toast__act', label); b.type = 'button'; b.addEventListener('click', () => { act && act(); hold(false); item.leave(); }); node.appendChild(b); };
       if (undo) button('Undo', undo);
       if (item.sticky) button('Dismiss');
-      if (!stack.matches(':popover-open')) stack.showPopover();
+      raise();
       stack.appendChild(node);
       live.add(item);
       item.left = (MANTO.ms(stack, '--dur-linger') || 2400) * (undo ? 3 : 2);
