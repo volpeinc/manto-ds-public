@@ -139,20 +139,17 @@ Files: [`js/popover.js`](../js/popover.js), [`css/recipes/popover.css`](../css/r
 
 ## Scroll header
 
-**The large title compresses under a solid bar plate that slides down and locks; transform only, never half-transparent.**
+**The title scrolls away like content, then a slim bar drops in to say where you are.**
 
-Scroll the list inside the frame. The bar plate slides down and locks cleanly. Reduced motion snaps at halfway.
+Scroll the list inside the frame.
 
 ```text
-MANTO recipe: scroll-header. A large title collapses into a compact bar as content scrolls.
-MANTO.scrollHeader(bar, { large, scroller, range }):
-  bar       the compact bar plate, position: sticky at the top of the scroller, fixed height.
-  large     the large title in the content flow, just below the bar's natural place.
+scroll-header: the title is ordinary content and scrolls away; then a slim bar drops in with its name.
+MANTO.scrollHeader(bar, { large, scroller }):
+  bar       the slim bar, first child of the scroller (sticky).
+  large     the title in the content flow.
   scroller  window (default) or the scrolling element.
-  range     scroll distance over which the collapse runs (default: the large title's height).
-Mechanical motion, transform only, never half-transparent. The large title scales down as it
-travels under the solid bar plate, which slides down and locks at the top edge.
-Reduced motion snaps cleanly at the midpoint.
+Emits ds:collapse { collapsed }. Motion is one CSS transition on the bar.
 ```
 
 Files: [`js/scroll-header.js`](../js/scroll-header.js), [`css/recipes/scroll-header.css`](../css/recipes/scroll-header.css), [demo](../docs/recipes/scroll-header.js).

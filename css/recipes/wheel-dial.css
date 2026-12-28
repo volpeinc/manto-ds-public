@@ -3,12 +3,14 @@
 .ds-wheeldial::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(color-mix(in oklab, black var(--opacity-scrim), transparent), transparent 38%, transparent 62%, color-mix(in oklab, black var(--opacity-scrim), transparent)); }
 .ds-wheeldial--x::after { background: linear-gradient(90deg, color-mix(in oklab, black var(--opacity-scrim), transparent), transparent 34%, transparent 66%, color-mix(in oklab, black var(--opacity-scrim), transparent)); }
 .ds-wheeldial.is-dragging { cursor: grabbing; }
-.ds-wheeldial__window { position: absolute; left: 0; right: 0; top: calc(50% - var(--size-wheel-row) / 2); height: var(--size-wheel-row); background: var(--s2); border-block: var(--border-hairline) solid var(--ac); }
+.ds-wheeldial__window { position: absolute; left: 0; right: 0; top: calc(50% - var(--size-wheel-row) / 2); height: var(--size-wheel-row); background: var(--s2); border-block: var(--border-hairline) solid var(--line); }
 /* Only the contents fade: the mask is on the face, the border stays on the box. */
 .ds-wheeldial__face { position: absolute; inset: 0; perspective: var(--layout-medium); -webkit-mask-image: linear-gradient(transparent, black 35%, black 65%, transparent); mask-image: linear-gradient(transparent, black 35%, black 65%, transparent); }
 .ds-wheeldial__item { position: absolute; left: 0; right: 0; top: calc(50% - var(--size-wheel-row) / 2); height: var(--size-wheel-row); display: flex; align-items: center; justify-content: center; white-space: nowrap; color: var(--ts); font: var(--weight-title) var(--text-title)/1 var(--font-ui); font-variant-numeric: tabular-nums; backface-visibility: hidden; }
-.ds-wheeldial__item.is-selected { color: var(--tp); }
+.ds-wheeldial__item.is-selected { color: var(--tp); font-size: var(--text-headline); font-weight: var(--weight-display); }
+.ds-wheeldial:focus-visible { outline: none; }
+.ds-wheeldial:focus-visible > .ds-wheeldial__window { background: var(--s3); }
 .ds-wheeldial--x { height: var(--size-control-lg); touch-action: pan-y; }
-.ds-wheeldial--x > .ds-wheeldial__window { top: 0; bottom: 0; height: auto; left: calc(50% - var(--size-row) / 2); right: auto; width: var(--size-row); border-block: 0; border-inline: var(--border-hairline) solid var(--ac); }
+.ds-wheeldial--x > .ds-wheeldial__window { top: 0; bottom: 0; height: auto; left: calc(50% - var(--size-row) / 2); right: auto; width: var(--size-row); border-block: 0; border-inline: var(--border-hairline) solid var(--line); }
 .ds-wheeldial--x > .ds-wheeldial__face { -webkit-mask-image: linear-gradient(90deg, transparent, black 30%, black 70%, transparent); mask-image: linear-gradient(90deg, transparent, black 30%, black 70%, transparent); }
 .ds-wheeldial--x .ds-wheeldial__item { top: 0; bottom: 0; height: auto; left: calc(50% - var(--size-row) / 2); right: auto; width: var(--size-row); }

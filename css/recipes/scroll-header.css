@@ -1,70 +1,11 @@
-/* MANTO recipe: scroll-header. Tokens only. Mechanical transform only, no opacity fade. */
-
-.ds-scroll-header {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-top);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--size-row);
-  /* Takes no flow space: the large title starts at the top of the scrollport. */
-  margin-bottom: calc(var(--size-row) * -1);
-  padding: 0 var(--space-16);
-  background: var(--s2);
-  color: var(--tp);
-  border-bottom: var(--border-hairline) solid var(--line);
-  font-family: var(--font-ui);
-  font-weight: var(--weight-title);
-  font-size: var(--text-title);
-  will-change: transform;
-}
-
-.ds-scroll-header.is-collapsed {
-  border-bottom-color: var(--ac);
-  box-shadow: var(--shadow-card);
-}
-
-.ds-scroll-header__large {
-  position: relative;
-  z-index: var(--z-base);
-  margin: 0;
-  padding: var(--space-16) var(--space-16) var(--space-12);
-  color: var(--tp);
-  font-family: var(--font-display);
-  font-weight: var(--weight-display);
-  font-size: var(--text-hero);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-display);
-  transform-origin: left bottom;
-  will-change: transform;
-}
-
-.ds-scroll-header__demo {
-  flex: 1 1 auto;
-  min-height: 0;
-  width: 100%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: var(--bg);
-  border: var(--border-hairline) solid var(--line);
-  border-radius: var(--r);
-}
-
-.ds-scroll-header__list {
-  list-style: none;
-  margin: 0;
-  padding: 0 var(--space-16) var(--space-16);
-}
-
-.ds-scroll-header__list > li {
-  padding: var(--space-8) 0;
-  border-bottom: var(--border-hairline) solid var(--line);
-}
-
+/* scroll-header: quiet. Same ground as the list, one hairline, small type. The scroller isolates its
+   stacking so the bar can never paint over the page around it. */
+.ds-scroll-header { position: sticky; top: 0; z-index: var(--z-raised); display: flex; align-items: center; height: var(--size-control-sm); margin-bottom: calc(var(--size-control-sm) * -1); padding: 0 var(--space-16); background: var(--bg); border-bottom: var(--border-hairline) solid var(--line); color: var(--ts); font: var(--weight-title) var(--text-small)/1 var(--font-ui); transform: translateY(-100%); visibility: hidden; transition: transform var(--dur-exit) var(--ease-out), visibility 0s var(--dur-exit); }
+.ds-scroll-header.is-collapsed { transform: none; visibility: visible; transition: transform var(--dur-base) var(--ease-out), visibility 0s; }
+.ds-scroll-header__large { margin: 0; padding: var(--space-12) var(--space-16) var(--space-8); color: var(--tp); font: var(--weight-display) var(--text-headline)/var(--leading-snug) var(--font-display); }
+.ds-scroll-header__demo { scrollbar-width: none; isolation: isolate; flex: 1 1 auto; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border: var(--border-hairline) solid var(--line); border-radius: var(--r); }
+.ds-scroll-header__list { list-style: none; margin: 0; padding: 0 var(--space-16) var(--space-16); }
+.ds-scroll-header__list > li { padding: var(--space-8) 0; border-bottom: var(--border-hairline) solid var(--line); }
 @media (prefers-reduced-motion: reduce) {
-  .ds-scroll-header,
-  .ds-scroll-header__large {
-    will-change: auto;
-  }
+  .ds-scroll-header, .ds-scroll-header.is-collapsed { transition: none; }
 }

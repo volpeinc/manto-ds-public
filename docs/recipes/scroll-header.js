@@ -1,8 +1,8 @@
 MANTO_DOCS({
   id: 'scroll-header',
   title: 'Scroll header',
-  rule: 'The large title compresses under a solid bar plate that slides down and locks; transform only, never half-transparent.',
-  hint: 'Scroll the list inside the frame. The bar plate slides down and locks cleanly. Reduced motion snaps at halfway.',
+  rule: 'The title scrolls away like content, then a slim bar drops in to say where you are.',
+  hint: 'Scroll the list inside the frame.',
   html: `
     <div class="ds-scroll-header__demo" data-sh-scroller>
       <header class="ds-scroll-header" data-sh-bar>Exercises</header>
