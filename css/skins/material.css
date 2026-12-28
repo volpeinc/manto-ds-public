@@ -4,7 +4,7 @@
 /* Pixel notch is painted on ::before so the weight label below the tile is never clipped */
 
 /* Material 3 Expressive: tonal, rounded, wide heavy numerals, shape morph on press */
-:root:not([data-style="terminal"]) { --r-pip: 50%; --r-set: var(--r-sm); --r-set-done: var(--r-sm); }
+:root:not([data-style="terminal"]) { --r-pip: 50%; --r-set: var(--r-sm); --r-set-done: var(--r-sm); --r-xs: 4px; }
 :root:not([data-style="terminal"]) body { font-stretch: 100%; }
 :root:not([data-style="terminal"]) .ds-card--today { border-color: var(--pop); }
 :root:not([data-style="terminal"]) .ds-metric--hero { border-color: var(--pop); }

@@ -4,13 +4,13 @@
    Back keeps its slot on page one (invisible), so the indicator never shifts either. */
 .ds-carousel-nav { display: grid; justify-items: center; gap: var(--space-12); width: 100%; }
 .ds-carousel-nav__dots { display: flex; align-items: center; gap: var(--space-control); }
-.ds-carousel-nav__dot { position: relative; width: var(--size-pip); height: var(--size-pip); padding: 0; border: 0; border-radius: var(--r-full); background: var(--s3);
+.ds-carousel-nav__dot { position: relative; width: var(--size-pip); height: var(--size-pip); padding: 0; border: 0; border-radius: var(--r-sm); background: var(--s3);
   transition: width var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); } /* ds-lint-allow: motion-props (width is the indicator morph, one 6px element) */
 /* The dot is small, the tap target is not. */
 .ds-carousel-nav__dot::after { content: ""; position: absolute; inset: calc(var(--space-12) * -1) calc(var(--space-4) * -1); }
 .ds-carousel-nav__dot.is-active { width: calc(var(--size-pip) * 3); background: var(--pop); }
 .ds-carousel-nav__row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
-.ds-carousel-nav__btn { display: grid; place-items: center; width: var(--size-control); height: var(--size-control); padding: 0; border: var(--border-hairline) solid var(--line); border-radius: var(--r-full); background: var(--s2); color: var(--tp);
+.ds-carousel-nav__btn { display: grid; place-items: center; width: var(--size-control); height: var(--size-control); padding: 0; border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); background: var(--s2); color: var(--tp);
   transition: transform var(--dur-press) var(--ease-ui), opacity var(--dur-fast) var(--ease-out); }
 .ds-carousel-nav__btn:active { transform: scale(var(--press-scale)); }
 .ds-carousel-nav__btn--primary { background: var(--pop); border-color: transparent; color: var(--pop-text); }

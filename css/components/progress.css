@@ -1,5 +1,5 @@
 /* progress.css: bar, segmented gauge, ring. Terminal ring is square (r-full is 0). */
-.ds-bar { height: var(--size-bar); background: var(--s3); border-radius: var(--r-full); overflow: hidden; }
+.ds-bar { height: var(--size-bar); background: var(--s3); border-radius: var(--r-xs); overflow: hidden; }
 .ds-bar > i { display: block; height: 100%; width: calc(var(--v, 0) * 1%); background: var(--ac); border-radius: inherit; transform-origin: left; transition: width var(--dur-step) var(--ease-ui); /* ds-lint-allow: motion-props */ }
 .ds-bar--pop > i { background: var(--pop); }
 .ds-bar--ok > i { background: var(--ok); }
@@ -8,12 +8,12 @@
 
 /* Segmented gauge: N discrete cells, readable without colour (count is also printed) */
 .ds-gauge { display: grid; grid-template-columns: repeat(var(--n, 10), 1fr); gap: var(--space-inline); height: var(--size-gauge); }
-.ds-gauge > i { background: var(--s3); border-radius: calc(var(--r-full) * 0); }
+.ds-gauge > i { background: var(--s3); border-radius: var(--r-xs); }
 .ds-gauge > i.on { background: var(--ac); }
 .ds-gauge--pop > i.on { background: var(--pop); }
 
 /* Balance gauge: two sides, centre tick (push/pull, left/right) */
-.ds-balance { position: relative; display: flex; height: var(--size-bar-thick); background: var(--s3); border-radius: var(--r-full); overflow: hidden; }
+.ds-balance { position: relative; display: flex; height: var(--size-bar-thick); background: var(--s3); border-radius: var(--r-xs); overflow: hidden; }
 .ds-balance > i { display: block; height: 100%; width: calc(var(--v, 50) * 1%); background: var(--ac); }
 .ds-balance::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--tp); }
 .ds-balance.is-off > i { background: var(--edit); }

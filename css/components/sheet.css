@@ -12,7 +12,7 @@
   transition: transform var(--dur-exit) var(--ease-drawer), box-shadow var(--dur-exit) var(--ease-drawer), visibility 0s linear var(--dur-exit);
 }
 .ds-sheet.is-open { transform: none; visibility: visible; box-shadow: var(--shadow-float); transition-duration: var(--dur-enter), var(--dur-enter), 0s; transition-delay: 0s; }
-.ds-sheet__handle { display: none; width: var(--size-handle-w); height: var(--size-handle-h); margin: calc(var(--space-12) * -1) auto var(--space-group); background: var(--line); border-radius: var(--r-full); }
+.ds-sheet__handle { display: none; width: var(--size-handle-w); height: var(--size-handle-h); margin: calc(var(--space-12) * -1) auto var(--space-group); background: var(--line); border-radius: var(--r-xs); }
 .ds-sheet__title { font: var(--weight-title) var(--text-title)/1.25 var(--font-ui); margin-bottom: var(--space-group); }
 .ds-sheet__actions { display: flex; flex-direction: column; gap: var(--space-8); margin-top: var(--space-16); }
 

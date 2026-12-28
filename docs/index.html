@@ -34,7 +34,7 @@ section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--fo
 .rx { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
 .rx__stage { position: relative; overflow: hidden; height: 360px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-8); }
 #rx-popover .rx__stage, #rx-origin-menu .rx__stage, #rx-view-morph .rx__stage { justify-content: flex-start; }
-.frame-demo { border: var(--border-hairline) solid var(--line); background: var(--bg); margin-bottom: var(--space-16); overflow: hidden; }
+.frame-demo { border-radius: var(--r); border: var(--border-hairline) solid var(--line); background: var(--bg); margin-bottom: var(--space-16); overflow: hidden; }
 .frame-demo--phone { max-width: 360px; }
 .frame-demo__body { padding: var(--space-24) var(--space-16); color: var(--ts); }
 body { padding-bottom: var(--size-appfoot); }
@@ -62,7 +62,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 .trow .smp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* spacing/radius */
 .sp { display: flex; align-items: center; gap: var(--space-related); font-size: var(--text-label); color: var(--ts); margin: var(--space-4) 0; }
-.sp i { display: block; height: 10px; background: var(--ac); }
+.sp i { border-radius: var(--r-xs); display: block; height: 10px; background: var(--ac); }
 .sp span:first-child { width: 80px; }
 .rad { display: flex; gap: var(--space-12); flex-wrap: wrap; }
 .rad div { width: 72px; height: 72px; background: var(--s2); border: var(--border-hairline) solid var(--line); display: grid; place-items: center; font-size: var(--text-label); color: var(--ts); }
@@ -77,11 +77,11 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 /* phones */
 .phones { display: flex; gap: var(--space-24); flex-wrap: wrap; justify-content: center; }
 .phone-cap { font-size: var(--text-small); color: var(--ts); width: 360px; max-width: 100%; margin: 0 0 var(--space-control); }
-.ds-scope.phone { position: relative; width: 360px; max-width: 100%; height: 640px; overflow: hidden; background: var(--bg); border: var(--border-hairline) solid var(--line); display: flex; flex-direction: column; }
+.ds-scope.phone { border-radius: var(--r-lg); position: relative; width: 360px; max-width: 100%; height: 640px; overflow: hidden; background: var(--bg); border: var(--border-hairline) solid var(--line); display: flex; flex-direction: column; }
 .phone__hd { display: flex; justify-content: space-between; align-items: center; padding: var(--space-12) var(--space-16); }
 .phone__body { flex: 1; overflow-y: auto; padding: var(--space-12) var(--space-group) calc(var(--space-80) + var(--space-12)); scrollbar-width: none; }
 .phone__body::-webkit-scrollbar { display: none; }
-.frame { position: relative; width: 100%; max-width: 360px; height: 360px; overflow: hidden; background: var(--bg); border: var(--border-hairline) solid var(--line); }
+.frame { border-radius: var(--r); position: relative; width: 100%; max-width: 360px; height: 360px; overflow: hidden; background: var(--bg); border: var(--border-hairline) solid var(--line); }
 /* audit */
 .au { overflow-x: auto; border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); }
 .au table { border-collapse: collapse; width: 100%; font-size: var(--text-label); min-width: 560px; }
@@ -189,7 +189,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <div class="split"><div>
     <div class="sub">Space</div><div id="space-demo"></div>
     <div class="sub">Radius (current skin)</div>
-    <div class="rad"><div style="border-radius: var(--r-sm)">--r-sm</div><div style="border-radius: var(--r)">--r</div><div style="border-radius: var(--r-lg)">--r-lg</div><div style="border-radius: var(--r-full)">--r-full</div></div>
+    <div class="rad"><div style="border-radius: var(--r-sm)">--r-sm</div><div style="border-radius: var(--r)">--r</div><div style="border-radius: var(--r-lg)">--r-lg</div><div style="border-radius: var(--r-xs)">--r-xs</div></div>
   </div>
   <aside class="why"><b>Decisions</b>
     <p>Terminal is 0px everywhere, no exceptions inside a skin. Material uses the M3 scale 8/12/16/28 and full. Components only reference <code>--r</code>, <code>--r-sm</code>, <code>--r-lg</code>, so a skin swap changes corners and nothing else (Shared-Silhouette). Gutters 14 to 16, cards 10 apart.</p></aside></div>
@@ -463,7 +463,8 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <tr><td>D-024</td><td>No blanket hover outline, each component keeps its own hover style; wheels mark the value by weight</td><td>Every control, wheel dial</td></tr>
   <tr><td>D-025</td><td>Scroll header keeps size and place, a bar slides in behind it</td><td>Interactions, scroll header</td></tr>
   <tr><td>D-026</td><td>Audit fixes: reduced motion keeps state, hold times are fixed, controls are not selectable</td><td>Interactions, starter app</td></tr>
-  <tr><td>D-030</td><td>Geometry is measured: closed borders, spacing roles, one corner family, no scrollbars</td><td>geometry check</td></tr>
+  <tr><td>D-031</td><td>Rounded style: one subtle corner family, no pills; a name without "material" is pending</td><td>corner check</td></tr>
+<tr><td>D-030</td><td>Geometry is measured: closed borders, spacing roles, one corner family, no scrollbars</td><td>geometry check</td></tr>
 <tr><td>D-029</td><td>One markup for phone and desktop, full kit of parts and recipes</td><td>Kit bench, recipes</td></tr>
 <tr><td>D-028</td><td>App frame built from data: fixed heights, status bar, one version source</td><td>Frame section, this page, starter app</td></tr>
   </tbody></table>
@@ -476,7 +477,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
     <div class="sub">Mark, monochrome, wordmark, lockup</div>
     <div class="states wide">
       <div class="cell">
-        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
+        <div style="border-radius: var(--r-sm);padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
           <svg class="gmark gmark-static" viewBox="0 0 50 50" width="60" height="60" shape-rendering="crispEdges" role="img" aria-label="Gravva mark static">
             <rect class="gm-g" x="10.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="10.9" width="8.2" height="8.2" />
             <rect class="gm-g" x="10.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="20.9" width="8.2" height="8.2" />
@@ -492,7 +493,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
         <span class="st">mark (static, <code>logo/gravva-mark.svg</code>)</span>
       </div>
       <div class="cell">
-        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
+        <div style="border-radius: var(--r-sm);padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex">
           <svg class="gmark gmark-loop" viewBox="0 0 50 50" width="60" height="60" shape-rendering="crispEdges" role="img" aria-label="Gravva mark loading animation">
             <rect class="gm-g" x="10.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="10.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="10.9" width="8.2" height="8.2" />
             <rect class="gm-g" x="10.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="20.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="30.9" y="20.9" width="8.2" height="8.2" /><rect class="gm-g" x="40.9" y="20.9" width="8.2" height="8.2" />
@@ -508,14 +509,14 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
         <span class="st">rep-hook loop (<code>gmark.css</code>, static on reduced motion)</span>
       </div>
       <div class="cell">
-        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex;align-items:center;gap: var(--space-group)">
+        <div style="border-radius: var(--r-sm);padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:inline-flex;align-items:center;gap: var(--space-group)">
           <img src="../logo/gravva-mark-mono.svg" width="44" height="44" alt="Gravva monochrome mark" style="display:block">
           <img src="../logo/app-icon-512.png" width="44" height="44" alt="Gravva 512px app icon" style="display:block;border-radius: var(--r-sm)">
         </div>
         <span class="st">mono mark + 512px app icon</span>
       </div>
       <div class="cell" style="width:100%">
-        <div style="padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:flex;align-items:center;gap: var(--space-24);flex-wrap:wrap">
+        <div style="border-radius: var(--r-sm);padding: var(--space-group);background:var(--s1);border: var(--border-hairline) solid var(--line);display:flex;align-items:center;gap: var(--space-24);flex-wrap:wrap">
           <img src="../logo/gravva-lockup.svg" height="36" alt="Gravva horizontal lockup" style="display:block">
           <img src="../logo/gravva-wordmark.svg" height="24" alt="GRAVVA dot-matrix wordmark" style="display:block">
         </div>
@@ -525,9 +526,9 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 
     <div class="sub">Minimum sizes and clear space</div>
     <div class="states">
-      <div class="cell"><div style="padding: var(--space-8);border: var(--border-hairline) dashed var(--line);display:inline-flex"><img src="../logo/gravva-mark.svg" width="16" height="16" alt="16px mark"></div><span class="st">16px min (favicon / inline)</span></div>
-      <div class="cell"><div style="padding: var(--space-12);border: var(--border-hairline) dashed var(--line);display:inline-flex"><img src="../logo/gravva-mark.svg" width="24" height="24" alt="24px mark"></div><span class="st">24px min (UI / header)</span></div>
-      <div class="cell"><div style="padding: var(--space-12);border: var(--border-hairline) dashed var(--line);display:inline-flex"><img src="../logo/adaptive-fg.svg" width="54" height="54" alt="Adaptive icon safe zone"></div><span class="st">adaptive-fg (66% safe zone)</span></div>
+      <div class="cell"><div style="padding: var(--space-8);border: var(--border-hairline) dashed var(--line);border-radius: var(--r-sm);display:inline-flex"><img src="../logo/gravva-mark.svg" width="16" height="16" alt="16px mark"></div><span class="st">16px min (favicon / inline)</span></div>
+      <div class="cell"><div style="padding: var(--space-12);border: var(--border-hairline) dashed var(--line);border-radius: var(--r-sm);display:inline-flex"><img src="../logo/gravva-mark.svg" width="24" height="24" alt="24px mark"></div><span class="st">24px min (UI / header)</span></div>
+      <div class="cell"><div style="padding: var(--space-12);border: var(--border-hairline) dashed var(--line);border-radius: var(--r-sm);display:inline-flex"><img src="../logo/adaptive-fg.svg" width="54" height="54" alt="Adaptive icon safe zone"></div><span class="st">adaptive-fg (66% safe zone)</span></div>
     </div>
 
     <div class="sub">Do and do not</div>
@@ -689,7 +690,7 @@ function gbars(el, rows) { el.innerHTML = rows.map(([l, n, hero, gap]) => `<div 
 gbars($('#gbars'), [['Back', 9, 1], ['Biceps', 7], ['Chest', 5], ['Core', 4], ['Legs', 0, 0, 1]]);
 gbars($('#gbars2'), [['Back', 9, 1], ['Chest', 6], ['Shoulders', 5], ['Core', 3], ['Legs', 0, 0, 1]]);
 gbars($('#gbars3'), [['Pull', 8, 1], ['Push', 4], ['Core', 3]]);
-$('#space-demo').innerHTML = [2,4,6,8,10,12,14,16,18,20,24].map(n => `<div class="sp"><span>--space-${n}</span><i style="width:${n*4}px"></i><span>${n}px</span></div>`).join('');
+$('#space-demo').innerHTML = [4,8,12,16,24,32,40].map(n => `<div class="sp"><span>--space-${n}</span><i style="width:${n*4}px"></i><span>${n}px</span></div>`).join('');
 
 /* motion demos */
 const CURVES = [['ease-ui (personality)', 'var(--ease-ui)'], ['ease-out', 'var(--ease-out)'], ['in-out', 'var(--ease-in-out)'], ['drawer', 'var(--ease-drawer)'], ['spring snappy', 'var(--ease-spring-snappy)'], ['spring soft', 'var(--ease-spring-soft)'], ['spring bouncy (celebrations)', 'var(--ease-spring-bouncy)'], ['bold (celebrations only)', 'var(--ease-bold)'], ['linear (never)', 'linear']];
@@ -826,7 +827,7 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
 
     const items = cur === 'All' ? list : list.filter(i => i.group === cur);
     gEl.innerHTML = items.map(i => `
-      <div style="border: var(--border-hairline) solid var(--line);background:var(--s1);padding: var(--space-related);display:flex;flex-direction:column;gap: var(--space-8)">
+      <div style="border: var(--border-hairline) solid var(--line);background:var(--s1);border-radius: var(--r-sm);padding: var(--space-related);display:flex;flex-direction:column;gap: var(--space-8)">
         <div style="display:flex;justify-content:space-between;font-family:var(--font-ui);font-size: var(--text-label)">
           <b style="color:var(--tp)">${i.name}</b><span style="color:var(--ac)">${i.caption}</span>
         </div>

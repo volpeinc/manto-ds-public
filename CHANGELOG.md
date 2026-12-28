@@ -2,6 +2,10 @@
 
 Generated from docs/changelog.js.
 
+## 0.6.0, 2026-12-28
+
+- Better: The rounded style is subtly rounded everywhere: switches, chips, avatars and bars lose their pill shapes, and no box stays square.
+
 ## 0.5.1, 2026-12-28
 
 - Fixed: A long context title no longer pushes the header controls off a phone screen.

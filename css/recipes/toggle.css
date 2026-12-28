@@ -9,7 +9,7 @@
   height: var(--size-control-sm);
   padding: 0;
   border: var(--border-hairline) solid var(--tm);
-  border-radius: var(--r-full);
+  border-radius: var(--r-sm);
   background: var(--line);
   cursor: pointer;
   touch-action: pan-y;
@@ -41,7 +41,7 @@
   left: var(--space-2);
   height: calc(100% - 2 * var(--space-2));
   aspect-ratio: 1;
-  border-radius: var(--r-full);
+  border-radius: var(--r-xs);
   background: var(--ts);
   box-shadow: var(--shadow-card);
   will-change: transform;

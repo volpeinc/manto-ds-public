@@ -21,4 +21,4 @@
 
 /* Count badge */
 .ds-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 var(--space-8);
-  background: var(--err); color: var(--bg); border-radius: var(--r-full); font: var(--weight-title) var(--text-label)/1 var(--font-ui); }
+  background: var(--err); color: var(--bg); border-radius: var(--r-xs); font: var(--weight-title) var(--text-label)/1 var(--font-ui); }
