@@ -1,6 +1,11 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.9.0', date: '2026-12-28', items: [
+      { type: 'new', text: 'Long-form text, a wrapping table and list row, an inline term, a disclosure section, a file picker, diagrams and a chapter jump rail.' },
+      { type: 'new', text: 'A reading header: a screen title with its actions folded behind More.' },
+      { type: 'better', text: 'The studio mark styles load with the kit, and vendoring copies the font licences.' },
+    ] },
     { version: '0.8.0', date: '2026-12-28', items: [
       { type: 'new', text: 'data-scale text size, data-v fill levels, MANTO.place for script-driven movement, and an app check that can ban inline style.' },
       { type: 'new', text: 'Header options: a screen title instead of the lockup, and bottom tabs at every width.' },

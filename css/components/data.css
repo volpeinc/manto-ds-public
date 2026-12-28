@@ -60,6 +60,17 @@
   .ds-table__actions { justify-content: flex-end; }
 }
 
+/* Wrapping table: for reading, where every word must show. Cells and headers wrap, numbers stay right.
+   In the card layout the label sits on its own line, never breaks, and the value reads from the left below it. */
+.ds-table.ds-table--wrap th, .ds-table.ds-table--wrap td { white-space: normal; vertical-align: top; }
+.ds-table.ds-table--wrap td { overflow-wrap: break-word; }
+.ds-table--wrap :is(a, code) { overflow-wrap: anywhere; }
+@container (max-width: 599px) {
+  .ds-table.ds-table--wrap td { display: block; text-align: left; overflow-wrap: anywhere; }
+  .ds-table.ds-table--wrap td[data-label]::before { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ds-table.ds-table--wrap td.ds-table__select::before { content: none; }
+}
+
 /* List row: one anatomy for lists, feeds and menus. Lead, title and meta, trail, actions.
    Dense trims the padding; it keeps the touch height of a control. */
 .ds-listrow { display: flex; align-items: center; gap: var(--space-related); min-width: 0; min-height: var(--size-row); padding: var(--space-8) var(--space-16); color: var(--tp); }
@@ -110,3 +121,5 @@ button.ds-listrow { width: 100%; color: inherit; border: 0; font: inherit; text-
 /* Group header inside a list: icon in the lead slot, name in the label role. Not interactive. */
 .ds-listrow.ds-listrow--header { min-height: var(--size-ctl); background: var(--s2); color: var(--ts); }
 .ds-listrow--header .ds-listrow__title { font: var(--weight-label) var(--text-label)/var(--leading-snug) var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+/* Wrapping row: titles and meta run to as many lines as they need (a contents list). */
+.ds-listrow--wrap .ds-listrow__title, .ds-listrow--wrap .ds-listrow__meta { overflow: visible; white-space: normal; overflow-wrap: anywhere; }

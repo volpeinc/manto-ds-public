@@ -41,6 +41,8 @@
 .ds-shell__nav { flex: none; }
 @media (min-width: 600px) { .ds-shell__thumb, .ds-shell__nav:not(.ds-shell__nav--always) { display: none; } }
 .ds-appbar__nav[hidden] { display: none; }
+/* Fold: a reading header keeps its actions behind More until there is real room. */
+@container (max-width: 999px) { .ds-appbar--fold .ds-appbar__action { display: none; } .ds-appbar--fold .ds-appbar__more { display: inline-flex; } }
 /* Screen-title mode: two lines at most, then an ellipsis. */
 .ds-appbar__title { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; min-height: var(--size-ctl); margin: 0; padding: 0; background: none; border: var(--border-hairline) solid transparent; color: inherit; text-align: left; font: var(--weight-title) var(--text-body)/1.2 var(--font-ui); white-space: normal; }
 button.ds-appbar__title { padding: 0 var(--space-12); border-color: var(--line-control); border-radius: var(--r-sm); cursor: pointer; }

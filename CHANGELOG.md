@@ -2,6 +2,12 @@
 
 Generated from docs/changelog.js.
 
+## 0.9.0, 2026-12-28
+
+- New: Long-form text, a wrapping table and list row, an inline term, a disclosure section, a file picker, diagrams and a chapter jump rail.
+- New: A reading header: a screen title with its actions folded behind More.
+- Better: The studio mark styles load with the kit, and vendoring copies the font licences.
+
 ## 0.8.0, 2026-12-28
 
 - New: data-scale text size, data-v fill levels, MANTO.place for script-driven movement, and an app check that can ban inline style.

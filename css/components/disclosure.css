@@ -1,0 +1,9 @@
+/* disclosure.css: a section that opens on demand, on a native details/summary. Closed by default, one closed box.
+   The summary is the whole control at touch size; the sign swaps with the state, no motion. */
+.ds-disclosure { display: block; background: var(--s1); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); }
+.ds-disclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); min-height: var(--size-ctl); padding: 0 var(--space-16); border-radius: var(--r-sm); font: var(--weight-title) var(--text-body)/var(--leading-snug) var(--font-ui); cursor: pointer; list-style: none; user-select: none; }
+.ds-disclosure > summary::-webkit-details-marker { display: none; }
+.ds-disclosure > summary::after { content: "+"; flex: none; color: var(--ts); font: var(--weight-label) var(--text-title)/1 var(--font-ui); }
+.ds-disclosure[open] > summary::after { content: "\2212"; }
+.ds-disclosure > summary:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: calc(-1 * var(--border-focus)); }
+.ds-disclosure__body { display: flex; flex-direction: column; gap: var(--space-group); padding: var(--space-4) var(--space-16) var(--space-16); }

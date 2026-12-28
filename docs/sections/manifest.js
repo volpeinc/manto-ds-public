@@ -1,6 +1,6 @@
 // What the bench shows, in order. scripts: js/<name>.js loaded before a section.
 window.MANTO_KIT = {
-  scripts: ['core', 'app-shell', 'sheet-drag', 'swipe', 'toggle', 'tab-indicator', 'long-press', 'popover', 'forms', 'feedback', 'overlays', 'keys', 'data', 'stepper', 'place'],
+  scripts: ['core', 'app-shell', 'sheet-drag', 'swipe', 'toggle', 'tab-indicator', 'long-press', 'popover', 'forms', 'feedback', 'overlays', 'keys', 'data', 'stepper', 'place', 'term', 'jump-rail'],
   sections: [
     ['layout', 'Layout and composition'],
     ['furniture', 'Page furniture'],
@@ -13,6 +13,9 @@ window.MANTO_KIT = {
     ['gravva-a', 'Actions, lists and cards'],
     ['gravva-b', 'Dialogs, nav and sign in'],
     ['gravva-c', 'Stepper and set tile'],
+    ['field-a', 'Long-form text and wrapping rows'],
+    ['field-b', 'Terms, disclosure and files'],
+    ['field-c', 'Diagrams and jump rail'],
     ['screen-home', 'Screen: home', '../template/screens/home.html'],
     ['screen-log', 'Screen: log', '../template/screens/log.html'],
     ['screen-list-detail', 'Screen: list and detail', '../template/screens/list-detail.html'],

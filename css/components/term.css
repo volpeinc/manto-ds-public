@@ -1,0 +1,7 @@
+/* term.css: a word in running text that discloses its meaning in a note below its paragraph.
+   The word is the target: a 44px box would break the sentence, so this is the text-link exception
+   (the demo marks it with data-geo-allow). Text stays selectable, so copied sentences keep the word. */
+.ds-term { display: inline; margin: 0; padding: 0; background: none; border: 0; border-radius: var(--r-sm); font: inherit; color: inherit; text-align: start; text-decoration: underline dashed var(--ac); text-underline-offset: var(--space-4); cursor: pointer; user-select: text; -webkit-tap-highlight-color: transparent; }
+.ds-term[aria-expanded="true"] { color: var(--ac); text-decoration-style: solid; }
+.ds-term:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: var(--space-2); }
+.ds-termnote { display: block; margin-block: var(--space-control); padding: var(--space-12) var(--space-16); background: var(--s2); color: var(--ts); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-regular) var(--text-body)/var(--leading-read) var(--font-read); user-select: text; }

@@ -1,0 +1,24 @@
+/* prose.css: long-form reading in the reading face. data-scale sizes the type (tokens), data-leading sets the
+   line spacing, data-width the measure. Text is grouped by distance: no rules, no side bars. Nothing scrolls sideways. */
+[data-leading="tight"] { --ds-leading: var(--leading-normal); }
+[data-leading="loose"] { --ds-leading: calc(var(--leading-read) * 1.2); }
+[data-width="narrow"] { --ds-width: 0.8; }
+[data-width="wide"] { --ds-width: 1.3; }
+[data-width] .ds-page--reading { max-width: calc(var(--layout-content-max) * var(--ds-width, 1)); }
+
+.ds-lead, .ds-read, .ds-prose { max-width: calc(var(--layout-measure) * var(--ds-width, 1)); min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.ds-lead { font: var(--weight-title) var(--text-lead)/var(--ds-leading, var(--leading-read)) var(--font-read); }
+.ds-read, .ds-prose { font: var(--weight-regular) var(--text-read)/var(--ds-leading, var(--leading-read)) var(--font-read); }
+
+.ds-prose { display: flex; flex-direction: column; gap: var(--space-related); }
+.ds-prose > * { min-width: 0; }
+.ds-prose h3 { font: var(--weight-title) var(--text-title)/var(--leading-snug) var(--font-display); }
+.ds-prose > h3:not(:first-child) { margin-top: var(--space-control); }
+.ds-prose ul, .ds-prose ol, ul.ds-prose, ol.ds-prose { padding-inline-start: var(--space-region); }
+ul.ds-prose, ol.ds-prose { gap: var(--space-inline); }
+.ds-prose :is(ul, ol) > li + li { margin-top: var(--space-inline); }
+.ds-prose a { color: var(--ac); text-decoration: underline; text-underline-offset: var(--space-inline); }
+
+.ds-prose code { font-family: var(--font-num); padding: 0 var(--space-inline); background: var(--s2); border-radius: var(--r-xs); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ds-prose pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--space-related); background: var(--bg); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-regular) var(--text-small)/var(--leading-normal) var(--font-num); }
+.ds-prose pre code { font: inherit; padding: 0; background: none; }

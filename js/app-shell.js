@@ -47,12 +47,12 @@
   }
 
   M.shell = function (host, opts) {
-    const { name, tails = 1, about = '', changelog, places = [], current, onPlace, context, status = '', search, actions = [], fixed = false, title, nav: navMode = 'auto' } = opts;
+    const { name, tails = 1, about = '', changelog, places = [], current, onPlace, context, status = '', search, actions = [], fixed = false, title, nav: navMode = 'auto', fold = false } = opts;
     const release = changelog.releases[0];
     const seenKey = `manto-seen:${name}`;
 
     // Header: lockup, context, places, actions.
-    const bar = el('header', 'ds-appbar');
+    const bar = el('header', fold ? 'ds-appbar ds-appbar--fold' : 'ds-appbar');
     const row = el('div', 'ds-appbar__row');
     // Screen-title mode: the header names the screen, the lockup stays in the status bar.
     let setTitle = () => {};

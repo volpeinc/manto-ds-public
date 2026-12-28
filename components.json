@@ -424,7 +424,8 @@
         "total row",
         "empty row",
         "loading row",
-        "ds-table"
+        "ds-table",
+        "ds-table--wrap"
       ],
       "states": [
         "default",
@@ -438,7 +439,7 @@
         "terminal",
         "studio"
       ],
-      "rule": "A sticky-headed table with numbers right under their header and units after the value; under 600px each row becomes a card with its label beside each value."
+      "rule": "A sticky-headed table with numbers right under their header and units after the value; under 600px each row becomes a card with its label beside each value. The --wrap variant shows every word; on a phone each label sits above its left-aligned value."
     },
     {
       "id": "listrow",
@@ -448,7 +449,8 @@
       "variants": [
         "ds-listrow--dense",
         "ds-listrow--danger",
-        "ds-listrow--header"
+        "ds-listrow--header",
+        "ds-listrow--wrap"
       ],
       "states": [
         "default",
@@ -459,7 +461,7 @@
         "terminal",
         "studio"
       ],
-      "rule": "One row anatomy for lists: lead, title over meta, trail and actions; on a phone the meta drops in the dense variant and the actions stay in the thumb zone."
+      "rule": "One row anatomy for lists: lead, title over meta, trail and actions; on a phone the meta drops in the dense variant and the actions stay in the thumb zone. The --wrap variant lets title and meta run to several lines on a phone."
     },
     {
       "id": "chip-tones",
@@ -1317,6 +1319,175 @@
         "studio"
       ],
       "rule": "Flat Log"
+    },
+    {
+      "id": "prose",
+      "class": "ds-prose",
+      "file": "css/components/prose.css",
+      "kind": "text",
+      "variants": [
+        "h3",
+        "list",
+        "code",
+        "pre"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "native headings, lists, pre and code; links are underlined",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Long-form text in the reading face at a set measure; on a phone code and pre wrap and nothing scrolls sideways."
+    },
+    {
+      "id": "lead",
+      "class": "ds-lead",
+      "file": "css/components/prose.css",
+      "kind": "text",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "a plain paragraph",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "The one opening statement of a section; on a phone it takes the full width."
+    },
+    {
+      "id": "read",
+      "class": "ds-read",
+      "file": "css/components/prose.css",
+      "kind": "text",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "a plain paragraph",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A single paragraph in the reading face; on a phone it takes the full width."
+    },
+    {
+      "id": "term",
+      "class": "ds-term",
+      "file": "css/components/term.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default",
+        "aria-expanded=true",
+        "focus-visible"
+      ],
+      "a11y": "Native button with aria-expanded and aria-controls; the note has role note; Escape closes and returns focus.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Inline word, not a 44px target: text-link exception marked with data-geo-allow. One note open at a time; the page does not jump; text stays selectable. Behaviour in js/term.js."
+    },
+    {
+      "id": "termnote",
+      "class": "ds-termnote",
+      "file": "css/components/term.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "role note, read after the term by focus order.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Disclosed meaning below its paragraph, closed box, body text, selectable."
+    },
+    {
+      "id": "disclosure",
+      "class": "ds-disclosure",
+      "file": "css/components/disclosure.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "closed",
+        "open",
+        "focus-visible"
+      ],
+      "a11y": "Native details and summary; keyboard and screen readers come free.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One closed box, summary at touch size, sign swaps with state, no motion."
+    },
+    {
+      "id": "file",
+      "class": "ds-file",
+      "file": "css/components/file.css",
+      "kind": "pattern",
+      "variants": [],
+      "states": [
+        "default",
+        "focus-visible",
+        "disabled"
+      ],
+      "a11y": "Visually hidden file input stays focusable; the focus ring is drawn on the label button.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A ds-btn label drives a visually hidden input placed before it; the label is the only visible control."
+    },
+    {
+      "id": "diagram",
+      "class": "ds-diagram",
+      "file": "css/components/diagram.css",
+      "kind": "display",
+      "variants": [
+        "neutral",
+        "key",
+        "good",
+        "bad",
+        "dim",
+        "heading"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "figure with figcaption takeaway, SVG role=img and aria-label, kinds differ by stroke weight, dash pattern and glyph (never colour alone)",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Framed SVG diagram for boxes, arrows and headings scaling smoothly to viewport width on phone and desktop."
+    },
+    {
+      "id": "jump-rail",
+      "class": "ds-rail",
+      "file": "css/components/jump-rail.css",
+      "kind": "navigation",
+      "variants": [
+        "left"
+      ],
+      "states": [
+        "default",
+        "part",
+        "past",
+        "done",
+        "here",
+        "focus"
+      ],
+      "a11y": "role=slider aria-orientation=vertical aria-valuetext, 44px touch strip width, Arrow/Page/Home/End keys jump instantly",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Edge chapter-tick scrub rail with title bubble and 44px touch target width; supports pointer scrubbing on phone and hover/arrows on desktop."
     }
   ],
   "recipes": [

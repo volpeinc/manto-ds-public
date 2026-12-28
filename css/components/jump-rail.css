@@ -1,0 +1,131 @@
+/* jump-rail.css: chapter tick slider on the right edge (or left with --left).
+   Touch target is always at least --size-hit (44px) wide even though the ticks look narrow.
+   Tokens only. Borders on all four sides or none. */
+
+.ds-rail {
+  position: absolute;
+  z-index: var(--z-nav);
+  top: var(--space-group);
+  bottom: var(--space-group);
+  right: 0;
+  width: var(--size-hit);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-inline: var(--space-inline);
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.ds-rail:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: calc(var(--border-focus) * -1);
+  border-radius: var(--r-xs, var(--r-sm));
+}
+
+.ds-rail__tick {
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.ds-rail__tick::after {
+  content: "";
+  width: var(--space-group);
+  height: var(--border-strong);
+  border-radius: var(--r-xs, 0);
+  background: var(--line);
+  transform-origin: right center;
+  transform: scaleX(0.25);
+  transition: transform var(--dur-fast) var(--ease-ui), background-color var(--dur-fast) var(--ease-ui);
+}
+
+.ds-rail__tick.is-part::after {
+  transform: scaleX(0.75);
+  background: var(--ts);
+}
+
+.ds-rail__tick.is-past::after {
+  background: var(--ac);
+}
+
+.ds-rail__tick.is-done::after {
+  background: var(--ok);
+}
+
+.ds-rail__tick.is-here::after {
+  transform: scaleX(1) scaleY(1.33);
+  background: var(--pop);
+}
+
+.ds-rail__bubble {
+  position: absolute;
+  z-index: var(--z-toast);
+  right: calc(var(--size-hit) + var(--space-inline));
+  max-width: calc(100% - var(--size-hit) - var(--space-region));
+  transform: translateY(-50%);
+  padding: var(--space-control) var(--space-related);
+  background: var(--s2);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-float);
+  font: var(--weight-title) var(--text-body)/var(--leading-snug) var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.ds-rail__bubble[hidden] {
+  display: none;
+}
+
+.ds-rail--left {
+  right: auto;
+  left: 0;
+  align-items: flex-start;
+}
+
+.ds-rail--left .ds-rail__tick {
+  justify-content: flex-start;
+}
+
+.ds-rail--left .ds-rail__tick::after {
+  transform-origin: left center;
+}
+
+.ds-rail__bubble--left {
+  right: auto;
+  left: calc(var(--size-hit) + var(--space-inline));
+}
+
+.ds-rail-stage {
+  position: relative;
+  min-height: calc(var(--size-row) * 4);
+  padding: var(--space-group);
+  padding-right: var(--space-64); /* clears the rail */
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-rail:hover .ds-rail__tick.is-here::after {
+    background: var(--ac);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-rail__tick::after {
+    transition: none;
+  }
+}

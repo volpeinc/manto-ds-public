@@ -144,3 +144,7 @@ Markup carries no `style` attribute. A fill level is `data-v="0..100"`. A value 
 ## Text size (D-033)
 
 `data-scale="small|default|large"` on the root multiplies the type ramp. Apps never override `--text-*`.
+
+## Reading screens (D-034)
+
+A reading page has no primary action, so the phone shows no thumb button. An inline term is a text link: it may be smaller than 44px, stays selectable and is never the only way to its meaning's action. A reading header (`title`, `fold: true`) replaces the lockup on reading pages only; list and settings pages keep it.

@@ -8,13 +8,13 @@ MANTO (MAN-toh, "coat") is the design system of the VOLPE studio: a recipe for p
 
 - [Getting started](docs/GETTING-STARTED.md)
 - [Composition](COMPOSITION.md) and [the contract](AGENTS.md)
-- [Components](docs/COMPONENTS.md) (66)
+- [Components](docs/COMPONENTS.md) (75)
 - [Interactions](docs/INTERACTIONS.md) (16)
 - [Rulebook](docs/RULEBOOK.md): colour, type, layout, surfaces, motion, craft
 
 ## Status
 
-Version 0.8.0, work in progress: names may still change. Interactions are not yet verified on a range of real phones. Planned: a layout composer and a palette generator.
+Version 0.9.0, work in progress: names may still change. Interactions are not yet verified on a range of real phones. Planned: a layout composer and a palette generator.
 
 This repository is a generated copy. It does not take pull requests; issues are welcome.
 

@@ -1,0 +1,7 @@
+/* file.css: a file picker. A ds-btn label drives a visually hidden input placed before it, so the input stays
+   focusable and keyboard users get the focus ring on the button. The label is the only visible control. */
+.ds-file { position: relative; display: inline-flex; max-width: 100%; }
+.ds-file__input { position: absolute; width: var(--border-hairline); height: var(--border-hairline); margin: calc(-1 * var(--border-hairline)); padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0; }
+.ds-file__input:focus-visible + .ds-btn { outline: var(--border-focus) solid var(--ac); outline-offset: var(--border-focus); }
+.ds-file__input:disabled + .ds-btn { color: var(--tm); background: var(--s1); border-color: var(--line); pointer-events: none; }
+.ds-file > .ds-btn { cursor: pointer; }
