@@ -14,7 +14,7 @@
     live.setAttribute('aria-live', 'polite');
     el.append(fill, live);
 
-    const time = () => duration || MANTO.ms(el, '--dur-wave') || 900;
+    const time = () => duration || MANTO.ms(el, '--dur-hold-confirm') || 900;
 
     const cancel = () => {
       if (!holding) return;

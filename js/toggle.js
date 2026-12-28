@@ -59,21 +59,22 @@
       });
     };
 
-    const settle = (on, velocity = 0) => {
+    // Bounce only where a drag supplied the force: taps and keys settle with no overshoot.
+    const settle = (on, velocity = 0, bounce = 0) => {
       stop();
       stop = MANTO.spring({
         from: x, to: endFor(on), velocity,
-        duration: MANTO.ms(el, '--dur-spring-snappy'), bounce: 0.1,
+        duration: MANTO.ms(el, '--dur-spring-snappy'), bounce,
         onUpdate: place, onDone: relax,
       });
     };
 
-    const commit = (on, { animate = true, velocity = 0, emit = true } = {}) => {
+    const commit = (on, { animate = true, velocity = 0, bounce = 0, emit = true } = {}) => {
       const changed = on !== checked;
       checked = on;
       el.setAttribute('aria-checked', String(on));
       el.classList.toggle('is-on', on);
-      if (animate) settle(on, velocity); else { stop(); snap(endFor(on)); }
+      if (animate) settle(on, velocity, bounce); else { stop(); snap(endFor(on)); }
       if (changed && emit) { MANTO.haptic('select'); MANTO.emit(el, 'change', { checked: on }); }
     };
 
@@ -127,7 +128,7 @@
         if (s.cancelled) return settle(checked);
         const t = travel();
         const on = s.vx > 0.5 ? true : s.vx < -0.5 ? false : x > t / 2;
-        commit(on, { velocity: s.vx });
+        commit(on, { velocity: s.vx, bounce: 0.1 });
       },
     });
 

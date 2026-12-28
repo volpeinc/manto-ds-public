@@ -21,6 +21,17 @@
   background: var(--ac);
 }
 
+/* Invisible hit area: at least --size-hit tall, centred on the track, so the visible track stays put. */
+.ds-toggle::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: var(--size-hit);
+  transform: translateY(-50%);
+}
+
 /* Absolute offsets and %-height resolve against the padding box, which sits inside the border.
    The thumb is square, inset by --space-2 on every side, so the gap to the border is equal top,
    bottom, left and right, in both states and in every skin (the border token is already counted). */
@@ -34,6 +45,8 @@
   background: var(--ts);
   box-shadow: var(--shadow-card);
   will-change: transform;
+  /* Colour follows the track; transform stays JS-driven and never transitions. */
+  transition: background-color var(--dur-base) var(--ease-out);
 }
 
 .ds-toggle:focus-visible {
@@ -46,7 +59,8 @@
 }
 
 /* A drag owns the thumb: no colour fade fighting the finger. */
-.ds-toggle.is-dragging {
+.ds-toggle.is-dragging,
+.ds-toggle.is-dragging .ds-toggle__thumb {
   transition: none;
 }
 
@@ -65,7 +79,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ds-toggle {
+  .ds-toggle,
+  .ds-toggle__thumb {
     transition: none;
   }
 }

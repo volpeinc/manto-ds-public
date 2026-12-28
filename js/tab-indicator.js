@@ -65,9 +65,10 @@
     };
 
     // Commit a user choice: select, haptic, notify.
-    const choose = (i) => {
+    // Keys snap (animate: false): repeated arrows should not queue glides. Pointer taps keep the glide.
+    const choose = (i, { animate = true } = {}) => {
       if (i === index) return;
-      select(i);
+      select(i, { animate });
       MANTO.haptic('tap');
       MANTO.emit(el, 'change', { index: i });
     };
@@ -90,7 +91,7 @@
       if (next === undefined) return;
       e.preventDefault();
       list[next].focus();
-      choose(next);
+      choose(next, { animate: false });
     };
 
     el.addEventListener('click', onClick);

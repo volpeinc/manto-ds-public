@@ -8,10 +8,10 @@
 .ds-rise:nth-child(2) { transition-delay: calc(var(--dur-stagger) * 1); } .ds-rise:nth-child(3) { transition-delay: calc(var(--dur-stagger) * 2); }
 .ds-rise:nth-child(4) { transition-delay: calc(var(--dur-stagger) * 3); } .ds-rise:nth-child(5) { transition-delay: calc(var(--dur-stagger) * 3.7); } .ds-rise:nth-child(n+6) { transition-delay: calc(var(--dur-stagger) * 4.3); }
 
-/* Wizard step: 8px slide + fade, direction-aware, 200ms in, 140ms out */
+/* Wizard step: 8px slide + fade from the side you are heading to, mirrored on Back */
 .ds-step { transition: opacity var(--dur-step) var(--ease-out), transform var(--dur-step) var(--ease-out); }
 @starting-style { .ds-step { opacity: 0; transform: translateX(8px); } }
-.ds-step[data-dir="back"] { transition: none; }
+@starting-style { .ds-step[data-dir="back"] { transform: translateX(-8px); } }
 
 /* AI / busy: terminal cursor, no shimmer skeletons */
 .ds-cursor::after { content: "_"; animation: ds-blink var(--dur-blink) steps(1) infinite; }
@@ -28,7 +28,15 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
   .ds-btn:active, .ds-chip:active, .ds-set:active, .ds-seg__opt:active, .ds-stepper__btn:active, .ds-press:active, button.ds-metric:active, .ds-btn.is-pressed { transform: none; }
-  .ds-sheet, .ds-modal, .ds-toast, .ds-rise, .ds-step, .ds-rowitem { transform: none !important; transition: opacity var(--dur-fast) linear !important; }
+  /* No !important here: this layer already outranks the components, and inline finger tracking must still win.
+     Only opacity transitions, so entrance offsets are never played. */
+  .ds-toast, .ds-rise, .ds-step { transition: opacity var(--dur-fast) var(--ease-out); }
+  .ds-toast.is-leaving:not(.ds-toast--static) { transform: translateX(-50%); }
+  .ds-modal { transform: none; transition: opacity var(--dur-fast) var(--ease-out); }
+  .ds-rowitem { transition: background-color var(--dur-fast) var(--ease-out); }
+  /* A closing sheet fades where it is, then moves away unseen. */
+  .ds-sheet { transition: opacity var(--dur-fast) var(--ease-out), transform 0s var(--dur-fast), visibility 0s var(--dur-fast); }
+  .ds-sheet.is-open { transition: opacity var(--dur-fast) var(--ease-out); }
   .ds-sheet:not(.is-open), .ds-modal:not(.is-open) { opacity: 0; }
   .ds-bar--wavy > i { animation: none !important; }
   .ds-cursor::after { animation: none; }

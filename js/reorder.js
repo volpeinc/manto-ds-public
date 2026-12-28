@@ -92,8 +92,9 @@
       const other = e.key === 'ArrowUp' ? item.previousElementSibling : item.nextElementSibling;
       if (!other) return;
       const was = rows().indexOf(item);
-      // Move the neighbour, not the focused row, so focus stays put.
-      flip([item, other], () => (e.key === 'ArrowUp' ? item.after(other) : item.before(other)));
+      // Move the neighbour, not the focused row, so focus stays put. Keys snap: no FLIP, the swap is one step.
+      // Drag keeps FLIP (sort() above).
+      if (e.key === 'ArrowUp') item.after(other); else item.before(other);
       item.scrollIntoView({ block: 'nearest' });
       MANTO.haptic('select');
       commit(item, was);

@@ -45,19 +45,30 @@
     };
 
     const onDocKey = (e) => {
-      if (e.key === 'Escape' && open) { e.preventDefault(); close({ restoreFocus: true }); }
+      if (e.key === 'Escape' && open) { e.preventDefault(); close({ restoreFocus: true, instant: true }); }
+    };
+
+    // Keyboard and Escape snap (no spring): the panel appears or leaves in one frame. The inline
+    // transition is cleared after a reflow, so the next pointer open animates again.
+    const snapTo = (target) => {
+      stop();
+      panel.style.transition = 'none';
+      render(target);
+      void panel.offsetWidth;
+      panel.style.transition = '';
     };
     const onDocDown = (e) => {
       if (open && !panel.contains(e.target) && !trigger.contains(e.target)) close({ restoreFocus: false });
     };
 
-    function openPanel() {
+    function openPanel({ instant = false } = {}) {
       if (open) return;
       open = true;
       trigger.setAttribute('aria-expanded', 'true');
       panel.classList.add('is-open');
       setOrigin();
-      animateTo(1, MANTO.ms(panel, '--dur-enter'));
+      if (instant) snapTo(1);
+      else animateTo(1, MANTO.ms(panel, '--dur-enter'));
       panel.focus({ preventScroll: true });
       MANTO.haptic('select');
       document.addEventListener('keydown', onDocKey);
@@ -65,21 +76,31 @@
       MANTO.emit(trigger, 'open', {});
     }
 
-    function close({ restoreFocus = true } = {}) {
+    function close({ restoreFocus = true, instant = false } = {}) {
       if (!open) return;
       open = false;
       const hadFocus = panel.contains(document.activeElement);
       trigger.setAttribute('aria-expanded', 'false');
       document.removeEventListener('keydown', onDocKey);
       document.removeEventListener('pointerdown', onDocDown, true);
-      // Exit is faster than enter: --dur-exit against --dur-enter.
-      // Hidden only once the spring lands, so a reopen mid-exit keeps the panel visible.
-      animateTo(0, MANTO.ms(panel, '--dur-exit'), () => { if (!open) panel.classList.remove('is-open'); });
+      if (instant) {
+        snapTo(0);
+        panel.classList.remove('is-open');
+      } else {
+        // Exit is faster than enter: --dur-exit against --dur-enter.
+        // Hidden only once the spring lands, so a reopen mid-exit keeps the panel visible.
+        animateTo(0, MANTO.ms(panel, '--dur-exit'), () => { if (!open) panel.classList.remove('is-open'); });
+      }
       if (restoreFocus && hadFocus) trigger.focus({ preventScroll: true });
       MANTO.emit(trigger, 'close', {});
     }
 
-    const onTrigger = () => (open ? close({ restoreFocus: true }) : openPanel());
+    // A click with detail 0 came from the keyboard (Enter or Space), so it snaps.
+    const onTrigger = (e) => {
+      const instant = e.detail === 0;
+      if (open) close({ restoreFocus: true, instant });
+      else openPanel({ instant });
+    };
 
     render(0);
     trigger.addEventListener('click', onTrigger);

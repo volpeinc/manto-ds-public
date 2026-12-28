@@ -7,5 +7,6 @@
 .ds-swipe.is-start .ds-swipe__side--start, .ds-swipe.is-end .ds-swipe__side--end { opacity: 1; pointer-events: auto; }
 .ds-swipe__act { width: var(--size-swipe-action); min-height: var(--size-hit); color: var(--tp); font-size: var(--text-small); transition: transform var(--dur-fast) var(--ease-out); }
 .ds-swipe__side .ds-swipe__act { color: var(--bg); }
+.ds-swipe.is-dragging.is-armed .ds-swipe__act { transition: none; } /* 1:1 under the finger */
 .ds-swipe.is-armed .ds-swipe__act { font-weight: var(--weight-title); }
 @media (prefers-reduced-motion: reduce) { .ds-swipe__act { transition: none; } }

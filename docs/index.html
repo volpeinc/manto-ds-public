@@ -2,7 +2,7 @@
 <html lang="en" data-theme="tokyo-night" data-style="terminal">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MANTO by VOLPE: design system</title>
 <link rel="stylesheet" href="../css/index.css">
 <link rel="stylesheet" href="../logo/gmark.css">
@@ -11,7 +11,7 @@
 html { scroll-padding-top: 120px; }
 body { overflow-x: hidden; }
 .pg { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-16) 96px; }
-.top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); padding: var(--space-10) var(--space-16); }
+.top { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); padding: calc(var(--space-10) + env(safe-area-inset-top)) max(var(--space-16), env(safe-area-inset-right)) var(--space-10) max(var(--space-16), env(safe-area-inset-left)); }
 .top__in { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-8); }
 .top__brand { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-12); }
 #b-word > .volpe:not([width]) { height: var(--size-hit); }
@@ -23,8 +23,10 @@ body { overflow-x: hidden; }
 .ds-row-flex { flex-wrap: wrap; }
 .dot { width: 10px; height: 10px; border-radius: var(--r-pip, 0); background: var(--c); }
 .toc { display: flex; flex-wrap: wrap; column-gap: var(--space-12); font-size: var(--text-small); }
-.toc a { color: var(--ts); text-decoration: none; white-space: nowrap; padding: var(--space-4) 0; }
-.toc a:hover { color: var(--tp); }
+.toc a { display: inline-flex; align-items: center; min-height: var(--size-hit); color: var(--ts); text-decoration: none; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--tp); } }
+/* Pulling down on the pull-to-refresh demo must not reload the page. */
+html, body { overscroll-behavior-y: contain; }
 section.doc { padding: var(--space-24) 0 var(--space-8); border-bottom: 1px solid var(--line); }
 section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--font-display); margin-bottom: var(--space-4); }
 .rx-grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
@@ -443,6 +445,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <tr><td>D-022</td><td>A public copy, manto-ds-public, is generated from manto; all rights reserved</td><td>This page on GitHub Pages</td></tr>
   <tr><td>D-024</td><td>No blanket hover outline, each component keeps its own hover style; wheels mark the value by weight</td><td>Every control, wheel dial</td></tr>
   <tr><td>D-025</td><td>Scroll header keeps size and place, a bar slides in behind it</td><td>Interactions, scroll header</td></tr>
+  <tr><td>D-026</td><td>Audit fixes: reduced motion keeps state, hold times are fixed, controls are not selectable</td><td>Interactions, starter app</td></tr>
   </tbody></table>
 </section>
 

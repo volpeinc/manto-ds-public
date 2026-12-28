@@ -19,20 +19,20 @@
       // Past the commit point the button leaves its corner and rides the edge of the content.
       for (const dir of [1, -1]) if (btn(dir)) btn(dir).style.transform = armed && Math.sign(v) === dir ? `translateX(${v - dir * reveal(dir)}px)` : '';
     };
-    const settle = (to, velocity = 0, done) => {
+    const settle = (to, velocity = 0, done, bounce = 0) => {
       stop && stop();
-      stop = M.spring({ from: x, to, velocity, duration: M.ms(row, '--dur-base') * 1.5, bounce: to ? 0.12 : 0, onUpdate: paint, onDone: () => { stop = null; done && done(); } });
+      stop = M.spring({ from: x, to, velocity, duration: M.ms(row, '--dur-base') * 1.5, bounce, onUpdate: paint, onDone: () => { stop = null; done && done(); } });
     };
-    const show = (dir, velocity) => {
+    const show = (dir, velocity, dragged = false) => {
       if (dir && openRow && openRow !== api) openRow.close();
       openRow = dir ? api : openRow === api ? null : openRow;
       open = dir; armed = false; row.classList.remove('is-armed');
-      settle(dir * reveal(dir), velocity);
+      settle(dir * reveal(dir), velocity, undefined, dragged && dir ? 0.12 : 0);
     };
     const commit = (dir, velocity) => { if (openRow && openRow !== api) openRow.close(); settle(dir * row.offsetWidth, velocity, () => { btn(dir).click(); }); };
     const tracker = M.track(content, {
       axis: 'x',
-      onStart: () => { stop && stop(); stop = null; base = x; },
+      onStart: () => { stop && stop(); stop = null; base = x; row.classList.add('is-dragging'); },
       onMove: (s) => {
         let v = base + s.dx;
         const dir = Math.sign(v);
@@ -42,6 +42,7 @@
         paint(v);
       },
       onEnd: (s) => {
+        row.classList.remove('is-dragging');
         const dir = Math.sign(x);
         if (s.cancelled) return show(open);
         if (armed) return commit(dir, s.vx);
@@ -49,13 +50,13 @@
         const flick = Math.abs(s.vx) > 0.5;
         const keep = sides[dir] && (flick ? Math.sign(s.vx) === dir : Math.abs(x) > reveal(dir) / 2);
         if (keep && !open) M.haptic('select');
-        show(keep ? dir : 0, s.vx);
+        show(keep ? dir : 0, s.vx, true);
       },
     });
     const sideOf = (el) => (sides[1]?.contains(el) ? 1 : sides['-1']?.contains(el) ? -1 : 0);
     const focusin = (e) => { if (sideOf(e.target) && e.target.matches(':focus-visible')) show(sideOf(e.target)); };
     const focusout = (e) => { if (sideOf(e.target) && !row.contains(e.relatedTarget)) show(0); };
-    const key = (e) => { if (e.key !== 'Escape' || !open) return; if (sideOf(document.activeElement)) document.activeElement.blur(); show(0); };
+    const key = (e) => { if (e.key !== 'Escape' || !open) return; if (sideOf(document.activeElement)) { row.tabIndex = -1; row.focus({ preventScroll: true }); } show(0); };
     const click = (e) => {
       const dir = sideOf(e.target);
       if (dir) { M.emit(row, 'action', { side: dir === 1 ? 'start' : 'end' }); show(0); } else if (open) show(0);

@@ -38,3 +38,12 @@ function show(id) {
 tabs.innerHTML = Object.entries(VIEWS).map(([id, v]) => `<button class="ds-nav__item" data-id="${id}"><span class="ds-nav__label">${v.label}</span></button>`).join('');
 tabs.addEventListener('click', e => { const b = e.target.closest('.ds-nav__item'); if (b) show(b.dataset.id); });
 show('today');
+
+// The browser chrome takes the colour of the current theme.
+const syncThemeColor = () => {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (bg) document.querySelector('meta[name="theme-color"]').content = bg;
+};
+new MutationObserver(syncThemeColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+addEventListener('load', syncThemeColor);
+syncThemeColor();

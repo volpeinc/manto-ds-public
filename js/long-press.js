@@ -4,7 +4,7 @@
   const MANTO = (window.MANTO = window.MANTO || {});
   MANTO.longPress = (el, { menu, duration, onOpen, onClose } = {}) => {
     const SLOP = 8;
-    let id = null, timer = 0, origin = null, opened = false, unhold = null;
+    let id = null, timer = 0, origin = null, opened = false, unhold = null, leaving = 0;
     el.classList.add('ds-longpress', 'ds-fillbtn');
     const label = document.createElement('span');
     label.className = 'ds-fillbtn__label';
@@ -18,23 +18,37 @@
     const items = () => (menu ? [...menu.querySelectorAll('[role="menuitem"]:not(:disabled)')] : []);
     const clearHold = () => { clearTimeout(timer); id = null; el.classList.remove('is-pressing'); };
 
-    const close = (refocus = true) => {
+    // The menu stays in the DOM for its exit, unless the keyboard asked: then it is simply gone.
+    const hide = (instant) => {
+      clearTimeout(leaving);
+      menu.classList.toggle('is-instant', instant);
+      if (instant) { menu.classList.remove('is-leaving'); menu.hidden = true; return; }
+      menu.classList.add('is-leaving');
+      menu.inert = true;
+      leaving = setTimeout(() => { menu.hidden = true; menu.classList.remove('is-leaving'); }, MANTO.ms(menu, '--dur-exit') || 180);
+    };
+
+    const close = (refocus = true, instant = false) => {
       if (!opened) return;
       opened = false; el.classList.remove('is-open');
-      if (menu) { menu.hidden = true; el.setAttribute('aria-expanded', 'false'); }
+      if (menu) { hide(instant); el.setAttribute('aria-expanded', 'false'); }
       document.removeEventListener('pointerdown', outside, true);
       if (refocus) el.focus();
       onClose && onClose();
     };
     const outside = (e) => { if (!(menu && menu.contains(e.target))) close(false); };
 
-    const open = () => {
+    const open = (instant = false) => {
       clearHold();
       if (opened) return;
       MANTO.haptic('hold');
       // Only a menu gives an open state to hold on to; without one the caller owns what opens.
       if (menu) {
         opened = true; el.classList.add('is-open');
+        clearTimeout(leaving);
+        menu.classList.toggle('is-instant', instant);
+        menu.classList.remove('is-leaving');
+        menu.inert = false;
         menu.hidden = false; el.setAttribute('aria-expanded', 'true');
         document.addEventListener('pointerdown', outside, true);
         items()[0]?.focus({ preventScroll: true });
@@ -70,7 +84,7 @@
       if (id !== null || e.button > 0 || opened) return;
       unhold?.(); // a release that never arrived
       id = e.pointerId; origin = { x: e.clientX, y: e.clientY };
-      const total = duration || MANTO.ms(el, '--dur-spring-bouncy') || 500;
+      const total = duration || MANTO.ms(el, '--dur-hold-press') || 500;
       // The fill starts one tick late, so a plain tap never flashes it.
       el.style.setProperty('--ds-hold', `${Math.max(0, total - (MANTO.ms(el, '--dur-tick') || 80))}ms`);
       el.classList.add('is-pressing');
@@ -82,23 +96,29 @@
     // Right click, the Menu key and Shift+F10 open at once. A touch hold also fires this: the hold owns that.
     const context = (e) => { e.preventDefault(); if (id === null && !unhold) open(); };
     const menuKey = (e) => {
-      if (e.key === 'Escape') { e.preventDefault(); return close(); }
-      if (e.key === 'Tab') return close(false);
+      if (e.key === 'Escape') { e.preventDefault(); return close(true, true); }
+      if (e.key === 'Tab') return close(false, true);
       const list = items(), i = list.indexOf(document.activeElement);
       const next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key];
       if (next === undefined) return;
       e.preventDefault(); list.at(next % list.length)?.focus();
     };
-    const pick = (e) => { if (e.target.closest('[role="menuitem"]')) close(); };
+    const pick = (e) => { if (e.target.closest('[role="menuitem"]')) close(true, e.detail === 0); };
+    // Handled on keydown so a keyboard open is known to be one, also where no Menu key exists.
+    const elKey = (e) => {
+      if (e.key !== 'ContextMenu' && !(e.key === 'F10' && e.shiftKey)) return;
+      e.preventDefault(); open(true);
+    };
 
-    const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, pointerleave: up, contextmenu: context };
+    const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, pointerleave: up, contextmenu: context, keydown: elKey };
     for (const [k, f] of Object.entries(events)) el.addEventListener(k, f);
     menu?.addEventListener('keydown', menuKey);
     menu?.addEventListener('click', pick);
     return {
-      open, close,
+      open: () => open(), close: () => close(),
       destroy: () => {
-        clearHold(); unhold?.(); close(false);
+        clearHold(); unhold?.(); close(false, true); clearTimeout(leaving);
+        if (menu) { menu.hidden = true; menu.inert = false; menu.classList.remove('is-leaving', 'is-instant'); }
         for (const [k, f] of Object.entries(events)) el.removeEventListener(k, f);
         menu?.removeEventListener('keydown', menuKey);
         menu?.removeEventListener('click', pick);

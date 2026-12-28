@@ -100,3 +100,5 @@ Shown live in the review page, section Craft.
 - **Layered shadows.** `--shadow-card` and `--shadow-float` are three small layers, not one big blur.
 - **Wrapping.** `text-wrap: balance` on headings, `pretty` on prose.
 - **Faded edges.** Scrollers fade with `.ds-fade-x` or `.ds-fade-y` instead of cutting content.
+
+**D-026.** Reduced motion drops travel but never state or finger-tracking transforms; hold times (`--dur-hold-*`) ignore `--motion-k`; no motion personality eases in; controls are not text-selectable.

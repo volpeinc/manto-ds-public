@@ -16,7 +16,12 @@ MANTO_DOCS({
         const row = document.createElement('div');
         row.className = 'ds-pull-demo__row';
         row.textContent = `New session ${++n}`;
+        const old = [...rows.children];
         rows.prepend(row);
+        // FLIP: the old rows start where they were and slide down as the new one fades in.
+        const timing = { duration: MANTO.ms(rows, '--dur-enter') || 250, easing: getComputedStyle(rows).getPropertyValue('--ease-out').trim(), fill: 'backwards' };
+        if (!MANTO.reduced()) old.forEach((r) => r.animate([{ transform: `translateY(${-row.offsetHeight}px)` }, { transform: 'none' }], timing));
+        row.animate([{ opacity: 0 }, { opacity: 1 }], timing);
         done();
       }, 1200)),
     });
