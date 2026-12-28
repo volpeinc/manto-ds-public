@@ -1,6 +1,9 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.11.1', date: '2026-12-28', items: [
+      { type: 'fixed', text: 'Diagram labels no longer overflow their boxes at larger text sizes.' },
+    ] },
     { version: '0.11.0', date: '2026-12-28', items: [
       { type: 'new', text: 'From Gravva: swipe rows can ignore zones, take a tap and use keys; reorder works with React lists, long press and across lists; long press can show a ring; header slots, a feature nav item, badge tones, card rows and more.' },
       { type: 'better', text: 'Scrolling rows can keep the chosen option in view.' },

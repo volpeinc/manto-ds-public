@@ -2,6 +2,10 @@
 
 Generated from docs/changelog.js.
 
+## 0.11.1, 2026-12-28
+
+- Fixed: Diagram labels no longer overflow their boxes at larger text sizes.
+
 ## 0.11.0, 2026-12-28
 
 - New: From Gravva: swipe rows can ignore zones, take a tap and use keys; reorder works with React lists, long press and across lists; long press can show a ring; header slots, a feature nav item, badge tones, card rows and more.

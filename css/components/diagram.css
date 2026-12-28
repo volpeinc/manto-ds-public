@@ -23,7 +23,7 @@
 }
 
 .ds-diagram figcaption {
-  font-size: var(--text-small);
+  font-size: calc(var(--text-small) / var(--type-scale, 1));
   color: var(--ts);
   text-align: center;
 }
@@ -64,7 +64,7 @@
 /* Headings, sub-labels and status glyphs */
 .ds-diagram__heading {
   fill: var(--tp);
-  font-size: var(--text-body);
+  font-size: calc(var(--text-body) / var(--type-scale, 1));
   font-weight: var(--weight-display);
 }
 
@@ -83,7 +83,7 @@
 .ds-diagram__heading--dim,
 .ds-diagram__sub {
   fill: var(--ts);
-  font-size: var(--text-small);
+  font-size: calc(var(--text-small) / var(--type-scale, 1));
   font-weight: var(--weight-regular);
 }
 
