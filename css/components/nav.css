@@ -1,4 +1,5 @@
-/* nav.css: bottom tab bar, five destinations max. Colour change only on switch, no motion. */
+/* nav.css: bottom tab bar, five destinations max. Colour change only on switch, no motion.
+   Badge: a count on the icon (.ds-nav__badge), or a dot without a number (.ds-nav__badge--dot). */
 .ds-nav { position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(var(--space-8) + env(safe-area-inset-bottom)); z-index: var(--z-nav);
   display: flex; padding: var(--space-8) var(--space-control);
   background: var(--glass); backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate)); -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(var(--blur-saturate));
@@ -11,5 +12,8 @@
 .ds-nav__item.is-on { background: var(--s2); color: var(--ac); }
 .ds-nav__icon { position: relative; display: flex; width: var(--size-nav-icon); height: var(--size-nav-icon); align-items: center; justify-content: center; font-size: var(--size-icon-sm); line-height: 1; }
 .ds-nav__label { font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: .04em; padding-inline-start: .04em; /* balances the trailing tracking */ text-transform: uppercase; }
-.ds-nav__icon .ds-badge { position: absolute; top: -6px; right: -10px; }
+/* Badge sits on the icon's top-right corner; the offset is a token, so the skins stay in step. */
+.ds-nav__badge { position: absolute; top: calc(-1 * var(--space-4)); right: calc(-1 * var(--space-10)); display: inline-flex; align-items: center; justify-content: center; min-width: var(--size-icon-sm); height: var(--size-icon-sm); padding: 0 var(--space-4); border-radius: var(--r-sm); background: var(--ac); color: var(--ac-text); font: var(--weight-label) var(--text-label)/1 var(--font-num); font-variant-numeric: tabular-nums; }
+.ds-nav__badge--dot { min-width: 0; width: var(--size-swatch); height: var(--size-swatch); padding: 0; border-radius: var(--r-pip); }
+.ds-nav__icon .ds-badge { position: absolute; top: calc(-1 * var(--space-4)); right: calc(-1 * var(--space-10)); }
 a.ds-nav__item { text-decoration: none; }

@@ -2,6 +2,13 @@
 
 Generated from docs/changelog.js.
 
+## 0.8.0, 2026-12-28
+
+- New: data-scale text size, data-v fill levels, MANTO.place for script-driven movement, and an app check that can ban inline style.
+- New: Header options: a screen title instead of the lockup, and bottom tabs at every width.
+- New: Button, chip, segment, list, card, bar, notice, dialog, nav, sign in, stepper and set tile variants for Gravva.
+- Fixed: Card shadows are light on the light theme, and table checkboxes no longer touch the border.
+
 ## 0.7.1, 2026-12-28
 
 - Fixed: The tab pill and the busy button bar no longer keep fully round ends.

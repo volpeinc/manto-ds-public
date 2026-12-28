@@ -27,3 +27,8 @@
   -webkit-mask-composite: xor; mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0); mask-composite: exclude; }
 .ds-ring-wrap > .ds-num { font-size: var(--text-headline); }
 .ds-ring-wrap > .ds-num { text-box: trim-both cap alphabetic; } /* digits centred on their shape, not on the font box */
+
+.ds-bar--warn > i { background: var(--edit); }
+/* Wash: the fill runs behind the content. Put role=progressbar on the <i>, so the content stays readable. */
+.ds-bar.ds-bar--wash { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); height: auto; min-height: var(--size-ctl); padding: 0 var(--space-group); background: var(--s2); border-radius: var(--r-sm); }
+.ds-bar--wash > i { position: absolute; z-index: var(--z-under); inset: 0 auto 0 0; height: auto; opacity: 0.3; }

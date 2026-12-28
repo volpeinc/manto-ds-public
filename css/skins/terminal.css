@@ -11,3 +11,10 @@
 :root[data-style="terminal"] .ds-btn { text-transform: none; letter-spacing: 0; }
 /* Depth in a square world comes from stronger lines around controls. */
 :root[data-style="terminal"] { --line-control: color-mix(in srgb, var(--tp) 34%, transparent); }
+/* Square radios and crisp drawing; the ring counts in steps. */
+:root[data-style="terminal"] .ds-check__box[type="radio"], :root[data-style="terminal"] .ds-check__box[type="radio"]::before { border-radius: 0; }
+:root[data-style="terminal"] svg { shape-rendering: crispEdges; }
+:root[data-style="terminal"] .ds-ring { background: repeating-conic-gradient(transparent 0 40deg, var(--bg) 40deg 45deg), conic-gradient(var(--pop) calc(var(--v, 0) * 1%), var(--s3) 0); }
+/* Show one of two marks per skin, without script: .ds-only-terminal and .ds-only-studio. */
+:root[data-style="terminal"] .ds-only-terminal { display: revert; }
+:root[data-style="terminal"] .ds-only-studio { display: none; }

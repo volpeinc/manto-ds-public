@@ -47,16 +47,28 @@
   }
 
   M.shell = function (host, opts) {
-    const { name, tails = 1, about = '', changelog, places = [], current, onPlace, context, status = '', search, actions = [], fixed = false } = opts;
+    const { name, tails = 1, about = '', changelog, places = [], current, onPlace, context, status = '', search, actions = [], fixed = false, title, nav: navMode = 'auto' } = opts;
     const release = changelog.releases[0];
     const seenKey = `manto-seen:${name}`;
 
     // Header: lockup, context, places, actions.
     const bar = el('header', 'ds-appbar');
     const row = el('div', 'ds-appbar__row');
-    const brand = el('span', 'ds-appbar__brand');
-    brand.innerHTML = window.VOLPE.byline(name, { ds: true });
-    row.append(brand);
+    // Screen-title mode: the header names the screen, the lockup stays in the status bar.
+    let setTitle = () => {};
+    if (title !== undefined) {
+      const spec = typeof title === 'string' ? { text: title } : title;
+      const box = el(spec.onClick ? 'button' : 'h1', 'ds-appbar__title');
+      if (spec.onClick) { box.type = 'button'; box.addEventListener('click', spec.onClick); }
+      const label = el('span', 'ds-appbar__title-text', spec.text);
+      box.append(label);
+      row.append(box);
+      setTitle = (text) => { label.textContent = text; };
+    } else {
+      const brand = el('span', 'ds-appbar__brand');
+      brand.innerHTML = window.VOLPE.byline(name, { ds: true });
+      row.append(brand);
+    }
 
     let contextValue = null;
     if (context) {
@@ -76,6 +88,8 @@
     nav.setAttribute('aria-label', 'Main');
     const tabs = el('nav', 'ds-nav ds-nav--flush ds-shell__nav');
     tabs.setAttribute('aria-label', 'Main');
+    // Bottom-tab mode: the places stay under the thumb at every width.
+    if (navMode === 'bottom') { tabs.classList.add('ds-shell__nav--always'); nav.hidden = true; }
     const setPlace = (id) => {
       nav.querySelectorAll('.ds-appbar__link').forEach((a) => {
         if (a.dataset.id === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

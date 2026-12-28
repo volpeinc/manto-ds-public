@@ -1,10 +1,156 @@
-/* set-tile.css: the signature logging control. Done differs by SHAPE as well as colour. Same 56px box in both skins. */
-.ds-set { position: relative; width: var(--size-tile); height: var(--size-tile); display: grid; place-items: center; flex: none;
-  background: transparent; color: var(--tp); border: var(--border-strong) solid var(--line); border-radius: var(--r-set, 0);
-  font: var(--weight-display) var(--text-title)/1 var(--font-ui); font-variant-numeric: tabular-nums;
-  transition: transform var(--dur-press) var(--ease-ui), background-color var(--dur-press) var(--ease-ui), color var(--dur-press) var(--ease-ui), border-radius var(--dur-base) var(--ease-ui); }
-.ds-set:active:not(:disabled), .ds-set.is-pressed { transform: scale(.94); }
-.ds-set.is-done { background: var(--pop); color: var(--pop-text); border-color: var(--pop); border-radius: var(--r-set-done, 0); }
-.ds-set:disabled { color: var(--tm); border-style: dashed; transform: none; }
-.ds-set__w { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; font-size: var(--text-label); font-weight: var(--weight-regular); color: var(--ts); }
-.ds-sets { display: flex; gap: var(--space-24) var(--space-related); padding-bottom: var(--space-group); flex-wrap: wrap; }
+/* set-tile.css: the signature logging control. Done differs by SHAPE as well as colour.
+   Same 56px MANTO box in both skins (no 60px circle). Tokens only. */
+.ds-set {
+  position: relative;
+  width: var(--size-tile);
+  height: var(--size-tile);
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: transparent;
+  color: var(--tp);
+  border: var(--border-strong) solid var(--line);
+  border-radius: var(--r-set, var(--r-sm));
+  font: var(--weight-display) var(--text-title)/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-ui), background-color var(--dur-press) var(--ease-ui), color var(--dur-press) var(--ease-ui), border-color var(--dur-press) var(--ease-ui), border-radius var(--dur-base) var(--ease-ui);
+}
+
+.ds-set:active:not(:disabled):not(.ds-set--ro),
+.ds-set.is-pressed {
+  transform: scale(var(--press-scale));
+}
+
+.ds-set:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-inline);
+}
+
+.ds-set.is-done {
+  background: var(--pop);
+  color: var(--pop-text);
+  border-color: var(--pop);
+  border-radius: var(--r-set-done, var(--r));
+}
+
+.ds-set.is-pop {
+  animation: ds-set-pop var(--dur-base) var(--ease-bold);
+}
+
+@keyframes ds-set-pop {
+  0% { transform: scale(var(--press-scale)); }
+  55% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.ds-set--partial {
+  background: color-mix(in oklab, var(--edit) var(--opacity-ghost), var(--s2));
+  color: var(--tp);
+  border-color: var(--edit);
+  border-radius: var(--r-set-done, var(--r));
+}
+
+.ds-set--ro {
+  cursor: default;
+  pointer-events: none;
+  background: var(--s1);
+}
+
+.ds-set--ro.is-done {
+  background: var(--pop);
+}
+
+.ds-set--ro.ds-set--partial {
+  background: color-mix(in oklab, var(--edit) var(--opacity-ghost), var(--s2));
+}
+
+.ds-set--add {
+  background: var(--s1);
+  color: var(--ts);
+  border: var(--border-hairline) dashed var(--line);
+  font-size: var(--text-headline);
+}
+
+.ds-set:disabled {
+  color: var(--tm);
+  opacity: var(--opacity-disabled);
+  border-style: dashed;
+  transform: none;
+  cursor: default;
+}
+
+/* Below-tile caption */
+.ds-set__w {
+  position: absolute;
+  top: calc(100% + var(--space-inline));
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: var(--text-label);
+  font-weight: var(--weight-regular);
+  font-variant-numeric: tabular-nums;
+  color: var(--ts);
+  pointer-events: none;
+}
+
+/* Corner weight badge (MANTO square/soft-corner shape, never a pill) */
+.ds-set__badge {
+  position: absolute;
+  top: calc(var(--space-inline) * -1);
+  right: calc(var(--space-inline) * -1);
+  padding: 0 var(--space-inline);
+  background: var(--s2);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-xs, var(--r-sm));
+  font-size: var(--text-label);
+  font-weight: var(--weight-label);
+  line-height: var(--leading-snug);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Personal record corner badge */
+.ds-set__pr {
+  position: absolute;
+  top: calc(var(--space-inline) * -1);
+  left: calc(var(--space-inline) * -1);
+  padding: 0 var(--space-inline);
+  background: var(--edit);
+  color: var(--bg);
+  border: var(--border-hairline) solid var(--edit);
+  border-radius: var(--r-xs, var(--r-sm));
+  font-size: var(--text-label);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-label);
+  pointer-events: none;
+}
+
+.ds-sets {
+  display: flex;
+  gap: var(--space-region) var(--space-related);
+  padding-top: var(--space-inline);
+  padding-bottom: var(--space-group);
+  flex-wrap: wrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-set:hover:not(:disabled):not(.ds-set--ro) {
+    border-color: var(--ac);
+  }
+  .ds-set--add:hover:not(:disabled) {
+    color: var(--tp);
+    border-color: var(--ac);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-set {
+    transition: none;
+  }
+  .ds-set.is-pop {
+    animation: none;
+  }
+}

@@ -64,16 +64,16 @@
   --layout-gutter-lg: 24px;
   --layout-content-max: 720px;
   --layout-measure: 65ch;
-  --text-label:    11px;
-  --text-small:    12px;
-  --text-body:     13px;
-  --text-title:    15px;
-  --text-headline: 19px;
-  --text-display:  26px;
-  --text-hero:     32px;
-  --text-read:     16px;
-  --text-lead:     18px;
-  --text-field:    16px;
+  --text-label:    calc(11px * var(--type-scale, 1));
+  --text-small:    calc(12px * var(--type-scale, 1));
+  --text-body:     calc(13px * var(--type-scale, 1));
+  --text-title:    calc(15px * var(--type-scale, 1));
+  --text-headline: calc(19px * var(--type-scale, 1));
+  --text-display:  calc(26px * var(--type-scale, 1));
+  --text-hero:     calc(32px * var(--type-scale, 1));
+  --text-read:     calc(16px * var(--type-scale, 1));
+  --text-lead:     calc(18px * var(--type-scale, 1));
+  --text-field:    calc(16px * var(--type-scale, 1));
   --weight-regular: 500;
   --weight-label:  600;
   --weight-title:  700;
@@ -491,3 +491,6 @@
 :root[data-density="comfortable"], [data-density="comfortable"] {
   --density:       1.15;
 }
+
+:root[data-scale="small"] { --type-scale: 0.92; }
+:root[data-scale="large"] { --type-scale: 1.15; }

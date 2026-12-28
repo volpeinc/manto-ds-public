@@ -1,6 +1,12 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.8.0', date: '2026-12-28', items: [
+      { type: 'new', text: 'data-scale text size, data-v fill levels, MANTO.place for script-driven movement, and an app check that can ban inline style.' },
+      { type: 'new', text: 'Header options: a screen title instead of the lockup, and bottom tabs at every width.' },
+      { type: 'new', text: 'Button, chip, segment, list, card, bar, notice, dialog, nav, sign in, stepper and set tile variants for Gravva.' },
+      { type: 'fixed', text: 'Card shadows are light on the light theme, and table checkboxes no longer touch the border.' },
+    ] },
     { version: '0.7.1', date: '2026-12-28', items: [
       { type: 'fixed', text: 'The tab pill and the busy button bar no longer keep fully round ends.' },
     ] },

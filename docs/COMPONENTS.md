@@ -4,27 +4,27 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 
 | Component | Class | Variants | States | Accessibility | Rule |
 |---|---|---|---|---|---|
-| button | `.ds-btn` | primary, ghost, danger, block, icon | default, pressed, disabled, focus | native button, 44px min, aria-disabled mirrors disabled | One Action Colour: one primary per screen |
-| chip | `.ds-chip` | pip, badge | default, on, pressed, disabled | aria-pressed on toggle chips, hit area expanded to 44px | Forty Four |
-| segmented | `.ds-seg` | scroll | default, on, pressed, disabled | role=tablist/tab or radiogroup, arrow keys move | Scroll, Never Shrink beyond four options |
-| card | `.ds-card` | raised, today, dashed | default | landmark only when it is a region | Flat Log |
+| button | `.ds-btn` | primary, ghost, danger, block, icon, warn, bare, label clamp (ds-btn__label) | default, pressed, disabled, focus | native button, 44px min, aria-disabled mirrors disabled | One Action Colour: one primary per screen |
+| chip | `.ds-chip` | pip, badge, ds-chips--scroll | default, on, pressed, disabled | aria-pressed on toggle chips, hit area expanded to 44px | Forty Four |
+| segmented | `.ds-seg` | scroll, sub | default, on, pressed, disabled | role=tablist/tab or radiogroup, arrow keys move | Scroll, Never Shrink beyond four options |
+| card | `.ds-card` | raised, today, dashed, resume, press | default, pressed, focus | landmark only when it is a region | Flat Log |
 | metric | `.ds-metric` | hero, empty | default, pressed, empty | button when tappable, value and unit in one text run | Numbers Are Heavy |
 | sheet | `.ds-sheet` | modal, scrim, field | closed, open | role=dialog, aria-modal, Escape closes, focus returns to trigger | No Keyboard In Sheets |
 | nav | `.ds-nav` | flush | default, on, pressed | nav landmark, aria-current=page on the active item | Five destinations max, colour change only on switch |
 | list-row | `.ds-rowitem` | swipe | default, pressed, swiped, disabled | swipe action has a non-gesture equivalent | Long-Press Edits |
-| progress | `.ds-bar` | pop, ok, thick, wavy, gauge, balance, ring | default, empty | role=progressbar with value, or text twin | Colour Is Never Alone |
+| progress | `.ds-bar` | pop, ok, thick, wavy, gauge, balance, ring, warn, wash | default, empty | role=progressbar with value, or text twin | Colour Is Never Alone |
 | heat-grid | `.ds-heat` |  | level 0-4, today, future | role=img with a summary label | Five discrete steps, never continuous opacity |
 | glyph-bars | `.ds-gbar` | spark, glyph, status | default, hero, gap | role=img with value in the label | Data-Only Decoration |
 | toast | `.ds-toast` | static | entering, visible, leaving | role=status, action reachable for the full dwell | Exit Faster |
-| stepper | `.ds-stepper` |  | default, pressed, disabled | two native buttons around the value, 44px min | No Keyboard In Sheets |
-| set-tile | `.ds-set` |  | pending, pressed, done, disabled | aria-pressed, done differs by shape | Shared Silhouette |
+| stepper | `.ds-stepper` | wrap | default, pressed, editing, disabled | two native buttons around an editable value button (tap to inline input, Escape cancels, Arrow keys step), 44px touch min | Plus/minus stepper with tap-to-edit inline input and optional wheel row below; works identically on phone and desktop. |
+| set-tile | `.ds-set` | ro, partial, add, badge, pr | pending, pressed, partial, done, pop, readonly, disabled | aria-pressed (true/false/mixed), done differs by shape and colour, read-only non-interactive, pop skipped on keyboard | 56px logging tile with done pop, partial, read-only, add tile, corner weight and PR badges in MANTO corners (no circles). |
 | byline | `.ds-byline` | stack, lg, fire | default | the mark is role=img with label VOLPE; the name is real text | D-002: always '<element> by VOLPE' |
 | app-header | `.ds-appbar` |  | default, current, hover, focus, empty context | header landmark, nav with aria-label, aria-current, slash opens search | One Frame: built by MANTO.shell from data |
 | app-footer | `.ds-appfoot` |  | default, unread, hover, focus | footer landmark, version button with dialog popup, live status | One Frame: one line, version from the changelog |
 | changelog | `.ds-changelog` |  | open, closed | native modal dialog, Escape and backdrop close, labelled | Release notes live behind the version tag |
 | carousel-nav | `.ds-carousel-nav` |  | default, pressed, first-page, last-page | dots are buttons with aria-label per page, Back and Next are 44px native buttons, the last-page Next is labelled Close | Carousel Control |
 | table | `.ds-table-wrap` | ds-table--dense, group row, total row, empty row, loading row, ds-table | default, selected, sorted-asc, sorted-desc, busy | real table with th scope, sort is a native button with aria-sort, selection is native checkboxes with aria-selected on the row | A sticky-headed table with numbers right under their header and units after the value; under 600px each row becomes a card with its label beside each value. |
-| listrow | `.ds-listrow` | ds-listrow--dense | default, focus | one row with its actions as native buttons; the lead glyph is decorative | One row anatomy for lists: lead, title over meta, trail and actions; on a phone the meta drops in the dense variant and the actions stay in the thumb zone. |
+| listrow | `.ds-listrow` | ds-listrow--dense, ds-listrow--danger, ds-listrow--header | default, focus | one row with its actions as native buttons; the lead glyph is decorative | One row anatomy for lists: lead, title over meta, trail and actions; on a phone the meta drops in the dense variant and the actions stay in the thumb zone. |
 | chip-tones | `.ds-chip` | status, filter, removable, action, count, ds-chip--ok, ds-chip--warn, ds-chip--err, ds-chip--action, ds-chip--count, ds-chip__remove | default, on, focus, disabled | status is text with a pip, a filter is aria-pressed, the remove control is its own 44px button labelled with the value | Chips carry a job with a tone: status and filter, a removable input, an action or a count; on a phone the remove control keeps its 44px target. |
 | bars | `.ds-bars` | bar list | default | each bar row reads as label then value; colour is never the only cue | A bar list with label, bar and value per row, series coloured in a fixed order; on a phone the labels truncate before the bars shrink. |
 | spark | `.ds-spark` | first series colour | default | role img with a label that states the trend in words | A one-line sparkline in the first series colour, drawn with a non-scaling stroke, the same on a phone and on desktop. |
@@ -34,7 +34,7 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | banner | `.ds-banner` | err | default | role=status or alert | Wraps to two lines on a phone, one centred line on a desktop. |
 | envband | `.ds-envband` |  | default | plain visible text | One truncated line on a phone and a desktop. |
 | skeleton | `.ds-skeleton` | line, block | loading | role=status with a loading label | Still shapes at the size of the content on any width, no shimmer. |
-| empty | `.ds-empty` |  | default | heading, sentence and one action | Centred block with its action in thumb reach on a phone. |
+| empty | `.ds-empty` | err | default | heading, sentence and one action | Centred block with its action in thumb reach on a phone. |
 | form | `.ds-form` | row, actions | default | native form, submit on Enter, first invalid field focused | Fields stack on a phone with the primary on top of the actions; from 600px rows pair up and actions align right. |
 | formfield | `.ds-formfield` | hint, error | default, invalid | wrapping label or fieldset with legend, error linked by aria-describedby | Label above the control on a phone and on a desktop, checked on blur and then on every input. |
 | input | `.ds-input` | select, textarea | default, focus, invalid, disabled | native input, select, textarea with a label | Full width and 16px text so a phone never zooms; 44px tall for touch, 32px for a fine pointer. |
@@ -63,3 +63,10 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | signin | `.ds-signin` |  | default, invalid | native form with autocomplete username and current-password | Full width on a phone, a narrow centred card on a desktop. |
 | layout | `.ds-page` | reading, wide | compact, expanded | no semantics of its own, use landmarks | Width decides layout, pointer decides control size; one column on a phone |
 | progress-labelled | `.ds-progress` | indeterminate | determinate, indeterminate | progress element or role progressbar with a label | Say what is progressing; full width on a phone |
+| enter-list | `.ds-enter-list` |  | default | none | Flat Log |
+| notice-actions | `.ds-notice__actions` |  | hover (fine pointer), focus-visible | Buttons keep their own names; the notice keeps role status or alert. | Trailing slot, up to two buttons, wraps on a phone. |
+| dialog-top | `.ds-dialog--top` | top-anchored | open, closed | Native dialog; focus and Escape as before. | Anchors to the top edge so the keyboard does not cover it. A dialog with a text field keeps this anchor through :has(). |
+| nav-badge | `.ds-nav__badge` | count, dot (ds-nav__badge--dot) | default | Give the count to the item name (aria-label on the item), the badge itself is visual. | Sits on the top-right of the nav icon. Count uses the accent; the dot has no text. |
+| signin-divider | `.ds-signin__divider` |  | default | Text label between two hairlines, read as a separator. | Hairlines are 1px fills, not borders, so the closed-box rule holds. |
+| signin-oauth | `.ds-signin__oauth` |  | default | Each provider is a real button with its name. | Stacked full-width buttons at touch size. |
+| values | `.` |  | default | none | Flat Log |

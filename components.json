@@ -1,1274 +1,1420 @@
 {
- "$description": "Component registry. One entry per ds- component: the contract an app and a linter can rely on. Every class in css/components must appear here; every entry needs states, a11y and a docs section.",
- "layer": "components",
- "components": [
-  {
-   "id": "button",
-   "class": "ds-btn",
-   "file": "css/components/button.css",
-   "kind": "action",
-   "variants": [
-    "primary",
-    "ghost",
-    "danger",
-    "block",
-    "icon"
-   ],
-   "states": [
-    "default",
-    "pressed",
-    "disabled",
-    "focus"
-   ],
-   "a11y": "native button, 44px min, aria-disabled mirrors disabled",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "One Action Colour: one primary per screen"
-  },
-  {
-   "id": "chip",
-   "class": "ds-chip",
-   "file": "css/components/chip.css",
-   "kind": "filter",
-   "variants": [
-    "pip",
-    "badge"
-   ],
-   "states": [
-    "default",
-    "on",
-    "pressed",
-    "disabled"
-   ],
-   "a11y": "aria-pressed on toggle chips, hit area expanded to 44px",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Forty Four"
-  },
-  {
-   "id": "segmented",
-   "class": "ds-seg",
-   "file": "css/components/segmented.css",
-   "kind": "navigation",
-   "variants": [
-    "scroll"
-   ],
-   "states": [
-    "default",
-    "on",
-    "pressed",
-    "disabled"
-   ],
-   "a11y": "role=tablist/tab or radiogroup, arrow keys move",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Scroll, Never Shrink beyond four options"
-  },
-  {
-   "id": "card",
-   "class": "ds-card",
-   "file": "css/components/card.css",
-   "kind": "surface",
-   "variants": [
-    "raised",
-    "today",
-    "dashed"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "landmark only when it is a region",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Flat Log"
-  },
-  {
-   "id": "metric",
-   "class": "ds-metric",
-   "file": "css/components/metric-card.css",
-   "kind": "data",
-   "variants": [
-    "hero",
-    "empty"
-   ],
-   "states": [
-    "default",
-    "pressed",
-    "empty"
-   ],
-   "a11y": "button when tappable, value and unit in one text run",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Numbers Are Heavy"
-  },
-  {
-   "id": "sheet",
-   "class": "ds-sheet",
-   "file": "css/components/sheet.css",
-   "kind": "overlay",
-   "variants": [
-    "modal",
-    "scrim",
-    "field"
-   ],
-   "states": [
-    "closed",
-    "open"
-   ],
-   "a11y": "role=dialog, aria-modal, Escape closes, focus returns to trigger",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "No Keyboard In Sheets"
-  },
-  {
-   "id": "nav",
-   "class": "ds-nav",
-   "file": "css/components/nav.css",
-   "kind": "navigation",
-   "variants": [
-    "flush"
-   ],
-   "states": [
-    "default",
-    "on",
-    "pressed"
-   ],
-   "a11y": "nav landmark, aria-current=page on the active item",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Five destinations max, colour change only on switch"
-  },
-  {
-   "id": "list-row",
-   "class": "ds-rowitem",
-   "file": "css/components/list-row.css",
-   "kind": "list",
-   "variants": [
-    "swipe"
-   ],
-   "states": [
-    "default",
-    "pressed",
-    "swiped",
-    "disabled"
-   ],
-   "a11y": "swipe action has a non-gesture equivalent",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Long-Press Edits"
-  },
-  {
-   "id": "progress",
-   "class": "ds-bar",
-   "file": "css/components/progress.css",
-   "kind": "data",
-   "variants": [
-    "pop",
-    "ok",
-    "thick",
-    "wavy",
-    "gauge",
-    "balance",
-    "ring"
-   ],
-   "states": [
-    "default",
-    "empty"
-   ],
-   "a11y": "role=progressbar with value, or text twin",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Colour Is Never Alone"
-  },
-  {
-   "id": "heat-grid",
-   "class": "ds-heat",
-   "file": "css/components/heat-grid.css",
-   "kind": "data",
-   "variants": [],
-   "states": [
-    "level 0-4",
-    "today",
-    "future"
-   ],
-   "a11y": "role=img with a summary label",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Five discrete steps, never continuous opacity"
-  },
-  {
-   "id": "glyph-bars",
-   "class": "ds-gbar",
-   "file": "css/components/glyph-bars.css",
-   "kind": "data",
-   "variants": [
-    "spark",
-    "glyph",
-    "status"
-   ],
-   "states": [
-    "default",
-    "hero",
-    "gap"
-   ],
-   "a11y": "role=img with value in the label",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Data-Only Decoration"
-  },
-  {
-   "id": "toast",
-   "class": "ds-toast",
-   "file": "css/components/toast.css",
-   "kind": "overlay",
-   "variants": [
-    "static"
-   ],
-   "states": [
-    "entering",
-    "visible",
-    "leaving"
-   ],
-   "a11y": "role=status, action reachable for the full dwell",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Exit Faster"
-  },
-  {
-   "id": "stepper",
-   "class": "ds-stepper",
-   "file": "css/components/stepper.css",
-   "kind": "input",
-   "variants": [],
-   "states": [
-    "default",
-    "pressed",
-    "disabled"
-   ],
-   "a11y": "two native buttons around the value, 44px min",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "No Keyboard In Sheets"
-  },
-  {
-   "id": "set-tile",
-   "class": "ds-set",
-   "file": "css/components/set-tile.css",
-   "kind": "input",
-   "variants": [],
-   "states": [
-    "pending",
-    "pressed",
-    "done",
-    "disabled"
-   ],
-   "a11y": "aria-pressed, done differs by shape",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Shared Silhouette",
-   "domain": "training"
-  },
-  {
-   "id": "byline",
-   "class": "ds-byline",
-   "file": "css/components/byline.css",
-   "kind": "brand",
-   "variants": [
-    "stack",
-    "lg",
-    "fire"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "the mark is role=img with label VOLPE; the name is real text",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "D-002: always '<element> by VOLPE'"
-  },
-  {
-   "id": "app-header",
-   "class": "ds-appbar",
-   "file": "css/components/app-header.css",
-   "kind": "navigation",
-   "variants": [],
-   "states": [
-    "default",
-    "current",
-    "hover",
-    "focus",
-    "empty context"
-   ],
-   "a11y": "header landmark, nav with aria-label, aria-current, slash opens search",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "One Frame: built by MANTO.shell from data"
-  },
-  {
-   "id": "app-footer",
-   "class": "ds-appfoot",
-   "file": "css/components/app-footer.css",
-   "kind": "navigation",
-   "variants": [],
-   "states": [
-    "default",
-    "unread",
-    "hover",
-    "focus"
-   ],
-   "a11y": "footer landmark, version button with dialog popup, live status",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "One Frame: one line, version from the changelog"
-  },
-  {
-   "id": "changelog",
-   "class": "ds-changelog",
-   "file": "css/components/changelog.css",
-   "kind": "overlay",
-   "variants": [],
-   "states": [
-    "open",
-    "closed"
-   ],
-   "a11y": "native modal dialog, Escape and backdrop close, labelled",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Release notes live behind the version tag"
-  },
-  {
-   "id": "carousel-nav",
-   "class": "ds-carousel-nav",
-   "file": "css/components/carousel-nav.css",
-   "kind": "navigation",
-   "variants": [],
-   "states": [
-    "default",
-    "pressed",
-    "first-page",
-    "last-page"
-   ],
-   "a11y": "dots are buttons with aria-label per page, Back and Next are 44px native buttons, the last-page Next is labelled Close",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Carousel Control"
-  },
-  {
-   "id": "table",
-   "class": "ds-table-wrap",
-   "file": "css/components/data.css",
-   "kind": "data",
-   "variants": [
-    "ds-table--dense",
-    "group row",
-    "total row",
-    "empty row",
-    "loading row",
-    "ds-table"
-   ],
-   "states": [
-    "default",
-    "selected",
-    "sorted-asc",
-    "sorted-desc",
-    "busy"
-   ],
-   "a11y": "real table with th scope, sort is a native button with aria-sort, selection is native checkboxes with aria-selected on the row",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "A sticky-headed table with numbers right under their header and units after the value; under 600px each row becomes a card with its label beside each value."
-  },
-  {
-   "id": "listrow",
-   "class": "ds-listrow",
-   "file": "css/components/data.css",
-   "kind": "list",
-   "variants": [
-    "ds-listrow--dense"
-   ],
-   "states": [
-    "default",
-    "focus"
-   ],
-   "a11y": "one row with its actions as native buttons; the lead glyph is decorative",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "One row anatomy for lists: lead, title over meta, trail and actions; on a phone the meta drops in the dense variant and the actions stay in the thumb zone."
-  },
-  {
-   "id": "chip-tones",
-   "class": "ds-chip",
-   "file": "css/components/data.css",
-   "kind": "filter",
-   "variants": [
-    "status",
-    "filter",
-    "removable",
-    "action",
-    "count",
-    "ds-chip--ok",
-    "ds-chip--warn",
-    "ds-chip--err",
-    "ds-chip--action",
-    "ds-chip--count",
-    "ds-chip__remove"
-   ],
-   "states": [
-    "default",
-    "on",
-    "focus",
-    "disabled"
-   ],
-   "a11y": "status is text with a pip, a filter is aria-pressed, the remove control is its own 44px button labelled with the value",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Chips carry a job with a tone: status and filter, a removable input, an action or a count; on a phone the remove control keeps its 44px target."
-  },
-  {
-   "id": "bars",
-   "class": "ds-bars",
-   "file": "css/components/data.css",
-   "kind": "chart",
-   "variants": [
-    "bar list"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "each bar row reads as label then value; colour is never the only cue",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "A bar list with label, bar and value per row, series coloured in a fixed order; on a phone the labels truncate before the bars shrink."
-  },
-  {
-   "id": "spark",
-   "class": "ds-spark",
-   "file": "css/components/data.css",
-   "kind": "chart",
-   "variants": [
-    "first series colour"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "role img with a label that states the trend in words",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "A one-line sparkline in the first series colour, drawn with a non-scaling stroke, the same on a phone and on desktop."
-  },
-  {
-   "id": "fielderror",
-   "class": "ds-fielderror",
-   "file": "css/components/field-error.css",
-   "kind": "feedback",
-   "variants": [],
-   "states": [
-    "hidden",
-    "shown"
-   ],
-   "a11y": "linked to its control by aria-describedby, glyph plus words",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "One line under its field on a phone and a desktop."
-  },
-  {
-   "id": "notice",
-   "class": "ds-notice",
-   "file": "css/components/notice.css",
-   "kind": "feedback",
-   "variants": [
-    "ok",
-    "warn",
-    "err"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "role=status, role=alert for errors, glyph plus words",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Action wraps under the text on a phone, sits at the end on a desktop."
-  },
-  {
-   "id": "toasts",
-   "class": "ds-toasts",
-   "file": "css/components/toast-queue.css",
-   "kind": "feedback",
-   "variants": [
-    "ok",
-    "err",
-    "undo"
-   ],
-   "states": [
-    "waiting",
-    "shown",
-    "leaving"
-   ],
-   "a11y": "polite live region, errors are alerts and stay, timers pause on hover and focus",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Full width at the bottom on a phone, a column bottom right from 600px; three at most."
-  },
-  {
-   "id": "banner",
-   "class": "ds-banner",
-   "file": "css/components/banner.css",
-   "kind": "feedback",
-   "variants": [
-    "err"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "role=status or alert",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Wraps to two lines on a phone, one centred line on a desktop."
-  },
-  {
-   "id": "envband",
-   "class": "ds-envband",
-   "file": "css/components/banner.css",
-   "kind": "feedback",
-   "variants": [],
-   "states": [
-    "default"
-   ],
-   "a11y": "plain visible text",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "One truncated line on a phone and a desktop."
-  },
-  {
-   "id": "skeleton",
-   "class": "ds-skeleton",
-   "file": "css/components/skeleton.css",
-   "kind": "feedback",
-   "variants": [
-    "line",
-    "block"
-   ],
-   "states": [
-    "loading"
-   ],
-   "a11y": "role=status with a loading label",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Still shapes at the size of the content on any width, no shimmer."
-  },
-  {
-   "id": "empty",
-   "class": "ds-empty",
-   "file": "css/components/empty.css",
-   "kind": "feedback",
-   "variants": [],
-   "states": [
-    "default"
-   ],
-   "a11y": "heading, sentence and one action",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Centred block with its action in thumb reach on a phone."
-  },
-  {
-   "id": "form",
-   "class": "ds-form",
-   "file": "css/components/field.css",
-   "kind": "layout",
-   "variants": [
-    "row",
-    "actions"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "native form, submit on Enter, first invalid field focused",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Fields stack on a phone with the primary on top of the actions; from 600px rows pair up and actions align right."
-  },
-  {
-   "id": "formfield",
-   "class": "ds-formfield",
-   "file": "css/components/field.css",
-   "kind": "layout",
-   "variants": [
-    "hint",
-    "error"
-   ],
-   "states": [
-    "default",
-    "invalid"
-   ],
-   "a11y": "wrapping label or fieldset with legend, error linked by aria-describedby",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Label above the control on a phone and on a desktop, checked on blur and then on every input."
-  },
-  {
-   "id": "input",
-   "class": "ds-input",
-   "file": "css/components/field.css",
-   "kind": "input",
-   "variants": [
-    "select",
-    "textarea"
-   ],
-   "states": [
-    "default",
-    "focus",
-    "invalid",
-    "disabled"
-   ],
-   "a11y": "native input, select, textarea with a label",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Full width and 16px text so a phone never zooms; 44px tall for touch, 32px for a fine pointer."
-  },
-  {
-   "id": "affix",
-   "class": "ds-affix",
-   "file": "css/components/field.css",
-   "kind": "input",
-   "variants": [
-    "unit"
-   ],
-   "states": [
-    "default",
-    "focus",
-    "invalid"
-   ],
-   "a11y": "unit is visible text inside the field label",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "The unit stays inside the box on a phone, with a decimal keyboard."
-  },
-  {
-   "id": "searchfield",
-   "class": "ds-searchfield",
-   "file": "css/components/field.css",
-   "kind": "input",
-   "variants": [
-    "clear"
-   ],
-   "states": [
-    "empty",
-    "filled"
-   ],
-   "a11y": "type=search, labelled clear button, Escape clears",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Full width on a phone with a search key; the clear button keeps a 44px hit area."
-  },
-  {
-   "id": "daterange",
-   "class": "ds-daterange",
-   "file": "css/components/field.css",
-   "kind": "input",
-   "variants": [],
-   "states": [
-    "default"
-   ],
-   "a11y": "fieldset with legend, From and To labels, order enforced by min and max",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "The two native date pickers stack on a phone and sit side by side from 600px."
-  },
-  {
-   "id": "check",
-   "class": "ds-check",
-   "file": "css/components/choice.css",
-   "kind": "input",
-   "variants": [
-    "checkbox",
-    "radio"
-   ],
-   "states": [
-    "unchecked",
-    "checked",
-    "indeterminate",
-    "disabled"
-   ],
-   "a11y": "native checkbox or radio inside its label, radios in a fieldset",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "The whole row is the target, 44px on a phone."
-  },
-  {
-   "id": "switchrow",
-   "class": "ds-switchrow",
-   "file": "css/components/choice.css",
-   "kind": "input",
-   "variants": [
-    "switch"
-   ],
-   "states": [
-    "off",
-    "on",
-    "disabled"
-   ],
-   "a11y": "role=switch (.ds-toggle) named by the row text",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Text left, switch right, 44px row on a phone and a desktop."
-  },
-  {
-   "id": "slider",
-   "class": "ds-slider",
-   "file": "css/components/slider.css",
-   "kind": "input",
-   "variants": [
-    "value"
-   ],
-   "states": [
-    "default",
-    "disabled"
-   ],
-   "a11y": "native range, aria-valuetext carries the unit",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Value beside the track; a phone drags horizontally without scrolling the page sideways."
-  },
-  {
-   "id": "pagehead",
-   "class": "ds-pagehead",
-   "file": "css/components/furniture.css",
-   "kind": "frame",
-   "variants": [
-    "ds-pagehead__top",
-    "ds-pagehead__facts",
-    "ds-pagehead__actions"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "h1 for the title, actions are native buttons in one group, primary is the only ds-btn--primary",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Title, facts and one primary action: on a phone the primary takes the thumb zone full width at the top of the actions, on desktop it sits last in one row."
-  },
-  {
-   "id": "sechead",
-   "class": "ds-sechead",
-   "file": "css/components/furniture.css",
-   "kind": "frame",
-   "variants": [
-    "ds-sechead__title"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "heading text in the title, one optional action button with a visible label",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "A section's label and at most one action on one line; on a phone the action stays at the right edge, never wrapping under the label."
-  },
-  {
-   "id": "card-head-foot",
-   "class": "ds-card__head",
-   "file": "css/components/furniture.css",
-   "kind": "frame",
-   "variants": [
-    "foot with action",
-    "ds-card__foot"
-   ],
-   "states": [
-    "default"
-   ],
-   "a11y": "plain text and native buttons; the foot is a region of the card, not a link",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "The card's head names the object and the foot holds its quiet actions behind a hairline; on a phone the foot wraps its actions to the next line rather than squeezing them."
-  },
-  {
-   "id": "figures",
-   "class": "ds-figures",
-   "file": "css/components/furniture.css",
-   "kind": "data",
-   "variants": [
-    "3 figures",
-    "4 figures",
-    "5 figures"
-   ],
-   "states": [
-    "default",
-    "up",
-    "down"
-   ],
-   "a11y": "each figure is one text unit: value then label; delta colour is paired with its sign",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Three to five figures on one hairline band: two columns on a phone, one row of equal figures when the container is wide."
-  },
-  {
-   "id": "subtabs",
-   "class": "ds-subtabs",
-   "file": "css/components/furniture.css",
-   "kind": "navigation",
-   "variants": [
-    "second level under ds-tabs"
-   ],
-   "states": [
-    "default",
-    "current",
-    "focus"
-   ],
-   "a11y": "native buttons with aria-current on the current one; a group labelled by its purpose",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "A quieter second level under the primary tabs, as text with a hairline underline, never a second pill; on a phone it scrolls sideways inside its own box only."
-  },
-  {
-   "id": "filterbar",
-   "class": "ds-filterbar",
-   "file": "css/components/furniture.css",
-   "kind": "toolbar",
-   "variants": [
-    "ds-filter wrapper"
-   ],
-   "states": [
-    "default",
-    "focus"
-   ],
-   "a11y": "search is a native search field with a label, chips are toggle buttons with aria-pressed",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "A filter bar sits flush on top of its list with no gap; on a phone the search takes the full first line and the chips wrap beneath it."
-  },
-  {
-   "id": "launcher",
-   "class": "ds-launcher",
-   "file": "css/components/furniture.css",
-   "kind": "navigation",
-   "variants": [
-    "ds-tile"
-   ],
-   "states": [
-    "default",
-    "hover",
-    "focus"
-   ],
-   "a11y": "each tile is a native button with its label as text; the icon is decorative",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "A grid of large icon tiles: three across on a phone, as many as fit on desktop."
-  },
-  {
-   "id": "state-layer",
-   "class": "ds-state",
-   "file": "css/components/states.css",
-   "kind": "utility",
-   "variants": [],
-   "states": [
-    "default",
-    "hover",
-    "pressed",
-    "selected",
-    "dragged",
-    "focus",
-    "disabled"
-   ],
-   "a11y": "focus-visible ring uses --border-focus, disabled suppresses overlay and pointer events, hover gated to fine pointers",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "One translucent currentColor state overlay (8% hover, 12% pressed/selected, 16% dragged) on any surface; on a phone hover is gated off and pressed/selected feedback stays crisp."
-  },
-  {
-   "id": "kbd",
-   "class": "ds-kbd",
-   "file": "css/components/keys.css",
-   "kind": "display",
-   "variants": [],
-   "states": [
-    "default"
-   ],
-   "a11y": "native kbd element, no motion, decorative hints paired with visible controls",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Keycap for visible shortcuts with zero animation; on a phone every shortcut stays reachable from a button."
-  },
-  {
-   "id": "shortcuts",
-   "class": "ds-shortcuts",
-   "file": "css/components/keys.css",
-   "kind": "overlay",
-   "variants": [],
-   "states": [
-    "closed",
-    "open"
-   ],
-   "a11y": "native dialog with aria-labelledby, opens on ?, Escape closes and returns focus, no animation",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Centred shortcut dialog on desktop triggered by ? or a button; on a phone it becomes a bottom sheet."
-  },
-  {
-   "id": "multi-select",
-   "class": "ds-select-list",
-   "file": "css/components/keys.css",
-   "kind": "input",
-   "variants": [
-    "selectbar",
-    "bulkbar"
-   ],
-   "states": [
-    "default",
-    "selected",
-    "focus",
-    "selecting"
-   ],
-   "a11y": "role=listbox aria-multiselectable=true, role=option aria-selected, Shift+click range, Ctrl+A, Escape, Delete, live count",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Multi-select list with inline bulk bar on wide containers; on a phone long press enters selection mode and the bulk bar docks at the bottom."
-  },
-  {
-   "id": "dialog",
-   "class": "ds-dialog",
-   "file": "css/components/dialog.css",
-   "kind": "overlay",
-   "variants": [
-    "drawer"
-   ],
-   "states": [
-    "closed",
-    "open"
-   ],
-   "a11y": "native dialog with showModal, labelled, Escape closes, focus returns",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Bottom sheet on a phone (top sheet if it holds a text field), centred dialog or right drawer from 600px."
-  },
-  {
-   "id": "menu",
-   "class": "ds-menu",
-   "file": "css/components/menu.css",
-   "kind": "overlay",
-   "variants": [
-    "danger",
-    "radio"
-   ],
-   "states": [
-    "closed",
-    "open",
-    "disabled"
-   ],
-   "a11y": "popover with role=menu, arrows, Home, End, Escape",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Action sheet on a phone, popover at the trigger from 600px."
-  },
-  {
-   "id": "tooltip",
-   "class": "ds-tooltip",
-   "file": "css/components/tooltip.css",
-   "kind": "overlay",
-   "variants": [],
-   "states": [
-    "hidden",
-    "shown"
-   ],
-   "a11y": "role=tooltip via aria-describedby, control keeps its own name",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Never shown on touch; a phone relies on visible labels."
-  },
-  {
-   "id": "palette",
-   "class": "ds-palette",
-   "file": "css/components/palette.css",
-   "kind": "overlay",
-   "variants": [],
-   "states": [
-    "closed",
-    "open",
-    "empty"
-   ],
-   "a11y": "combobox with listbox, / or Ctrl+K, arrows and Enter",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Full screen search on a phone, palette near the top from 600px."
-  },
-  {
-   "id": "avatar",
-   "class": "ds-avatar",
-   "file": "css/components/user-menu.css",
-   "kind": "action",
-   "variants": [],
-   "states": [
-    "default",
-    "focus"
-   ],
-   "a11y": "labelled button opening the account menu",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "The account menu is an action sheet on a phone and a popover on a desktop."
-  },
-  {
-   "id": "signin",
-   "class": "ds-signin",
-   "file": "css/components/signin.css",
-   "kind": "layout",
-   "variants": [],
-   "states": [
-    "default",
-    "invalid"
-   ],
-   "a11y": "native form with autocomplete username and current-password",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Full width on a phone, a narrow centred card on a desktop."
-  },
-  {
-   "id": "layout",
-   "class": "ds-page",
-   "file": "css/components/layout.css",
-   "kind": "layout",
-   "variants": [
-    "reading",
-    "wide"
-   ],
-   "states": [
-    "compact",
-    "expanded"
-   ],
-   "a11y": "no semantics of its own, use landmarks",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Width decides layout, pointer decides control size; one column on a phone"
-  },
-  {
-   "id": "progress-labelled",
-   "class": "ds-progress",
-   "file": "css/components/progress-labelled.css",
-   "kind": "feedback",
-   "variants": [
-    "indeterminate"
-   ],
-   "states": [
-    "determinate",
-    "indeterminate"
-   ],
-   "a11y": "progress element or role progressbar with a label",
-   "skins": [
-    "terminal",
-    "studio"
-   ],
-   "rule": "Say what is progressing; full width on a phone"
-  }
- ],
- "recipes": [
-  {
-   "id": "sheet-drag",
-   "js": "js/sheet-drag.js",
-   "css": "css/recipes/sheet-drag.css",
-   "demo": "docs/recipes/sheet-drag.js"
-  },
-  {
-   "id": "swipe",
-   "js": "js/swipe.js",
-   "css": "css/recipes/swipe.css",
-   "demo": "docs/recipes/swipe.js"
-  },
-  {
-   "id": "toggle",
-   "js": "js/toggle.js",
-   "css": "css/recipes/toggle.css",
-   "demo": "docs/recipes/toggle.js"
-  },
-  {
-   "id": "tab-indicator",
-   "js": "js/tab-indicator.js",
-   "css": "css/recipes/tab-indicator.css",
-   "demo": "docs/recipes/tab-indicator.js"
-  },
-  {
-   "id": "long-press",
-   "js": "js/long-press.js",
-   "css": "css/recipes/long-press.css",
-   "demo": "docs/recipes/long-press.js"
-  },
-  {
-   "id": "hold-confirm",
-   "js": "js/hold-confirm.js",
-   "css": "css/recipes/hold-confirm.css",
-   "demo": "docs/recipes/hold-confirm.js"
-  },
-  {
-   "id": "pull-refresh",
-   "js": "js/pull-refresh.js",
-   "css": "css/recipes/pull-refresh.css",
-   "demo": "docs/recipes/pull-refresh.js"
-  },
-  {
-   "id": "reorder",
-   "js": "js/reorder.js",
-   "css": "css/recipes/reorder.css",
-   "demo": "docs/recipes/reorder.js"
-  },
-  {
-   "id": "popover",
-   "js": "js/popover.js",
-   "css": "css/recipes/popover.css",
-   "demo": "docs/recipes/popover.js"
-  },
-  {
-   "id": "scroll-header",
-   "js": "js/scroll-header.js",
-   "css": "css/recipes/scroll-header.css",
-   "demo": "docs/recipes/scroll-header.js"
-  },
-  {
-   "id": "view-morph",
-   "js": "js/view-morph.js",
-   "css": "css/recipes/view-morph.css",
-   "demo": "docs/recipes/view-morph.js"
-  },
-  {
-   "id": "button-progress",
-   "js": "js/button-progress.js",
-   "css": "css/recipes/button-progress.css",
-   "demo": "docs/recipes/button-progress.js"
-  },
-  {
-   "id": "origin-menu",
-   "js": "js/origin-menu.js",
-   "css": "css/recipes/origin-menu.css",
-   "demo": "docs/recipes/origin-menu.js"
-  },
-  {
-   "id": "search-expand",
-   "js": "js/search-expand.js",
-   "css": "css/recipes/search-expand.css",
-   "demo": "docs/recipes/search-expand.js"
-  },
-  {
-   "id": "liquid-fill",
-   "js": "js/liquid-fill.js",
-   "css": "css/recipes/liquid-fill.css",
-   "demo": "docs/recipes/liquid-fill.js"
-  },
-  {
-   "id": "wheel-dial",
-   "js": "js/wheel-dial.js",
-   "css": "css/recipes/wheel-dial.css",
-   "demo": "docs/recipes/wheel-dial.js"
-  }
- ]
+  "$description": "Component registry. One entry per ds- component: the contract an app and a linter can rely on. Every class in css/components must appear here; every entry needs states, a11y and a docs section.",
+  "layer": "components",
+  "components": [
+    {
+      "id": "button",
+      "class": "ds-btn",
+      "file": "css/components/button.css",
+      "kind": "action",
+      "variants": [
+        "primary",
+        "ghost",
+        "danger",
+        "block",
+        "icon",
+        "warn",
+        "bare",
+        "label clamp (ds-btn__label)"
+      ],
+      "states": [
+        "default",
+        "pressed",
+        "disabled",
+        "focus"
+      ],
+      "a11y": "native button, 44px min, aria-disabled mirrors disabled",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One Action Colour: one primary per screen"
+    },
+    {
+      "id": "chip",
+      "class": "ds-chip",
+      "file": "css/components/chip.css",
+      "kind": "filter",
+      "variants": [
+        "pip",
+        "badge",
+        "ds-chips--scroll"
+      ],
+      "states": [
+        "default",
+        "on",
+        "pressed",
+        "disabled"
+      ],
+      "a11y": "aria-pressed on toggle chips, hit area expanded to 44px",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Forty Four"
+    },
+    {
+      "id": "segmented",
+      "class": "ds-seg",
+      "file": "css/components/segmented.css",
+      "kind": "navigation",
+      "variants": [
+        "scroll",
+        "sub"
+      ],
+      "states": [
+        "default",
+        "on",
+        "pressed",
+        "disabled"
+      ],
+      "a11y": "role=tablist/tab or radiogroup, arrow keys move",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Scroll, Never Shrink beyond four options"
+    },
+    {
+      "id": "card",
+      "class": "ds-card",
+      "file": "css/components/card.css",
+      "kind": "surface",
+      "variants": [
+        "raised",
+        "today",
+        "dashed",
+        "resume",
+        "press"
+      ],
+      "states": [
+        "default",
+        "pressed",
+        "focus"
+      ],
+      "a11y": "landmark only when it is a region",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Flat Log"
+    },
+    {
+      "id": "metric",
+      "class": "ds-metric",
+      "file": "css/components/metric-card.css",
+      "kind": "data",
+      "variants": [
+        "hero",
+        "empty"
+      ],
+      "states": [
+        "default",
+        "pressed",
+        "empty"
+      ],
+      "a11y": "button when tappable, value and unit in one text run",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Numbers Are Heavy"
+    },
+    {
+      "id": "sheet",
+      "class": "ds-sheet",
+      "file": "css/components/sheet.css",
+      "kind": "overlay",
+      "variants": [
+        "modal",
+        "scrim",
+        "field"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "a11y": "role=dialog, aria-modal, Escape closes, focus returns to trigger",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "No Keyboard In Sheets"
+    },
+    {
+      "id": "nav",
+      "class": "ds-nav",
+      "file": "css/components/nav.css",
+      "kind": "navigation",
+      "variants": [
+        "flush"
+      ],
+      "states": [
+        "default",
+        "on",
+        "pressed"
+      ],
+      "a11y": "nav landmark, aria-current=page on the active item",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Five destinations max, colour change only on switch"
+    },
+    {
+      "id": "list-row",
+      "class": "ds-rowitem",
+      "file": "css/components/list-row.css",
+      "kind": "list",
+      "variants": [
+        "swipe"
+      ],
+      "states": [
+        "default",
+        "pressed",
+        "swiped",
+        "disabled"
+      ],
+      "a11y": "swipe action has a non-gesture equivalent",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Long-Press Edits"
+    },
+    {
+      "id": "progress",
+      "class": "ds-bar",
+      "file": "css/components/progress.css",
+      "kind": "data",
+      "variants": [
+        "pop",
+        "ok",
+        "thick",
+        "wavy",
+        "gauge",
+        "balance",
+        "ring",
+        "warn",
+        "wash"
+      ],
+      "states": [
+        "default",
+        "empty"
+      ],
+      "a11y": "role=progressbar with value, or text twin",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Colour Is Never Alone"
+    },
+    {
+      "id": "heat-grid",
+      "class": "ds-heat",
+      "file": "css/components/heat-grid.css",
+      "kind": "data",
+      "variants": [],
+      "states": [
+        "level 0-4",
+        "today",
+        "future"
+      ],
+      "a11y": "role=img with a summary label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Five discrete steps, never continuous opacity"
+    },
+    {
+      "id": "glyph-bars",
+      "class": "ds-gbar",
+      "file": "css/components/glyph-bars.css",
+      "kind": "data",
+      "variants": [
+        "spark",
+        "glyph",
+        "status"
+      ],
+      "states": [
+        "default",
+        "hero",
+        "gap"
+      ],
+      "a11y": "role=img with value in the label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Data-Only Decoration"
+    },
+    {
+      "id": "toast",
+      "class": "ds-toast",
+      "file": "css/components/toast.css",
+      "kind": "overlay",
+      "variants": [
+        "static"
+      ],
+      "states": [
+        "entering",
+        "visible",
+        "leaving"
+      ],
+      "a11y": "role=status, action reachable for the full dwell",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Exit Faster"
+    },
+    {
+      "id": "stepper",
+      "class": "ds-stepper",
+      "file": "css/components/stepper.css",
+      "kind": "input",
+      "variants": [
+        "wrap"
+      ],
+      "states": [
+        "default",
+        "pressed",
+        "editing",
+        "disabled"
+      ],
+      "a11y": "two native buttons around an editable value button (tap to inline input, Escape cancels, Arrow keys step), 44px touch min",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Plus/minus stepper with tap-to-edit inline input and optional wheel row below; works identically on phone and desktop."
+    },
+    {
+      "id": "set-tile",
+      "class": "ds-set",
+      "file": "css/components/set-tile.css",
+      "kind": "input",
+      "variants": [
+        "ro",
+        "partial",
+        "add",
+        "badge",
+        "pr"
+      ],
+      "states": [
+        "pending",
+        "pressed",
+        "partial",
+        "done",
+        "pop",
+        "readonly",
+        "disabled"
+      ],
+      "a11y": "aria-pressed (true/false/mixed), done differs by shape and colour, read-only non-interactive, pop skipped on keyboard",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "56px logging tile with done pop, partial, read-only, add tile, corner weight and PR badges in MANTO corners (no circles)."
+    },
+    {
+      "id": "byline",
+      "class": "ds-byline",
+      "file": "css/components/byline.css",
+      "kind": "brand",
+      "variants": [
+        "stack",
+        "lg",
+        "fire"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "the mark is role=img with label VOLPE; the name is real text",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "D-002: always '<element> by VOLPE'"
+    },
+    {
+      "id": "app-header",
+      "class": "ds-appbar",
+      "file": "css/components/app-header.css",
+      "kind": "navigation",
+      "variants": [],
+      "states": [
+        "default",
+        "current",
+        "hover",
+        "focus",
+        "empty context"
+      ],
+      "a11y": "header landmark, nav with aria-label, aria-current, slash opens search",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One Frame: built by MANTO.shell from data"
+    },
+    {
+      "id": "app-footer",
+      "class": "ds-appfoot",
+      "file": "css/components/app-footer.css",
+      "kind": "navigation",
+      "variants": [],
+      "states": [
+        "default",
+        "unread",
+        "hover",
+        "focus"
+      ],
+      "a11y": "footer landmark, version button with dialog popup, live status",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One Frame: one line, version from the changelog"
+    },
+    {
+      "id": "changelog",
+      "class": "ds-changelog",
+      "file": "css/components/changelog.css",
+      "kind": "overlay",
+      "variants": [],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "a11y": "native modal dialog, Escape and backdrop close, labelled",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Release notes live behind the version tag"
+    },
+    {
+      "id": "carousel-nav",
+      "class": "ds-carousel-nav",
+      "file": "css/components/carousel-nav.css",
+      "kind": "navigation",
+      "variants": [],
+      "states": [
+        "default",
+        "pressed",
+        "first-page",
+        "last-page"
+      ],
+      "a11y": "dots are buttons with aria-label per page, Back and Next are 44px native buttons, the last-page Next is labelled Close",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Carousel Control"
+    },
+    {
+      "id": "table",
+      "class": "ds-table-wrap",
+      "file": "css/components/data.css",
+      "kind": "data",
+      "variants": [
+        "ds-table--dense",
+        "group row",
+        "total row",
+        "empty row",
+        "loading row",
+        "ds-table"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "sorted-asc",
+        "sorted-desc",
+        "busy"
+      ],
+      "a11y": "real table with th scope, sort is a native button with aria-sort, selection is native checkboxes with aria-selected on the row",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A sticky-headed table with numbers right under their header and units after the value; under 600px each row becomes a card with its label beside each value."
+    },
+    {
+      "id": "listrow",
+      "class": "ds-listrow",
+      "file": "css/components/data.css",
+      "kind": "list",
+      "variants": [
+        "ds-listrow--dense",
+        "ds-listrow--danger",
+        "ds-listrow--header"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "a11y": "one row with its actions as native buttons; the lead glyph is decorative",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One row anatomy for lists: lead, title over meta, trail and actions; on a phone the meta drops in the dense variant and the actions stay in the thumb zone."
+    },
+    {
+      "id": "chip-tones",
+      "class": "ds-chip",
+      "file": "css/components/data.css",
+      "kind": "filter",
+      "variants": [
+        "status",
+        "filter",
+        "removable",
+        "action",
+        "count",
+        "ds-chip--ok",
+        "ds-chip--warn",
+        "ds-chip--err",
+        "ds-chip--action",
+        "ds-chip--count",
+        "ds-chip__remove"
+      ],
+      "states": [
+        "default",
+        "on",
+        "focus",
+        "disabled"
+      ],
+      "a11y": "status is text with a pip, a filter is aria-pressed, the remove control is its own 44px button labelled with the value",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Chips carry a job with a tone: status and filter, a removable input, an action or a count; on a phone the remove control keeps its 44px target."
+    },
+    {
+      "id": "bars",
+      "class": "ds-bars",
+      "file": "css/components/data.css",
+      "kind": "chart",
+      "variants": [
+        "bar list"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "each bar row reads as label then value; colour is never the only cue",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A bar list with label, bar and value per row, series coloured in a fixed order; on a phone the labels truncate before the bars shrink."
+    },
+    {
+      "id": "spark",
+      "class": "ds-spark",
+      "file": "css/components/data.css",
+      "kind": "chart",
+      "variants": [
+        "first series colour"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "role img with a label that states the trend in words",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A one-line sparkline in the first series colour, drawn with a non-scaling stroke, the same on a phone and on desktop."
+    },
+    {
+      "id": "fielderror",
+      "class": "ds-fielderror",
+      "file": "css/components/field-error.css",
+      "kind": "feedback",
+      "variants": [],
+      "states": [
+        "hidden",
+        "shown"
+      ],
+      "a11y": "linked to its control by aria-describedby, glyph plus words",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One line under its field on a phone and a desktop."
+    },
+    {
+      "id": "notice",
+      "class": "ds-notice",
+      "file": "css/components/notice.css",
+      "kind": "feedback",
+      "variants": [
+        "ok",
+        "warn",
+        "err"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "role=status, role=alert for errors, glyph plus words",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Action wraps under the text on a phone, sits at the end on a desktop."
+    },
+    {
+      "id": "toasts",
+      "class": "ds-toasts",
+      "file": "css/components/toast-queue.css",
+      "kind": "feedback",
+      "variants": [
+        "ok",
+        "err",
+        "undo"
+      ],
+      "states": [
+        "waiting",
+        "shown",
+        "leaving"
+      ],
+      "a11y": "polite live region, errors are alerts and stay, timers pause on hover and focus",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Full width at the bottom on a phone, a column bottom right from 600px; three at most."
+    },
+    {
+      "id": "banner",
+      "class": "ds-banner",
+      "file": "css/components/banner.css",
+      "kind": "feedback",
+      "variants": [
+        "err"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "role=status or alert",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Wraps to two lines on a phone, one centred line on a desktop."
+    },
+    {
+      "id": "envband",
+      "class": "ds-envband",
+      "file": "css/components/banner.css",
+      "kind": "feedback",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "plain visible text",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One truncated line on a phone and a desktop."
+    },
+    {
+      "id": "skeleton",
+      "class": "ds-skeleton",
+      "file": "css/components/skeleton.css",
+      "kind": "feedback",
+      "variants": [
+        "line",
+        "block"
+      ],
+      "states": [
+        "loading"
+      ],
+      "a11y": "role=status with a loading label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Still shapes at the size of the content on any width, no shimmer."
+    },
+    {
+      "id": "empty",
+      "class": "ds-empty",
+      "file": "css/components/empty.css",
+      "kind": "feedback",
+      "variants": [
+        "err"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "heading, sentence and one action",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Centred block with its action in thumb reach on a phone."
+    },
+    {
+      "id": "form",
+      "class": "ds-form",
+      "file": "css/components/field.css",
+      "kind": "layout",
+      "variants": [
+        "row",
+        "actions"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "native form, submit on Enter, first invalid field focused",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Fields stack on a phone with the primary on top of the actions; from 600px rows pair up and actions align right."
+    },
+    {
+      "id": "formfield",
+      "class": "ds-formfield",
+      "file": "css/components/field.css",
+      "kind": "layout",
+      "variants": [
+        "hint",
+        "error"
+      ],
+      "states": [
+        "default",
+        "invalid"
+      ],
+      "a11y": "wrapping label or fieldset with legend, error linked by aria-describedby",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Label above the control on a phone and on a desktop, checked on blur and then on every input."
+    },
+    {
+      "id": "input",
+      "class": "ds-input",
+      "file": "css/components/field.css",
+      "kind": "input",
+      "variants": [
+        "select",
+        "textarea"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "invalid",
+        "disabled"
+      ],
+      "a11y": "native input, select, textarea with a label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Full width and 16px text so a phone never zooms; 44px tall for touch, 32px for a fine pointer."
+    },
+    {
+      "id": "affix",
+      "class": "ds-affix",
+      "file": "css/components/field.css",
+      "kind": "input",
+      "variants": [
+        "unit"
+      ],
+      "states": [
+        "default",
+        "focus",
+        "invalid"
+      ],
+      "a11y": "unit is visible text inside the field label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "The unit stays inside the box on a phone, with a decimal keyboard."
+    },
+    {
+      "id": "searchfield",
+      "class": "ds-searchfield",
+      "file": "css/components/field.css",
+      "kind": "input",
+      "variants": [
+        "clear"
+      ],
+      "states": [
+        "empty",
+        "filled"
+      ],
+      "a11y": "type=search, labelled clear button, Escape clears",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Full width on a phone with a search key; the clear button keeps a 44px hit area."
+    },
+    {
+      "id": "daterange",
+      "class": "ds-daterange",
+      "file": "css/components/field.css",
+      "kind": "input",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "fieldset with legend, From and To labels, order enforced by min and max",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "The two native date pickers stack on a phone and sit side by side from 600px."
+    },
+    {
+      "id": "check",
+      "class": "ds-check",
+      "file": "css/components/choice.css",
+      "kind": "input",
+      "variants": [
+        "checkbox",
+        "radio"
+      ],
+      "states": [
+        "unchecked",
+        "checked",
+        "indeterminate",
+        "disabled"
+      ],
+      "a11y": "native checkbox or radio inside its label, radios in a fieldset",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "The whole row is the target, 44px on a phone."
+    },
+    {
+      "id": "switchrow",
+      "class": "ds-switchrow",
+      "file": "css/components/choice.css",
+      "kind": "input",
+      "variants": [
+        "switch"
+      ],
+      "states": [
+        "off",
+        "on",
+        "disabled"
+      ],
+      "a11y": "role=switch (.ds-toggle) named by the row text",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Text left, switch right, 44px row on a phone and a desktop."
+    },
+    {
+      "id": "slider",
+      "class": "ds-slider",
+      "file": "css/components/slider.css",
+      "kind": "input",
+      "variants": [
+        "value"
+      ],
+      "states": [
+        "default",
+        "disabled"
+      ],
+      "a11y": "native range, aria-valuetext carries the unit",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Value beside the track; a phone drags horizontally without scrolling the page sideways."
+    },
+    {
+      "id": "pagehead",
+      "class": "ds-pagehead",
+      "file": "css/components/furniture.css",
+      "kind": "frame",
+      "variants": [
+        "ds-pagehead__top",
+        "ds-pagehead__facts",
+        "ds-pagehead__actions"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "h1 for the title, actions are native buttons in one group, primary is the only ds-btn--primary",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Title, facts and one primary action: on a phone the primary takes the thumb zone full width at the top of the actions, on desktop it sits last in one row."
+    },
+    {
+      "id": "sechead",
+      "class": "ds-sechead",
+      "file": "css/components/furniture.css",
+      "kind": "frame",
+      "variants": [
+        "ds-sechead__title"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "heading text in the title, one optional action button with a visible label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A section's label and at most one action on one line; on a phone the action stays at the right edge, never wrapping under the label."
+    },
+    {
+      "id": "card-head-foot",
+      "class": "ds-card__head",
+      "file": "css/components/furniture.css",
+      "kind": "frame",
+      "variants": [
+        "foot with action",
+        "ds-card__foot"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "plain text and native buttons; the foot is a region of the card, not a link",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "The card's head names the object and the foot holds its quiet actions behind a hairline; on a phone the foot wraps its actions to the next line rather than squeezing them."
+    },
+    {
+      "id": "figures",
+      "class": "ds-figures",
+      "file": "css/components/furniture.css",
+      "kind": "data",
+      "variants": [
+        "3 figures",
+        "4 figures",
+        "5 figures"
+      ],
+      "states": [
+        "default",
+        "up",
+        "down"
+      ],
+      "a11y": "each figure is one text unit: value then label; delta colour is paired with its sign",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Three to five figures on one hairline band: two columns on a phone, one row of equal figures when the container is wide."
+    },
+    {
+      "id": "subtabs",
+      "class": "ds-subtabs",
+      "file": "css/components/furniture.css",
+      "kind": "navigation",
+      "variants": [
+        "second level under ds-tabs"
+      ],
+      "states": [
+        "default",
+        "current",
+        "focus"
+      ],
+      "a11y": "native buttons with aria-current on the current one; a group labelled by its purpose",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A quieter second level under the primary tabs, as text with a hairline underline, never a second pill; on a phone it scrolls sideways inside its own box only."
+    },
+    {
+      "id": "filterbar",
+      "class": "ds-filterbar",
+      "file": "css/components/furniture.css",
+      "kind": "toolbar",
+      "variants": [
+        "ds-filter wrapper"
+      ],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "a11y": "search is a native search field with a label, chips are toggle buttons with aria-pressed",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A filter bar sits flush on top of its list with no gap; on a phone the search takes the full first line and the chips wrap beneath it."
+    },
+    {
+      "id": "launcher",
+      "class": "ds-launcher",
+      "file": "css/components/furniture.css",
+      "kind": "navigation",
+      "variants": [
+        "ds-tile"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus"
+      ],
+      "a11y": "each tile is a native button with its label as text; the icon is decorative",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A grid of large icon tiles: three across on a phone, as many as fit on desktop."
+    },
+    {
+      "id": "state-layer",
+      "class": "ds-state",
+      "file": "css/components/states.css",
+      "kind": "utility",
+      "variants": [],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "selected",
+        "dragged",
+        "focus",
+        "disabled"
+      ],
+      "a11y": "focus-visible ring uses --border-focus, disabled suppresses overlay and pointer events, hover gated to fine pointers",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One translucent currentColor state overlay (8% hover, 12% pressed/selected, 16% dragged) on any surface; on a phone hover is gated off and pressed/selected feedback stays crisp."
+    },
+    {
+      "id": "kbd",
+      "class": "ds-kbd",
+      "file": "css/components/keys.css",
+      "kind": "display",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "native kbd element, no motion, decorative hints paired with visible controls",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Keycap for visible shortcuts with zero animation; on a phone every shortcut stays reachable from a button."
+    },
+    {
+      "id": "shortcuts",
+      "class": "ds-shortcuts",
+      "file": "css/components/keys.css",
+      "kind": "overlay",
+      "variants": [],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "a11y": "native dialog with aria-labelledby, opens on ?, Escape closes and returns focus, no animation",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Centred shortcut dialog on desktop triggered by ? or a button; on a phone it becomes a bottom sheet."
+    },
+    {
+      "id": "multi-select",
+      "class": "ds-select-list",
+      "file": "css/components/keys.css",
+      "kind": "input",
+      "variants": [
+        "selectbar",
+        "bulkbar"
+      ],
+      "states": [
+        "default",
+        "selected",
+        "focus",
+        "selecting"
+      ],
+      "a11y": "role=listbox aria-multiselectable=true, role=option aria-selected, Shift+click range, Ctrl+A, Escape, Delete, live count",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Multi-select list with inline bulk bar on wide containers; on a phone long press enters selection mode and the bulk bar docks at the bottom."
+    },
+    {
+      "id": "dialog",
+      "class": "ds-dialog",
+      "file": "css/components/dialog.css",
+      "kind": "overlay",
+      "variants": [
+        "drawer"
+      ],
+      "states": [
+        "closed",
+        "open"
+      ],
+      "a11y": "native dialog with showModal, labelled, Escape closes, focus returns",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Bottom sheet on a phone (top sheet if it holds a text field), centred dialog or right drawer from 600px."
+    },
+    {
+      "id": "menu",
+      "class": "ds-menu",
+      "file": "css/components/menu.css",
+      "kind": "overlay",
+      "variants": [
+        "danger",
+        "radio"
+      ],
+      "states": [
+        "closed",
+        "open",
+        "disabled"
+      ],
+      "a11y": "popover with role=menu, arrows, Home, End, Escape",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Action sheet on a phone, popover at the trigger from 600px."
+    },
+    {
+      "id": "tooltip",
+      "class": "ds-tooltip",
+      "file": "css/components/tooltip.css",
+      "kind": "overlay",
+      "variants": [],
+      "states": [
+        "hidden",
+        "shown"
+      ],
+      "a11y": "role=tooltip via aria-describedby, control keeps its own name",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Never shown on touch; a phone relies on visible labels."
+    },
+    {
+      "id": "palette",
+      "class": "ds-palette",
+      "file": "css/components/palette.css",
+      "kind": "overlay",
+      "variants": [],
+      "states": [
+        "closed",
+        "open",
+        "empty"
+      ],
+      "a11y": "combobox with listbox, / or Ctrl+K, arrows and Enter",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Full screen search on a phone, palette near the top from 600px."
+    },
+    {
+      "id": "avatar",
+      "class": "ds-avatar",
+      "file": "css/components/user-menu.css",
+      "kind": "action",
+      "variants": [],
+      "states": [
+        "default",
+        "focus"
+      ],
+      "a11y": "labelled button opening the account menu",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "The account menu is an action sheet on a phone and a popover on a desktop."
+    },
+    {
+      "id": "signin",
+      "class": "ds-signin",
+      "file": "css/components/signin.css",
+      "kind": "layout",
+      "variants": [],
+      "states": [
+        "default",
+        "invalid"
+      ],
+      "a11y": "native form with autocomplete username and current-password",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Full width on a phone, a narrow centred card on a desktop."
+    },
+    {
+      "id": "layout",
+      "class": "ds-page",
+      "file": "css/components/layout.css",
+      "kind": "layout",
+      "variants": [
+        "reading",
+        "wide"
+      ],
+      "states": [
+        "compact",
+        "expanded"
+      ],
+      "a11y": "no semantics of its own, use landmarks",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Width decides layout, pointer decides control size; one column on a phone"
+    },
+    {
+      "id": "progress-labelled",
+      "class": "ds-progress",
+      "file": "css/components/progress-labelled.css",
+      "kind": "feedback",
+      "variants": [
+        "indeterminate"
+      ],
+      "states": [
+        "determinate",
+        "indeterminate"
+      ],
+      "a11y": "progress element or role progressbar with a label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Say what is progressing; full width on a phone"
+    },
+    {
+      "id": "enter-list",
+      "class": "ds-enter-list",
+      "css": "css/components/enter-list.css",
+      "kind": "layout",
+      "states": [
+        "default"
+      ],
+      "a11y": "none",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "file": "css/components/enter-list.css",
+      "variants": [],
+      "rule": "Flat Log"
+    },
+    {
+      "id": "notice-actions",
+      "class": "ds-notice__actions",
+      "file": "css/components/notice.css",
+      "kind": "slot",
+      "variants": [],
+      "states": [
+        "hover (fine pointer)",
+        "focus-visible"
+      ],
+      "a11y": "Buttons keep their own names; the notice keeps role status or alert.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Trailing slot, up to two buttons, wraps on a phone."
+    },
+    {
+      "id": "dialog-top",
+      "class": "ds-dialog--top",
+      "file": "css/components/dialog.css",
+      "kind": "modifier",
+      "variants": [
+        "top-anchored"
+      ],
+      "states": [
+        "open",
+        "closed"
+      ],
+      "a11y": "Native dialog; focus and Escape as before.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Anchors to the top edge so the keyboard does not cover it. A dialog with a text field keeps this anchor through :has()."
+    },
+    {
+      "id": "nav-badge",
+      "class": "ds-nav__badge",
+      "file": "css/components/nav.css",
+      "kind": "part",
+      "variants": [
+        "count",
+        "dot (ds-nav__badge--dot)"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "Give the count to the item name (aria-label on the item), the badge itself is visual.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Sits on the top-right of the nav icon. Count uses the accent; the dot has no text."
+    },
+    {
+      "id": "signin-divider",
+      "class": "ds-signin__divider",
+      "file": "css/components/signin.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "Text label between two hairlines, read as a separator.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Hairlines are 1px fills, not borders, so the closed-box rule holds."
+    },
+    {
+      "id": "signin-oauth",
+      "class": "ds-signin__oauth",
+      "file": "css/components/signin.css",
+      "kind": "slot",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "Each provider is a real button with its name.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Stacked full-width buttons at touch size."
+    },
+    {
+      "id": "values",
+      "class": "",
+      "file": "css/components/values.css",
+      "kind": "layout",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "none",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Flat Log"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "sheet-drag",
+      "js": "js/sheet-drag.js",
+      "css": "css/recipes/sheet-drag.css",
+      "demo": "docs/recipes/sheet-drag.js"
+    },
+    {
+      "id": "swipe",
+      "js": "js/swipe.js",
+      "css": "css/recipes/swipe.css",
+      "demo": "docs/recipes/swipe.js"
+    },
+    {
+      "id": "toggle",
+      "js": "js/toggle.js",
+      "css": "css/recipes/toggle.css",
+      "demo": "docs/recipes/toggle.js"
+    },
+    {
+      "id": "tab-indicator",
+      "js": "js/tab-indicator.js",
+      "css": "css/recipes/tab-indicator.css",
+      "demo": "docs/recipes/tab-indicator.js"
+    },
+    {
+      "id": "long-press",
+      "js": "js/long-press.js",
+      "css": "css/recipes/long-press.css",
+      "demo": "docs/recipes/long-press.js"
+    },
+    {
+      "id": "hold-confirm",
+      "js": "js/hold-confirm.js",
+      "css": "css/recipes/hold-confirm.css",
+      "demo": "docs/recipes/hold-confirm.js"
+    },
+    {
+      "id": "pull-refresh",
+      "js": "js/pull-refresh.js",
+      "css": "css/recipes/pull-refresh.css",
+      "demo": "docs/recipes/pull-refresh.js"
+    },
+    {
+      "id": "reorder",
+      "js": "js/reorder.js",
+      "css": "css/recipes/reorder.css",
+      "demo": "docs/recipes/reorder.js"
+    },
+    {
+      "id": "popover",
+      "js": "js/popover.js",
+      "css": "css/recipes/popover.css",
+      "demo": "docs/recipes/popover.js"
+    },
+    {
+      "id": "scroll-header",
+      "js": "js/scroll-header.js",
+      "css": "css/recipes/scroll-header.css",
+      "demo": "docs/recipes/scroll-header.js"
+    },
+    {
+      "id": "view-morph",
+      "js": "js/view-morph.js",
+      "css": "css/recipes/view-morph.css",
+      "demo": "docs/recipes/view-morph.js"
+    },
+    {
+      "id": "button-progress",
+      "js": "js/button-progress.js",
+      "css": "css/recipes/button-progress.css",
+      "demo": "docs/recipes/button-progress.js"
+    },
+    {
+      "id": "origin-menu",
+      "js": "js/origin-menu.js",
+      "css": "css/recipes/origin-menu.css",
+      "demo": "docs/recipes/origin-menu.js"
+    },
+    {
+      "id": "search-expand",
+      "js": "js/search-expand.js",
+      "css": "css/recipes/search-expand.css",
+      "demo": "docs/recipes/search-expand.js"
+    },
+    {
+      "id": "liquid-fill",
+      "js": "js/liquid-fill.js",
+      "css": "css/recipes/liquid-fill.css",
+      "demo": "docs/recipes/liquid-fill.js"
+    },
+    {
+      "id": "wheel-dial",
+      "js": "js/wheel-dial.js",
+      "css": "css/recipes/wheel-dial.css",
+      "demo": "docs/recipes/wheel-dial.js"
+    }
+  ]
 }

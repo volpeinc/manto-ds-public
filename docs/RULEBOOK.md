@@ -136,3 +136,11 @@ Checked on the rendered page by `scripts/geometry-check.mjs` (every recipe, kit 
 8. **No scrollbars are drawn.** Content still scrolls; no box inside a page gets its own vertical scroll.
 
 A deliberate exception carries `data-geo-allow="reason"`.
+
+## No inline style (D-033)
+
+Markup carries no `style` attribute. A fill level is `data-v="0..100"`. A value only script knows (a drag offset, a keyboard inset, confetti) goes through `MANTO.place(el, {x, y, scale, rotate})` or `MANTO.level(el, n)` in `js/place.js`. Apps enforce it with `app-check --no-inline`; JSX files are included.
+
+## Text size (D-033)
+
+`data-scale="small|default|large"` on the root multiplies the type ramp. Apps never override `--text-*`.

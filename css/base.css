@@ -2,6 +2,16 @@
 /* Geometry (DESIGN.md): a control is outlined more strongly than the panel holding it. */
 :root { --line-control: color-mix(in srgb, var(--tp) 22%, transparent); --size-ctl-lg: var(--size-control-lg); }
 @media (pointer: fine) { :root { --size-ctl-lg: var(--size-control); } }
+/* Elevation: one ladder, tinted by the theme so a light page is not smudged. */
+:root { --lift-tint: 24%; }
+:root[data-theme="flexoki-light"] { --lift-tint: 8%; }
+:root {
+  --elev-1: 0 var(--space-4) var(--space-12) color-mix(in oklab, black var(--lift-tint), transparent);
+  --elev-2: 0 var(--space-8) var(--space-24) color-mix(in oklab, black var(--lift-tint), transparent);
+  --elev-3: 0 var(--space-16) var(--space-48) color-mix(in oklab, black var(--lift-tint), transparent);
+}
+/* A three-digit number steps down so it never touches the ring around it. */
+.ds-ring-wrap > .ds-num.is-long { font-size: var(--text-title); }
 /* Scrollbars are never drawn; content still scrolls. */
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }

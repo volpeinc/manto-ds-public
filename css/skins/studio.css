@@ -8,7 +8,7 @@
 :root:not([data-style="terminal"]) body { font-stretch: 100%; }
 :root:not([data-style="terminal"]) .ds-card--today { border-color: var(--pop); }
 :root:not([data-style="terminal"]) .ds-metric--hero { border-color: var(--pop); }
-:root:not([data-style="terminal"]) .ds-btn:not(.ds-btn--primary, .ds-btn--ghost, .ds-btn--danger) { background: var(--studio-sc-highest); }
+:root:not([data-style="terminal"]) .ds-btn:not(.ds-btn--primary, .ds-btn--ghost, .ds-btn--danger, .ds-btn--warn, .ds-btn--bare) { background: var(--studio-sc-highest); }
 :root:not([data-style="terminal"]) .ds-btn--primary { background: var(--pop); }
 :root:not([data-style="terminal"]) .ds-btn:disabled { background: var(--s1); }
 :root:not([data-style="terminal"]) .ds-chip { border-color: var(--studio-outline-variant); border-radius: var(--r-sm); }
@@ -38,3 +38,17 @@
 :root:not([data-style="terminal"]) .ds-ring { padding: 0; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke)), black calc(100% - var(--stroke) + 1px)); mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke)), black calc(100% - var(--stroke) + 1px)); }
 /* Studio keeps dashed outlines on "nothing here yet" surfaces */
 :root:not([data-style="terminal"]) :is(.ds-card--dashed, .ds-metric.is-empty, .ds-metric:disabled) { border-color: var(--studio-outline-variant); }
+
+/* Press softens the corner one step, inside the same family. */
+:root:not([data-style="terminal"]) .ds-btn:active:not(:disabled), :root:not([data-style="terminal"]) .ds-btn.is-pressed { border-radius: var(--r-lg); }
+/* The chosen segment carries a drawn check, so it does not rely on colour. */
+:root:not([data-style="terminal"]) .ds-seg__opt.is-on::before { content: ""; display: inline-block; width: var(--space-8); height: var(--space-4); margin-inline-end: var(--space-8); vertical-align: middle; background: currentColor; clip-path: polygon(0 40%, 14% 10%, 38% 55%, 86% 0, 100% 30%, 38% 100%); }
+/* Snackbar on the inverse surface: it reads above any page. */
+:root:not([data-style="terminal"]) .ds-toast { background: var(--tp); color: var(--bg); border-color: var(--tp); }
+:root:not([data-style="terminal"]) .ds-toast .ds-btn { background: transparent; color: var(--bg); border-color: var(--bg); }
+/* Card states are tinted, never only outlined. */
+:root:not([data-style="terminal"]) .ds-card--today { background: color-mix(in oklab, var(--s1), var(--pop) 12%); }
+:root:not([data-style="terminal"]) .ds-card--resume { background: color-mix(in oklab, var(--s1), var(--ac) 14%); border-color: var(--ac); }
+/* Opt-in filled field: a full border, a raised fill. */
+:root:not([data-style="terminal"]) .ds-input--filled { background: var(--s2); }
+.ds-only-terminal { display: none; }

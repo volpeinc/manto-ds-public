@@ -18,3 +18,7 @@
 /* A scrolling control that fades: the control keeps its border, an inner .ds-fade-x scrolls. */
 .ds-seg--scroll:has(> .ds-fade-x) { overflow: hidden; }
 .ds-seg--scroll > .ds-fade-x { display: flex; flex: 1; scroll-snap-type: x proximity; }
+/* Sub-tabs: a second level under a --seg or tabs. As wide as its options, no track; the current one is filled and outlined. */
+.ds-seg--sub { align-self: flex-start; width: fit-content; max-width: 100%; gap: var(--space-inline); padding: 0; background: transparent; border-color: transparent; }
+.ds-seg--sub .ds-seg__opt { flex: none; }
+.ds-seg--sub .ds-seg__opt.is-on { box-shadow: inset 0 0 0 var(--border-hairline) var(--line); }

@@ -39,4 +39,9 @@
 /* Phone only, drawn by the shell: primary action under the thumb, places in a bottom bar. */
 .ds-shell__thumb { flex: none; padding: var(--space-12) var(--space-16); }
 .ds-shell__nav { flex: none; }
-@media (min-width: 600px) { .ds-shell__thumb, .ds-shell__nav { display: none; } }
+@media (min-width: 600px) { .ds-shell__thumb, .ds-shell__nav:not(.ds-shell__nav--always) { display: none; } }
+.ds-appbar__nav[hidden] { display: none; }
+/* Screen-title mode: two lines at most, then an ellipsis. */
+.ds-appbar__title { flex: 0 1 auto; min-width: 0; display: flex; align-items: center; min-height: var(--size-ctl); margin: 0; padding: 0; background: none; border: var(--border-hairline) solid transparent; color: inherit; text-align: left; font: var(--weight-title) var(--text-body)/1.2 var(--font-ui); white-space: normal; }
+button.ds-appbar__title { padding: 0 var(--space-12); border-color: var(--line-control); border-radius: var(--r-sm); cursor: pointer; }
+.ds-appbar__title-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

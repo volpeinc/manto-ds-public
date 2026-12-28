@@ -1,7 +1,127 @@
-/* stepper.css: plus and minus number entry. Wheels live in the wheel-dial recipe. */
-.ds-stepper { display: inline-flex; align-items: center; gap: var(--space-4); }
-.ds-stepper__btn { width: var(--size-stepper); height: var(--size-stepper); display: grid; place-items: center; background: var(--s2); border: var(--border-hairline) solid var(--line); border-radius: var(--r);
-  font-size: var(--text-headline); transition: transform var(--dur-press) var(--ease-ui); }
-.ds-stepper__btn:active, .ds-stepper__btn.is-pressed { transform: scale(var(--press-scale)); }
-.ds-stepper__btn:disabled { color: var(--tm); transform: none; }
-.ds-stepper__val { min-width: var(--size-stepper-val); text-align: center; font-size: var(--text-display); }
+/* stepper.css: plus and minus number entry, inline value edit, and wheel-row layout.
+   Wheels live in the wheel-dial recipe. Tokens only. Borders on all four sides or none. */
+.ds-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-control);
+}
+
+.ds-stepper--wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-related);
+  width: 100%;
+  min-width: 0;
+}
+
+.ds-stepper__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-control);
+}
+
+.ds-stepper__btn {
+  min-width: var(--size-ctl);
+  min-height: var(--size-ctl);
+  width: var(--size-stepper);
+  height: var(--size-stepper);
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--s2);
+  color: var(--tp);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: var(--text-headline);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-ui), border-color var(--dur-fast) var(--ease-ui);
+}
+
+.ds-stepper__btn:active:not(:disabled),
+.ds-stepper__btn.is-pressed {
+  transform: scale(var(--press-scale));
+}
+
+.ds-stepper__btn:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-inline);
+}
+
+.ds-stepper__btn:disabled {
+  color: var(--tm);
+  opacity: var(--opacity-disabled);
+  transform: none;
+  cursor: default;
+}
+
+.ds-stepper__val {
+  min-width: var(--size-stepper-val);
+  min-height: var(--size-ctl);
+  padding: 0 var(--space-control);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-display);
+  font-weight: var(--weight-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--tp);
+  background: transparent;
+  border: var(--border-hairline) solid transparent;
+  border-radius: var(--r-sm);
+}
+
+.ds-stepper__val--edit {
+  background: var(--s1);
+  border-color: var(--line);
+  cursor: text;
+}
+
+.ds-stepper__val--edit:focus-visible {
+  outline: var(--border-focus) solid var(--ac);
+  outline-offset: var(--space-inline);
+}
+
+.ds-stepper__unit {
+  font-size: var(--text-small);
+  font-weight: var(--weight-regular);
+  color: var(--ts);
+}
+
+.ds-stepper__input {
+  width: calc(var(--size-stepper-val) + var(--space-region));
+  min-height: var(--size-ctl);
+  padding: 0 var(--space-control);
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-display);
+  font-weight: var(--weight-title);
+  font-variant-numeric: tabular-nums;
+  color: var(--tp);
+  background: var(--bg);
+  border: var(--border-strong) solid var(--ac);
+  border-radius: var(--r-sm);
+  outline: none;
+}
+
+.ds-stepper__wheel {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ds-stepper__btn:hover:not(:disabled),
+  .ds-stepper__val--edit:hover {
+    border-color: var(--ac);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-stepper__btn {
+    transition: none;
+  }
+}

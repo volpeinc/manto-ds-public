@@ -8,6 +8,7 @@
 .ds-table th, .ds-table td { padding: var(--space-related) var(--space-group); text-align: left; vertical-align: middle; min-width: 0; }
 .ds-table tbody tr:nth-child(even) > * { background: var(--s1); }
 .ds-table thead th { position: sticky; top: 0; z-index: var(--z-base); background: var(--s2); color: var(--ts); font: var(--weight-label) var(--text-label)/1.2 var(--font-ui); letter-spacing: var(--tracking-label); white-space: nowrap; }
+.ds-table thead th { padding-block: var(--space-4); }
 .ds-table--dense th, .ds-table--dense td { padding: var(--space-control) var(--space-related); }
 
 /* Column types. Numbers right, with their header; unit after the value; codes in the numeric face. */
@@ -17,7 +18,7 @@
 .ds-table .ds-table__code { font-family: var(--font-num); font-size: var(--text-small); white-space: nowrap; }
 .ds-table .ds-table__status { white-space: nowrap; }
 .ds-table .ds-table__actions { text-align: right; white-space: nowrap; }
-.ds-table .ds-table__select { width: var(--size-hit); padding-inline: 0; text-align: center; }
+.ds-table .ds-table__select { width: var(--size-hit); padding-inline: var(--space-16) 0; text-align: center; }
 .ds-table .ds-table__select input { width: var(--size-icon-sm); height: var(--size-icon-sm); margin: 0; accent-color: var(--pop); cursor: pointer; vertical-align: middle; }
 @media (pointer: coarse) { .ds-table .ds-table__select input { width: var(--size-icon); height: var(--size-icon); } }
 
@@ -103,3 +104,9 @@ button.ds-listrow { width: 100%; color: inherit; border: 0; font: inherit; text-
 .ds-spark { display: block; width: 100%; height: var(--size-spark); overflow: visible; color: var(--ds-series, var(--ac)); }
 .ds-spark__line { fill: none; stroke: currentColor; stroke-width: var(--border-strong); stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .ds-spark__dot { fill: currentColor; }
+
+/* Danger row: the words and the glyph carry the tone, the row stays a row. */
+.ds-listrow--danger .ds-listrow__lead, .ds-listrow--danger .ds-listrow__title { color: var(--err); }
+/* Group header inside a list: icon in the lead slot, name in the label role. Not interactive. */
+.ds-listrow.ds-listrow--header { min-height: var(--size-ctl); background: var(--s2); color: var(--ts); }
+.ds-listrow--header .ds-listrow__title { font: var(--weight-label) var(--text-label)/var(--leading-snug) var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; }

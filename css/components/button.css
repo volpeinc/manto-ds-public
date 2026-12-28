@@ -23,7 +23,21 @@
 .ds-btn--block { width: 100%; }
 .ds-btn--icon { width: var(--size-ctl); padding: 0; }
 
+/* Label clamp: one line, or two balanced ones. Two lines fit inside the control height, so the button never grows. */
+.ds-btn__label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-width: 0; line-height: 1.15; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* Warn: resume and other amber actions. Alone or on top of --primary. */
+.ds-btn--warn:not(:disabled, [aria-disabled="true"]) { background: var(--edit); color: var(--bg); border-color: var(--edit); }
+.ds-btn--warn:active, .ds-btn--warn.is-pressed { filter: brightness(1.1); }
+
+/* Bare: an icon with no box until it is touched. Keeps the control size; pair with --icon and an aria-label. */
+.ds-btn--bare { background: transparent; border-color: transparent; }
+.ds-btn--bare:active, .ds-btn--bare.is-pressed { background: var(--s2); }
+.ds-btn--bare:disabled, .ds-btn--bare[aria-disabled="true"] { background: transparent; border-color: transparent; }
+
 @media (hover: hover) and (pointer: fine) {
   .ds-btn:not(:disabled):hover { border-color: var(--ac); }
   .ds-btn--primary:not(:disabled):hover { filter: brightness(1.08); }
+  .ds-btn--warn:not(:disabled):hover { border-color: var(--edit); filter: brightness(1.08); }
+  .ds-btn--bare:not(:disabled):hover { background: var(--s2); border-color: transparent; }
 }
