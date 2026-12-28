@@ -139,17 +139,16 @@ Files: [`js/popover.js`](../js/popover.js), [`css/recipes/popover.css`](../css/r
 
 ## Scroll header
 
-**The title scrolls away like content, then a slim bar drops in to say where you are.**
+**The title stays where it is; the bar arrives behind it only when there is something underneath.**
 
 Scroll the list inside the frame.
 
 ```text
-scroll-header: the title is ordinary content and scrolls away; then a slim bar drops in with its name.
-MANTO.scrollHeader(bar, { large, scroller }):
-  bar       the slim bar, first child of the scroller (sticky).
-  large     the title in the content flow.
+scroll-header: the title keeps its size and place; once the content scrolls, a bar slides in behind it.
+MANTO.scrollHeader(header, { scroller }):
+  header    the title, first child of the scroller (sticky).
   scroller  window (default) or the scrolling element.
-Emits ds:collapse { collapsed }. Motion is one CSS transition on the bar.
+Emits ds:scrolled { scrolled }. Motion is one CSS transition on the bar.
 ```
 
 Files: [`js/scroll-header.js`](../js/scroll-header.js), [`css/recipes/scroll-header.css`](../css/recipes/scroll-header.css), [demo](../docs/recipes/scroll-header.js).

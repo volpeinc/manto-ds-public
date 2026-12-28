@@ -1,28 +1,24 @@
-// scroll-header: the title is ordinary content and scrolls away; then a slim bar drops in with its name.
-// MANTO.scrollHeader(bar, { large, scroller }):
-//   bar       the slim bar, first child of the scroller (sticky).
-//   large     the title in the content flow.
+// scroll-header: the title keeps its size and place; once the content scrolls, a bar slides in behind it.
+// MANTO.scrollHeader(header, { scroller }):
+//   header    the title, first child of the scroller (sticky).
 //   scroller  window (default) or the scrolling element.
-// Emits ds:collapse { collapsed }. Motion is one CSS transition on the bar.
+// Emits ds:scrolled { scrolled }. Motion is one CSS transition on the bar.
 (() => {
   const MANTO = (window.MANTO = window.MANTO || {});
-  MANTO.scrollHeader = (bar, { large, scroller = window } = {}) => {
-    if (!large) throw new Error('MANTO.scrollHeader: no large title found');
-    let collapsed = false;
+  MANTO.scrollHeader = (header, { scroller = window } = {}) => {
+    let scrolled = false;
     const render = () => {
-      const y = scroller === window ? window.scrollY : scroller.scrollTop;
-      const now = y >= large.offsetTop + large.offsetHeight - bar.offsetHeight;
-      bar.setAttribute('aria-hidden', String(!now));
-      if (now === collapsed) return;
-      collapsed = now;
-      bar.classList.toggle('is-collapsed', now);
-      MANTO.emit(bar, 'collapse', { collapsed: now });
+      const now = (scroller === window ? window.scrollY : scroller.scrollTop) > 0;
+      if (now === scrolled) return;
+      scrolled = now;
+      header.classList.toggle('is-scrolled', now);
+      MANTO.emit(header, 'scrolled', { scrolled: now });
     };
     scroller.addEventListener('scroll', render, { passive: true });
     render();
     return {
       refresh: render,
-      destroy() { scroller.removeEventListener('scroll', render); bar.classList.remove('is-collapsed'); bar.removeAttribute('aria-hidden'); },
+      destroy() { scroller.removeEventListener('scroll', render); header.classList.remove('is-scrolled'); },
     };
   };
 })();
