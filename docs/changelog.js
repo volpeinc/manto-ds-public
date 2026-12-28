@@ -1,6 +1,9 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.7.1', date: '2026-12-28', items: [
+      { type: 'fixed', text: 'The tab pill and the busy button bar no longer keep fully round ends.' },
+    ] },
     { version: '0.7.0', date: '2026-12-28', items: [
       { type: 'breaking', text: 'The rounded style is now called studio. data-style="material" still shows it; rename it in apps, and rename any --m3-* variable to --studio-*.' },
     ] },

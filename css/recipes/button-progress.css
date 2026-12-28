@@ -4,7 +4,7 @@
 .ds-bprog__face { position: absolute; inset: 0; overflow: hidden; background: var(--pop); clip-path: inset(0 round var(--r)); transition: clip-path var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); }
 .ds-bprog__fill { position: absolute; inset: 0; background: var(--pop); transform: scaleX(0); transform-origin: left; }
 .ds-bprog__label { position: relative; z-index: var(--z-raised); transition: opacity var(--dur-fast) var(--ease-out) var(--dur-tick); }
-.ds-bprog.is-busy > .ds-bprog__face { background: var(--s3); clip-path: inset(calc(50% - var(--size-bar-thick) / 2) 0 round var(--r-full)); transition-duration: var(--dur-enter); }
+.ds-bprog.is-busy > .ds-bprog__face { background: var(--s3); clip-path: inset(calc(50% - var(--size-bar-thick) / 2) 0 round var(--r-xs)); transition-duration: var(--dur-enter); }
 .ds-bprog.is-busy .ds-bprog__fill { transition: transform var(--dur-step) var(--ease-out); }
 .ds-bprog.is-busy > .ds-bprog__label { opacity: 0; transition: opacity var(--dur-tick) var(--ease-out); }
 .ds-bprog.is-done > .ds-bprog__face { background: var(--ok); }

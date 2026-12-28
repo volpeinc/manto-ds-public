@@ -23,7 +23,7 @@
     const render = () => {
       const w = el.scrollWidth, l = Math.min(left, right), r = Math.max(left, right);
       pill.style.setProperty('--ds-pill-w', `${w}px`);
-      pill.style.clipPath = `inset(0 ${Math.max(0, w - r)}px 0 ${Math.max(0, l)}px round var(--r-full))`;
+      pill.style.clipPath = `inset(0 ${Math.max(0, w - r)}px 0 ${Math.max(0, l)}px round var(--r-sm))`;
     };
 
     const windowOf = (tab) => ({ l: tab.offsetLeft, r: tab.offsetLeft + tab.offsetWidth });
