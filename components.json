@@ -315,6 +315,43 @@
     "material"
    ],
    "rule": "D-002: always '<element> by VOLPE'"
+  },
+  {
+   "id": "app-header",
+   "class": "ds-appbar",
+   "file": "css/components/app-header.css",
+   "kind": "navigation",
+   "variants": [],
+   "states": [
+    "default",
+    "current",
+    "hover",
+    "focus"
+   ],
+   "a11y": "header landmark, nav with aria-label, aria-current on the open place",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "One Frame: every app opens with the same row"
+  },
+  {
+   "id": "app-footer",
+   "class": "ds-appfoot",
+   "file": "css/components/app-footer.css",
+   "kind": "navigation",
+   "variants": [],
+   "states": [
+    "default",
+    "hover",
+    "focus"
+   ],
+   "a11y": "footer landmark, links in a nav with aria-label, 44px targets",
+   "skins": [
+    "terminal",
+    "material"
+   ],
+   "rule": "One Frame: every app closes with the same block"
   }
  ],
  "recipes": [

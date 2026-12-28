@@ -7,7 +7,7 @@ MANTO (MAN-toh, "coat") is the design system of the VOLPE studio: a recipe for p
 ## Documentation
 
 - [Getting started](docs/GETTING-STARTED.md)
-- [Components](docs/COMPONENTS.md) (15)
+- [Components](docs/COMPONENTS.md) (17)
 - [Interactions](docs/INTERACTIONS.md) (16)
 - [Rulebook](docs/RULEBOOK.md): colour, type, layout, surfaces, motion, craft
 

@@ -33,6 +33,9 @@ section.doc > h2 { font: var(--weight-display) var(--text-display)/1.05 var(--fo
 .rx { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
 .rx__stage { position: relative; overflow: hidden; height: 360px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-8); }
 #rx-popover .rx__stage, #rx-origin-menu .rx__stage, #rx-view-morph .rx__stage { justify-content: flex-start; }
+.frame-demo { border: var(--border-hairline) solid var(--line); background: var(--bg); margin-bottom: var(--space-16); overflow: hidden; }
+.frame-demo--phone { max-width: 360px; }
+.frame-demo__body { padding: var(--space-24) var(--space-16); color: var(--ts); }
 section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-width: 70ch; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-24); align-items: start; }
 .why { border-left: 2px solid var(--ac); padding: var(--space-4) 0 var(--space-4) var(--space-12); font-size: var(--text-small); color: var(--ts); }
@@ -118,7 +121,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
       <span id="themes"></span>
     </div>
     <nav class="toc" aria-label="Sections">
-      <a href="#system">System</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#elev">Elevation</a><a href="#motion">Motion</a><a href="#craft">Craft</a><a href="#interactions">Interactions</a><a href="#components">Components</a><a href="#brand">Brand</a><a href="#decisions">Decisions</a><a href="#logo">Logo</a><a href="#icons">Iconography</a><a href="#screens">Screens</a><a href="#audit">Contrast audit</a>
+      <a href="#system">System</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space</a><a href="#elev">Elevation</a><a href="#motion">Motion</a><a href="#craft">Craft</a><a href="#interactions">Interactions</a><a href="#frame">Frame</a><a href="#components">Components</a><a href="#brand">Brand</a><a href="#decisions">Decisions</a><a href="#logo">Logo</a><a href="#icons">Iconography</a><a href="#screens">Screens</a><a href="#audit">Contrast audit</a>
     </nav>
   </div>
 </header>
@@ -245,6 +248,15 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <h2>Interactions</h2>
   <p class="lead">Touch and drag recipes (D-014): one CSS file, one classic script, one live demo each. While the finger is down the UI is the finger, on release physics finishes. Every gesture has a key or button equivalent. Haptics: tap, select, hold, success, warn.</p>
   <div class="rx-grid" id="recipes"></div>
+</section>
+
+<section class="doc" id="frame">
+  <h2>App frame</h2>
+  <p class="lead">One header row and one footer for every VOLPE app (D-027). Same markup on desktop and phone: each adapts to its own width. Switch skin and theme above.</p>
+  <div class="sub">Desktop</div>
+  <div class="frame-demo" id="frame-wide"></div>
+  <div class="sub">Phone width</div>
+  <div class="frame-demo frame-demo--phone" id="frame-phone"></div>
 </section>
 
 <section class="doc" id="components">
@@ -446,6 +458,7 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
   <tr><td>D-024</td><td>No blanket hover outline, each component keeps its own hover style; wheels mark the value by weight</td><td>Every control, wheel dial</td></tr>
   <tr><td>D-025</td><td>Scroll header keeps size and place, a bar slides in behind it</td><td>Interactions, scroll header</td></tr>
   <tr><td>D-026</td><td>Audit fixes: reduced motion keeps state, hold times are fixed, controls are not selectable</td><td>Interactions, starter app</td></tr>
+  <tr><td>D-027</td><td>One app header and footer for every app</td><td>Frame section, starter app</td></tr>
   </tbody></table>
 </section>
 
@@ -762,6 +775,16 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
 (function(){
   const $=id=>document.getElementById(id);
   $('brand-top').innerHTML=VOLPE.byline('MANTO',{ds:true});
+  const icon=(d)=>'<svg class="ds-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">'+d+'</svg>';
+  const frame=(app,tails)=>'<header class="ds-appbar"><div class="ds-appbar__row"><span class="ds-appbar__brand">'+VOLPE.byline(app,{ds:true})+'</span>'
+    +'<nav class="ds-appbar__nav" aria-label="Main">'+['Today','Plans','History','Stats'].map((n,i)=>'<a class="ds-appbar__link" href="#frame"'+(i?'':' aria-current="page"')+'>'+n+'</a>').join('')+'</nav>'
+    +'<div class="ds-appbar__actions"><button class="ds-btn ds-btn--icon" aria-label="Search">'+icon('<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/>')+'</button><button class="ds-btn ds-btn--icon" aria-label="Settings">'+icon('<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>')+'</button></div></div></header>'
+    +'<div class="frame-demo__body ds-body">App content</div>'
+    +'<footer class="ds-appfoot"><div class="ds-appfoot__row"><div class="ds-appfoot__brand">'+VOLPE.byline(app,{ds:true})+'<span>Verified, Opinionated, Local-first, Private, Ethical.</span></div>'
+    +'<nav class="ds-appfoot__links" aria-label="About">'+['About','Changelog','Privacy','Feedback'].map(n=>'<a class="ds-appfoot__link" href="#frame">'+n+'</a>').join('')+'</nav>'
+    +'<div class="ds-appfoot__meta"><span>v0.2.0</span>'+VOLPE.tails(tails,'ds-volpe')+'</div></div></footer>';
+  $('frame-wide').innerHTML=frame('GRAVVA',5);
+  $('frame-phone').innerHTML=frame('SERIGRAPH',2);
   $('b-word').innerHTML=VOLPE.wordmark('ds-volpe')+'<p>'+VOLPE.wordmark('ds-volpe','md')+'</p><p>'+VOLPE.wordmark('ds-volpe','sm')+'</p>';
   $('b-mono').innerHTML=VOLPE.monogram('ds-volpe')+' '+VOLPE.monogram('ds-volpe','md')+' '+VOLPE.monogram('ds-volpe','sm');
   $('b-tails').innerHTML=[1,3,5,9].map(n=>VOLPE.tails(n,'ds-volpe')).join('&nbsp;&nbsp;');

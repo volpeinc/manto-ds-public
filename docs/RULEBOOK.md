@@ -51,6 +51,7 @@ Each rule has a name so a review can cite it ("breaks Flat Log").
 - Scale: label 11, small 12, body 13, title 15, headline 19, display 26, hero 32; read 16 and lead 18 for long text. Prose measure is `--layout-measure` (65ch), leading `--leading-read`.
 
 ### Layout and interaction
+- **One Frame (D-027).** Every app opens with `ds-appbar` (lockup, places, actions) and closes with `ds-appfoot` (lockup and promise, links, version and tails). Below 600px the header drops its places and the bottom nav carries them; the footer then lives on the About view, not under every screen.
 - **Thumb Zone.** Primary actions live in the lower half. One primary per screen.
 - **No Keyboard In Sheets.** Sheets and modals hold no number or text inputs; use wheels, steppers, long-press. Names and notes use the top-anchored modal, fields in the top half, Enter saves.
 - **Scroll, Never Shrink.** A segmented bar with more than four options scrolls horizontally.

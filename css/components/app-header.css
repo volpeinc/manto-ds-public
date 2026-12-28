@@ -1,0 +1,14 @@
+/* app-header: the one top row of every VOLPE app (D-027). Lockup, places, actions, in that order.
+   It adapts to its own width: places show from medium up, below that the bottom nav carries them. */
+.ds-appbar { container-type: inline-size; flex: none; background: var(--s1); border-bottom: var(--border-hairline) solid var(--line); color: var(--tp); padding-top: env(safe-area-inset-top); }
+.ds-appbar__row { display: flex; align-items: center; gap: var(--space-24); min-height: var(--size-row); max-width: var(--layout-expanded); margin: 0 auto; padding: 0 var(--space-16); }
+.ds-appbar__brand { flex: none; white-space: nowrap; }
+.ds-appbar__brand .ds-byline { font-size: var(--text-headline); }
+.ds-appbar__nav { display: none; align-self: stretch; gap: var(--space-4); min-width: 0; }
+.ds-appbar__link { position: relative; display: inline-flex; align-items: center; min-width: var(--size-hit); padding: 0 var(--space-12); color: var(--ts); font: var(--weight-title) var(--text-body)/1 var(--font-ui); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.ds-appbar__link::after { content: ""; position: absolute; left: var(--space-12); right: var(--space-12); bottom: calc(var(--border-hairline) * -1); height: var(--border-focus); background: var(--ac); opacity: 0; }
+.ds-appbar__link[aria-current="page"] { color: var(--tp); }
+.ds-appbar__link[aria-current="page"]::after { opacity: 1; }
+.ds-appbar__actions { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; }
+@media (hover: hover) and (pointer: fine) { .ds-appbar__link:hover { color: var(--tp); } }
+@container (min-width: 600px) { .ds-appbar__nav { display: flex; } }

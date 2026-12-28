@@ -1,0 +1,16 @@
+/* app-footer: the one closing block of every VOLPE app (D-027). Lockup and promise, links, version and tails.
+   The dot-matrix rule on top is the studio's signature. One column when narrow, three from medium up. */
+.ds-appfoot { container-type: inline-size; flex: none; background: var(--s1); color: var(--ts); padding-bottom: env(safe-area-inset-bottom); }
+.ds-appfoot::before { content: ""; display: block; height: var(--space-4); background: radial-gradient(circle, var(--tm) 40%, transparent 45%) 0 0 / var(--space-8) var(--space-4); opacity: var(--opacity-disabled); }
+.ds-appfoot__row { display: grid; gap: var(--space-20); max-width: var(--layout-expanded); margin: 0 auto; padding: var(--space-20) var(--space-16); font: var(--weight-regular) var(--text-small)/var(--leading-normal) var(--font-ui); }
+.ds-appfoot__brand, .ds-appfoot__meta { display: grid; gap: var(--space-8); align-content: start; }
+.ds-appfoot__brand .ds-byline { font-size: var(--text-headline); }
+.ds-appfoot__links { display: flex; flex-wrap: wrap; column-gap: var(--space-16); align-content: start; }
+.ds-appfoot__link { display: inline-flex; align-items: center; min-height: var(--size-hit); color: var(--ts); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.ds-appfoot__meta { font-variant-numeric: tabular-nums; }
+.ds-appfoot__meta .ds-volpe { height: var(--size-icon); }
+@media (hover: hover) and (pointer: fine) { .ds-appfoot__link:hover { color: var(--tp); text-decoration: underline; } }
+@container (min-width: 600px) {
+  .ds-appfoot__row { grid-template-columns: 2fr 2fr 1fr; align-items: start; }
+  .ds-appfoot__meta { justify-items: end; text-align: right; }
+}
