@@ -1,0 +1,16 @@
+/* ladder.css: a progression as rising bars. data-h="1..10" is the height of a rung, .is-on today's,
+   .is-last carries a dot for last time. Each rung is a button. */
+.ds-ladder { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: var(--space-inline); }
+.ds-ladder__rung { position: relative; display: flex; align-items: flex-end; height: var(--size-tile); min-width: 0; padding: 0; background: transparent; border: 0; cursor: pointer; }
+.ds-ladder__rung::before { content: ""; width: 100%; height: 20%; background: var(--s3); box-shadow: inset 0 0 0 var(--border-hairline) var(--line); border-radius: var(--r-xs, var(--r-sm)); }
+.ds-ladder__rung[data-h="2"]::before { height: 30%; }
+.ds-ladder__rung[data-h="3"]::before { height: 40%; }
+.ds-ladder__rung[data-h="4"]::before { height: 50%; }
+.ds-ladder__rung[data-h="5"]::before { height: 60%; }
+.ds-ladder__rung[data-h="6"]::before { height: 70%; }
+.ds-ladder__rung[data-h="7"]::before { height: 80%; }
+.ds-ladder__rung[data-h="8"]::before { height: 90%; }
+.ds-ladder__rung[data-h="9"]::before, .ds-ladder__rung[data-h="10"]::before { height: 100%; }
+.ds-ladder__rung.is-on::before { background: var(--ac); }
+.ds-ladder__rung.is-last::after { content: ""; position: absolute; top: 0; left: calc(50% - var(--size-pip) / 2); width: var(--size-pip); height: var(--size-pip); border-radius: var(--r-pip, 0); background: var(--tp); }
+.ds-ladder__rung:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: 0; }

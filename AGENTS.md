@@ -27,7 +27,7 @@ Read this before touching an app that uses MANTO, or the kit itself. When code a
 - `window.alert` or `window.confirm`; use the dialog.
 - A card inside a card, a side stripe, sideways scroll.
 - Hover as the only way to reach something.
-- Editing a vendored copy of the kit, or a generated file (`tokens/tokens.css`, `fonts/`, `brand/`, `apps/gravva/icons/`).
+- Editing a vendored copy of the kit, or a generated file (`tokens/tokens.css`, `fonts/`, `brand/`, `apps/*/icons/` except `concepts.json`, `targets/android/`).
 
 ## Done means
 - [ ] Recipe and region order followed.

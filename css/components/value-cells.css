@@ -1,0 +1,9 @@
+/* value-cells.css: a row of labelled values; the pressed one is what the control below edits.
+   Selection is a soft fill in every skin, so which value changes is never ambiguous. */
+.ds-cells { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-8); }
+.ds-cells__cell { display: grid; gap: var(--space-inline); justify-items: center; align-content: center; min-height: var(--size-tile); padding: var(--space-4) 0; background: var(--s1); border: 0; border-radius: var(--r-sm); color: var(--ts); font: var(--weight-label) var(--text-small)/1 var(--font-ui); cursor: pointer; }
+.ds-cells__label { display: flex; align-items: center; justify-content: center; gap: var(--space-inline); white-space: nowrap; }
+.ds-cells__value { color: var(--tp); font: var(--weight-display) var(--text-title)/1 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ds-cells__cell[aria-pressed="true"] { background: color-mix(in oklab, var(--ac) 16%, transparent); color: var(--ac); }
+.ds-cells__cell.is-changed .ds-cells__value { color: var(--edit); }
+.ds-cells__cell:focus-visible { outline: var(--border-focus) solid var(--ac); outline-offset: calc(var(--border-focus) * -1); }

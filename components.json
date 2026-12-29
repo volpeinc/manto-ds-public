@@ -41,7 +41,8 @@
         "ds-chips--scroll",
         "ds-badge--neutral",
         "ds-badge--muted",
-        "ds-badge--ok"
+        "ds-badge--ok",
+        "even"
       ],
       "states": [
         "default",
@@ -307,7 +308,8 @@
         "partial",
         "add",
         "badge",
-        "pr"
+        "pr",
+        "diff"
       ],
       "states": [
         "pending",
@@ -1805,6 +1807,76 @@
         "studio"
       ],
       "rule": "Settings that change the page behind them: a sheet on a phone, a panel at the trigger without a scrim on a desktop."
+    },
+    {
+      "id": "value-cells",
+      "class": "ds-cells",
+      "file": "css/components/value-cells.css",
+      "kind": "input",
+      "variants": [],
+      "states": [
+        "default",
+        "pressed",
+        "changed",
+        "focus"
+      ],
+      "a11y": "native buttons with aria-pressed, 44px min",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A row of labelled values; the pressed cell is what one control below edits."
+    },
+    {
+      "id": "ladder",
+      "class": "ds-ladder",
+      "file": "css/domains/training/ladder.css",
+      "kind": "input",
+      "variants": [],
+      "states": [
+        "default",
+        "on",
+        "last",
+        "focus"
+      ],
+      "a11y": "each rung is a button with aria-pressed and a spoken name",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A progression as rising bars; heights by data-h, no inline style."
+    },
+    {
+      "id": "superset",
+      "class": "ds-superset",
+      "file": "css/domains/training/superset.css",
+      "kind": "layout",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "head is real text; members keep their own headings",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "One closed box around alternated exercises, never a side stripe."
+    },
+    {
+      "id": "warmup",
+      "class": "ds-warmup",
+      "file": "css/domains/training/warmup.css",
+      "kind": "layout",
+      "variants": [],
+      "states": [
+        "default"
+      ],
+      "a11y": "the screen also says Warm-up in words",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Amber accent and dashed pending tiles while warm-up sets are logged."
     }
   ],
   "recipes": [

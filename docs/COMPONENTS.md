@@ -5,7 +5,7 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | Component | Class | Variants | States | Accessibility | Rule |
 |---|---|---|---|---|---|
 | button | `.ds-btn` | primary, ghost, danger, block, icon, warn, bare, label clamp (ds-btn__label) | default, pressed, disabled, focus | native button, 44px min, aria-disabled mirrors disabled | One Action Colour: one primary per screen |
-| chip | `.ds-chip` | pip, badge, ds-chips--scroll, ds-badge--neutral, ds-badge--muted, ds-badge--ok | default, on, pressed, disabled | aria-pressed on toggle chips, hit area expanded to 44px | Forty Four |
+| chip | `.ds-chip` | pip, badge, ds-chips--scroll, ds-badge--neutral, ds-badge--muted, ds-badge--ok, even | default, on, pressed, disabled | aria-pressed on toggle chips, hit area expanded to 44px | Forty Four |
 | segmented | `.ds-seg` | scroll, sub, sub wraps | default, on, pressed, disabled | role=tablist/tab or radiogroup, arrow keys move | Scroll, Never Shrink beyond four options |
 | card | `.ds-card` | raised, today, dashed, resume, press | default, pressed, focus | landmark only when it is a region | Flat Log |
 | metric | `.ds-metric` | hero, empty | default, pressed, empty | button when tappable, value and unit in one text run | Numbers Are Heavy |
@@ -17,7 +17,7 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | glyph-bars | `.ds-gbar` | spark, glyph, status | default, hero, gap | role=img with value in the label | Data-Only Decoration |
 | toast | `.ds-toast` | static | entering, visible, leaving | role=status, action reachable for the full dwell | Exit Faster |
 | stepper | `.ds-stepper` | wrap | default, pressed, editing, disabled | two native buttons around an editable value button (tap to inline input, Escape cancels, Arrow keys step), 44px touch min | Plus/minus stepper with tap-to-edit inline input and optional wheel row below; works identically on phone and desktop. |
-| set-tile | `.ds-set` | ro, partial, add, badge, pr | pending, pressed, partial, done, pop, readonly, disabled | aria-pressed (true/false/mixed), done differs by shape and colour, read-only non-interactive, pop skipped on keyboard | 56px logging tile with done pop, partial, read-only, add tile, corner weight and PR badges in MANTO corners (no circles). |
+| set-tile | `.ds-set` | ro, partial, add, badge, pr, diff | pending, pressed, partial, done, pop, readonly, disabled | aria-pressed (true/false/mixed), done differs by shape and colour, read-only non-interactive, pop skipped on keyboard | 56px logging tile with done pop, partial, read-only, add tile, corner weight and PR badges in MANTO corners (no circles). |
 | byline | `.ds-byline` | stack, lg, fire | default | the mark is role=img with label VOLPE; the name is real text | D-002: always '<element> by VOLPE' |
 | app-header | `.ds-appbar` |  | default, current, hover, focus, empty context | header landmark, nav with aria-label, aria-current, slash opens search | One Frame: built by MANTO.shell from data |
 | app-footer | `.ds-appfoot` |  | default, unread, hover, focus | footer landmark, version button with dialog popup, live status | One Frame: one line, version from the changelog |
@@ -95,3 +95,7 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | workspace-reading | `.ds-workspace--reading` |  | default, hover, focus-visible, pressed | Dock is a nav, inspector an aside; both labelled. | Text on the ground, contents dock from 840px (data-dock="closed" hides it), inspector from 1200px. |
 | code | `.ds-code` | tokens ds-tok-kw, str, fn, num, cmt | default, hover, focus-visible, pressed | Copy is a button; the pre takes focus so the keyboard can scroll. Wire with MANTO.codeCopy. | A code block with a language bar and Copy. Keeps its lines and scrolls inside itself: the one sideways scroll the kit allows (D-036). |
 | quick | `.ds-quick` |  | default, hover, focus-visible, pressed | A popover with role dialog; Escape closes and focus returns. MANTO.quickPanel. | Settings that change the page behind them: a sheet on a phone, a panel at the trigger without a scrim on a desktop. |
+| value-cells | `.ds-cells` |  | default, pressed, changed, focus | native buttons with aria-pressed, 44px min | A row of labelled values; the pressed cell is what one control below edits. |
+| ladder | `.ds-ladder` |  | default, on, last, focus | each rung is a button with aria-pressed and a spoken name | A progression as rising bars; heights by data-h, no inline style. |
+| superset | `.ds-superset` |  | default | head is real text; members keep their own headings | One closed box around alternated exercises, never a side stripe. |
+| warmup | `.ds-warmup` |  | default | the screen also says Warm-up in words | Amber accent and dashed pending tiles while warm-up sets are logged. |

@@ -2,6 +2,31 @@
 
 Generated from docs/changelog.js.
 
+## 0.17.0, 2026-12-29
+
+- New: Android target in targets/android: Kotlin tokens for every theme, vector icons from apps/ and JetBrains Mono as TTF. vendor.mjs can copy chosen folders only.
+
+## 0.16.2, 2026-12-29
+
+- Fixed: Unfilled ladder rungs have an edge, so they read on light themes.
+
+## 0.16.1, 2026-12-29
+
+- Fixed: Turning the wheel dial back before it lands takes back the earlier ds:input.
+
+## 0.15.1, 2026-12-29
+
+- Fixed: The wheel dial says where it is heading (ds:input), so a choice confirmed mid-spring is not lost.
+
+## 0.15.0, 2026-12-29
+
+- New: Soft selection: set data-selection="soft" and the current item is a soft fill with no outline.
+- New: Value cells over a compact wheel, an even scale of chips, and training parts: what a set changed, a ladder, supersets and a warm-up tone.
+
+## 0.14.1, 2026-12-29
+
+- Fixed: The app check skips vendored folders, so an app carrying its copy of MANTO passes.
+
 ## 0.14.0, 2026-12-29
 
 - New: Reading parts: library, long work and reading screens, a back button and a phone dock in the shell, code blocks with Copy, a quick settings panel, grouped search and a slim jump rail.

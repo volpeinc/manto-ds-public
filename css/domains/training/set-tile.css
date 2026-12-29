@@ -111,6 +111,26 @@
   pointer-events: none;
 }
 
+/* What this set did differently from the plan: on the bottom edge, so it never meets the PR or weight badge. */
+.ds-set__diff {
+  position: absolute;
+  bottom: calc(var(--space-control) * -1);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline);
+  padding: var(--space-inline) var(--space-8);
+  background: var(--ac);
+  color: var(--bg);
+  border-radius: var(--r-xs, var(--r-sm));
+  font-size: var(--text-label);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-snug);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
 /* Personal record corner badge */
 .ds-set__pr {
   position: absolute;

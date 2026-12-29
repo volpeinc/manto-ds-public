@@ -13,6 +13,7 @@ window.MANTO_KIT = {
     ['gravva-a', 'Actions, lists and cards'],
     ['gravva-b', 'Dialogs, nav and sign in'],
     ['gravva-c', 'Stepper and set tile'],
+    ['gravva-d', 'Value cells, ladder, superset, warm-up'],
     ['field-a', 'Long-form text and wrapping rows'],
     ['field-b', 'Terms, disclosure and files'],
     ['field-c', 'Diagrams and jump rail'],

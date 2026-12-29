@@ -1,0 +1,4 @@
+/* warmup.css: put .ds-warmup on the screen while warm-up sets are logged. The accent turns amber and
+   pending tiles are dashed, so it is never mistaken for work that counts. */
+.ds-warmup { --ac: var(--edit); --pop: var(--edit); }
+.ds-warmup .ds-set:not(.is-done) { border-style: dashed; }

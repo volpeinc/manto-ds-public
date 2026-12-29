@@ -1,0 +1,8 @@
+/* skins/soft-selection.css (D-037): opt in with data-selection="soft" on <html>. The current item is a soft
+   fill with accent ink and no outline. Without the attribute, DESIGN.md geometry rule 6 applies unchanged. */
+:root[data-selection="soft"] :is(.ds-chip.is-on, .ds-seg__opt.is-on, .ds-seg__thumb) { border-color: transparent; box-shadow: none; }
+:root[data-selection="soft"] :is(.ds-chip.is-on, .ds-seg__opt.is-on) { background: color-mix(in oklab, var(--ac) 18%, transparent); color: var(--ac); }
+:root[data-selection="soft"] .ds-seg:has(> .ds-seg__thumb) .ds-seg__opt.is-on { background: transparent; }
+:root[data-selection="soft"] .ds-seg__thumb { background: color-mix(in oklab, var(--ac) 18%, transparent); }
+:root[data-selection="soft"] .ds-wheeldial__window { background: color-mix(in oklab, var(--ac) 16%, transparent); border-color: transparent; }
+:root[data-selection="soft"] .ds-wheeldial__item.is-selected { color: var(--ac); }

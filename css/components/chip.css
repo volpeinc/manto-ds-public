@@ -31,3 +31,6 @@
 .ds-chips--scroll { flex-wrap: nowrap; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--space-inline); padding: var(--space-control) var(--space-inline); scrollbar-width: none; }
 .ds-chips--scroll::-webkit-scrollbar { display: none; }
 .ds-chips--scroll > * { flex: none; scroll-snap-align: start; }
+/* A fixed scale (effort 1 to 5): equal columns, full touch height. */
+.ds-chips--even { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-8); }
+.ds-chips--even > .ds-chip { justify-content: center; min-height: var(--size-ctl); padding: 0; }

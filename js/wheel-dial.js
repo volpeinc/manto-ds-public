@@ -44,9 +44,11 @@
       nodes[now]?.setAttribute('aria-selected', 'true');
       el.setAttribute('aria-activedescendant', `${id}-${now}`);
     };
+    let said = committed;
+    const say = (i) => { if (i !== said) { said = i; MANTO.emit(el, 'input', { index: i, value: items[i] }); } };
     const commit = () => {
-      if (near === committed) return;
-      committed = near;
+      if (near === committed) return say(near); // turned back before landing: take the earlier 'input' back
+      committed = said = near;
       onChange && onChange(near, items[near]);
       MANTO.emit(el, 'change', { index: near, value: items[near] });
     };
@@ -54,6 +56,7 @@
     const go = (to, velocity = 0) => {
       halt();
       target = clamp(to);
+      say(target); // where it is heading
       const p = pitch();
       const far = Math.abs(target - pos) > 1.5;
       const duration = far ? 2 * (MANTO.ms(el, '--dur-spring-soft') || 420) : MANTO.ms(el, '--dur-spring-snappy') || 300;

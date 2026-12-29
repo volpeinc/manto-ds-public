@@ -141,7 +141,7 @@ Checked on the rendered page by `scripts/geometry-check.mjs` (every recipe, kit 
 3. **Boxes never touch.** At least 8px between two boxes, and at least 8px from a box's side to its text.
 4. **A container spaces its children.** Cards, stacks and forms use `gap`; children carry no outer margin.
 5. **One corner family.** Terminal is square everywhere. The rounded style softens everything a little and nothing fully: 4px on marks (checkboxes, bars), 6px on controls, switches included, 8px on boxes, 10 to 12px on overlays. No pills. Only radios and status dots are circles. Bands that run edge to edge have no corners.
-6. **One surface model in both skins.** Page `--bg`; panel `--s1` with `--line` and a soft lift; control `--s2` with the stronger `--line-control`; input recessed on `--bg`; current item filled and fully outlined. Skins change corners, type and line strength, nothing else.
+6. **One surface model in both skins.** Page `--bg`; panel `--s1` with `--line` and a soft lift; control `--s2` with the stronger `--line-control`; input recessed on `--bg`; current item filled and fully outlined. Skins change corners, type and line strength, nothing else. Opt-in exception (D-037): `data-selection="soft"` on `<html>` shows the current item as a soft fill with accent ink and no outline.
 7. **Nothing is pushed off screen.** In a header the context title truncates; the controls stay.
 8. **No scrollbars are drawn.** Content still scrolls; no box inside a page gets its own vertical scroll.
 

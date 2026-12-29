@@ -14,3 +14,8 @@
 .ds-wheeldial--x > .ds-wheeldial__window { top: 0; bottom: 0; height: auto; left: calc(50% - var(--size-row) / 2); right: auto; width: var(--size-row); }
 .ds-wheeldial--x > .ds-wheeldial__face { -webkit-mask-image: linear-gradient(90deg, transparent, black 30%, black 70%, transparent); mask-image: linear-gradient(90deg, transparent, black 30%, black 70%, transparent); }
 .ds-wheeldial--x .ds-wheeldial__item { top: 0; bottom: 0; height: auto; left: calc(50% - var(--size-row) / 2); right: auto; width: var(--size-row); }
+/* Compact horizontal wheel (D-037): sits under .ds-cells, no box of its own, a soft window. */
+.ds-wheeldial--x.ds-wheeldial--compact { --size-row: calc(var(--size-tile) + var(--space-group)); background: transparent; border-color: transparent; }
+.ds-wheeldial--x.ds-wheeldial--compact::after { content: none; }
+.ds-wheeldial--x.ds-wheeldial--compact > .ds-wheeldial__window { background: color-mix(in oklab, var(--ac) 16%, transparent); border-color: transparent; }
+.ds-wheeldial--x.ds-wheeldial--compact .ds-wheeldial__item.is-selected { color: var(--ac); }
