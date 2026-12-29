@@ -1,6 +1,9 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.13.0', date: '2026-12-29', items: [
+      { type: 'breaking', text: 'Gravva parts left the core: icons and logo are in apps/gravva/, set tile, heat grid and glyph bars are in css/domains/training and load with css/domains/training.css.' },
+    ] },
     { version: '0.12.0', date: '2026-12-28', items: [
       { type: 'new', text: 'Calendar with week strip and agenda, line chart, routine parts, settings list, action sheet, callout, and calendar and onboarding screens.' },
       { type: 'new', text: 'A palette generator: one hue to a theme that passes the contrast audit.' },

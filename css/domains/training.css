@@ -1,0 +1,5 @@
+/* Training domain pack (D-035): set tile, heat grid, glyph bars. Not part of css/index.css, apps opt in
+   by loading this file after it. Class names are unchanged. */
+@import url("./training/heat-grid.css") layer(ds.components);
+@import url("./training/glyph-bars.css") layer(ds.components);
+@import url("./training/set-tile.css") layer(ds.components);

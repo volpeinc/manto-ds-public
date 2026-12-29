@@ -15,12 +15,9 @@
 @import url("components/nav.css") layer(ds.components);
 @import url("components/list-row.css") layer(ds.components);
 @import url("components/progress.css") layer(ds.components);
-@import url("components/heat-grid.css") layer(ds.components);
-@import url("components/glyph-bars.css") layer(ds.components);
 @import url("components/toast.css") layer(ds.components);
 @import url("components/stepper.css") layer(ds.components);
 @import url("components/carousel-nav.css") layer(ds.components);
-@import url("components/set-tile.css") layer(ds.components);
 @import url("components/byline.css") layer(ds.components);
 @import url("components/layout.css") layer(ds.components);
 @import url("components/app-header.css") layer(ds.components);

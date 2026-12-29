@@ -122,6 +122,10 @@ Shown live in the review page, section Craft.
 
 **D-026.** Reduced motion drops travel but never state or finger-tracking transforms; hold times (`--dur-hold-*`) ignore `--motion-k`; no motion personality eases in; controls are not text-selectable.
 
+## Domain packs and app assets (D-035)
+
+The core holds only generic parts. Domain parts live in css/domains/<domain>/ and load through css/domains/<domain>.css, never through css/index.css. An app's own icons and logo live in apps/<app>/.
+
 ## Geometry
 
 A month grid, a settings list and a day agenda are joined parts, like a list: their cells and rows sit closer than 8px on purpose.

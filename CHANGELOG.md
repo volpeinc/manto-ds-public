@@ -2,6 +2,10 @@
 
 Generated from docs/changelog.js.
 
+## 0.13.0, 2026-12-29
+
+- Breaking: Gravva parts left the core: icons and logo are in apps/gravva/, set tile, heat grid and glyph bars are in css/domains/training and load with css/domains/training.css.
+
 ## 0.12.0, 2026-12-28
 
 - New: Calendar with week strip and agenda, line chart, routine parts, settings list, action sheet, callout, and calendar and onboarding screens.

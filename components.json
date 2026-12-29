@@ -219,7 +219,7 @@
     {
       "id": "heat-grid",
       "class": "ds-heat",
-      "file": "css/components/heat-grid.css",
+      "file": "css/domains/training/heat-grid.css",
       "kind": "data",
       "variants": [],
       "states": [
@@ -237,7 +237,7 @@
     {
       "id": "glyph-bars",
       "class": "ds-gbar",
-      "file": "css/components/glyph-bars.css",
+      "file": "css/domains/training/glyph-bars.css",
       "kind": "data",
       "variants": [
         "spark",
@@ -300,7 +300,7 @@
     {
       "id": "set-tile",
       "class": "ds-set",
-      "file": "css/components/set-tile.css",
+      "file": "css/domains/training/set-tile.css",
       "kind": "input",
       "variants": [
         "ro",
