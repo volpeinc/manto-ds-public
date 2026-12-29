@@ -1,6 +1,11 @@
 // The only source of MANTO's version and release notes. package.json must match (npm run check).
 window.CHANGELOG = {
   releases: [
+    { version: '0.14.0', date: '2026-12-29', items: [
+      { type: 'new', text: 'Reading parts: library, long work and reading screens, a back button and a phone dock in the shell, code blocks with Copy, a quick settings panel, grouped search and a slim jump rail.' },
+      { type: 'better', text: 'Light theme control edges are stronger, dense list rows are shorter and the selected one is outlined, wrapping tables can name their rows, and callouts fill the reading column.' },
+      { type: 'fixed', text: 'Places in the header show again on wide screens, and link buttons are no longer underlined.' },
+    ] },
     { version: '0.13.0', date: '2026-12-29', items: [
       { type: 'breaking', text: 'Gravva parts left the core: icons and logo are in apps/gravva/, set tile, heat grid and glyph bars are in css/domains/training and load with css/domains/training.css.' },
     ] },

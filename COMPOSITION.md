@@ -74,6 +74,16 @@ Skip what a screen does not need, never reorder.
 | `actions[].primary` | last in the header; on a phone it moves to the thumb zone |
 | `actions[].pinned` | a button at every width, phone included, never in "More"; a pinned primary gets no thumb button |
 
+`back` pins a button left of the title. `dock` draws a screen's own actions in the thumb zone below 600px, in place of the places bar; mark the same actions `wideOnly` in `actions`. `compactFoot: 'hide'` drops the status bar below 600px when a bottom bar is there; the app then offers `openChangelog()` elsewhere.
+
+### Reading (D-036)
+Recipes: `template/screens/library.html`, `overview.html`, `reading.html`.
+
+- Library: count, then a shelf of whole-card links. A progress bar appears only above zero.
+- Long work: title, primary action naming what it opens, figures, "before you start", parts as dense lists. Secondary matter is disclosures, below on a phone, aside on a desktop.
+- Reading: one chapter per view; explicit jumps push history; a section has its own address. Back, then the chapter title as the button that opens contents. Phone: dock. Desktop: contents left, one column, "on this page" from 1200px, slim rail.
+- Search and contents are separate: search is a palette with a focused field, the contents sheet has no text input.
+
 ## 5. Containers
 
 - Group with distance first. A card is for an object that can be opened, moved or refreshed by itself.

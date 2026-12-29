@@ -10,3 +10,7 @@
   .ds-term--chip:hover { border-color: var(--ac); }
 }
 .ds-termnote { display: block; margin-block: var(--space-control); padding: var(--space-related) var(--space-group); background: var(--s2); color: var(--ts); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-regular) var(--text-body)/var(--leading-read) var(--font-read); user-select: text; }
+/* A chip that opens a note says so. */
+.ds-term--chip { gap: var(--space-control); }
+.ds-term--chip[aria-expanded]::after { content: "+"; flex: none; color: var(--ts); }
+.ds-term--chip[aria-expanded="true"]::after { content: "\2212"; color: var(--ac); }

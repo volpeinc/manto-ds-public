@@ -9,8 +9,8 @@
 .ds-appbar__context-label { color: var(--ts); text-transform: uppercase; letter-spacing: var(--tracking-label); font-size: var(--text-label); }
 .ds-appbar__context-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .ds-appbar__context-value.is-empty { color: var(--ts); }
-.ds-appbar__nav { display: none; align-items: center; gap: var(--space-4); margin-left: var(--space-8); min-width: 0; }
-.ds-appbar__link { display: inline-flex; align-items: center; min-width: var(--size-hit); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid transparent; border-radius: var(--r-sm); color: var(--ts); font: var(--weight-title) var(--text-body)/1 var(--font-ui); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
+.ds-appbar__nav { display: none; align-items: center; gap: var(--space-8); margin-left: var(--space-8); min-width: 0; }
+.ds-appbar__link { display: inline-flex; flex: none; align-items: center; min-width: var(--size-hit); height: var(--size-control-sm); padding: 0 var(--space-12); border: var(--border-hairline) solid transparent; border-radius: var(--r-sm); color: var(--ts); font: var(--weight-title) var(--text-body)/1 var(--font-ui); text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
 .ds-appbar__link[aria-current="page"] { color: var(--tp); background: var(--s2); border-color: var(--line-control); }
 .ds-appbar__actions { display: flex; align-items: center; gap: var(--space-8); margin-left: auto; }
 .ds-appbar__search, .ds-appbar__action, .ds-appbar__more { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8); height: var(--size-control-sm); min-width: var(--size-control-sm); padding: 0 var(--space-12); background: transparent; color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r-sm); font: var(--weight-label) var(--text-small)/1 var(--font-ui); transition: transform var(--dur-press) var(--ease-ui), border-color var(--dur-fast) var(--ease-out); }
@@ -30,7 +30,7 @@
   .ds-appbar__search:hover, .ds-appbar__action:not(.ds-appbar__action--primary):hover { border-color: var(--ac); }
 }
 @container (max-width: 599px) { .ds-appbar__context-label { display: none; } .ds-appbar__row { gap: var(--space-8); padding: 0 var(--space-12); } .ds-appbar__brand .ds-byline { font-size: var(--text-body); } }
-@container (min-width: 600px) { .ds-appbar__nav { display: none; align-items: center; gap: var(--space-4); margin-left: var(--space-8); min-width: 0; } .ds-appbar__action { display: inline-flex; } .ds-appbar__more { display: none; } }
+@container (min-width: 600px) { .ds-appbar__nav { display: flex; } .ds-appbar__action { display: inline-flex; } .ds-appbar__more { display: none; } }
 @container (min-width: 1000px) {
   .ds-appbar__search { justify-content: flex-start; min-width: calc(var(--size-control-lg) * 3); }
   .ds-appbar__search-text { display: inline; margin-right: auto; }
@@ -53,3 +53,23 @@
 button.ds-appbar__title { flex: 1 1 0; min-width: var(--size-control-lg); justify-content: space-between; gap: var(--space-control); padding: 0 var(--space-12); border-color: var(--line-control); border-radius: var(--r-sm); cursor: pointer; }
 button.ds-appbar__title::after { content: ""; flex: none; width: var(--space-12); height: var(--space-8); background: var(--ts); clip-path: polygon(0 0, 18% 0, 50% 62%, 82% 0, 100% 0, 50% 100%); }
 .ds-appbar__title-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; overflow-wrap: anywhere; }
+/* Outside a titled screen the h1 stands in for the lockup, so it takes the headline size. */
+h1.ds-appbar__title { font-size: var(--text-headline); }
+/* A wide bar keeps the title box near the reading start instead of stretching it (D-036). */
+@container (min-width: 840px) { button.ds-appbar__title { flex: 0 1 calc(var(--layout-compact) + var(--space-80)); } }
+/* Back: left of the title. An arrow on a phone, arrow and name above. */
+.ds-appbar .ds-appbar__back { display: inline-flex; flex: none; }
+@container (max-width: 599px) {
+  .ds-appbar__back-text { display: none; }
+  .ds-appbar .ds-appbar__action.ds-appbar__action--wide { display: none; }
+}
+@media (max-width: 599px) {
+  .ds-appbar__menu-item--wide, .ds-appbar .ds-appbar__more--wide { display: none; }
+  .ds-appfoot--compact-hide { display: none; }
+  .ds-shell__dock { padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); }
+}
+/* The dock: a screen's own actions in the thumb zone, in place of the places bar. */
+.ds-shell__dock { flex: none; }
+.ds-shell__dock button.ds-nav__item { border: 0; background: transparent; font: inherit; cursor: pointer; }
+.ds-shell__dock button.ds-nav__item.is-on { background: var(--s2); color: var(--ac); }
+@media (min-width: 600px) { .ds-shell__dock { display: none; } }

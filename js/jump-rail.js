@@ -1,10 +1,11 @@
 // jump-rail: chapter tick slider on the edge with 44px touch hit strip, title bubble,
 // scrub-to-jump and arrow-key navigation. Classic script, zero deps, attaches to window.MANTO.
-// MANTO.jumpRail(host, { items, current, side, label, onJump }) -> { setCurrent(i), setDone(i, done), destroy() }
+// On touch a tap jumps, a short hold scrubs, and a swipe up or down scrolls `scroller` instead.
+// MANTO.jumpRail(host, { items, current, side, slim, scroller, label, onJump }) -> { setCurrent(i), setDone(i, done), destroy() }
 (() => {
   const MANTO = (window.MANTO = window.MANTO || {});
 
-  MANTO.jumpRail = (host, { items = [], current = 0, side = 'right', label = 'Jump to section', onJump } = {}) => {
+  MANTO.jumpRail = (host, { items = [], current = 0, side = 'right', label = 'Jump to section', onJump, slim = false, scroller } = {}) => {
     const list = items.map((it) => (typeof it === 'string' ? { title: it } : it));
     const n = list.length;
     const clamp = (i) => Math.max(0, Math.min(n - 1, i));
@@ -13,7 +14,7 @@
     let pointerId = null;
 
     const rail = document.createElement('div');
-    rail.className = `ds-rail${side === 'left' ? ' ds-rail--left' : ''}`;
+    rail.className = `ds-rail${side === 'left' ? ' ds-rail--left' : ''}${slim ? ' ds-rail--slim' : ''}`;
     rail.tabIndex = 0;
     rail.setAttribute('role', 'slider');
     rail.setAttribute('aria-label', label);
@@ -82,21 +83,42 @@
       return clamp(i);
     };
 
-    const onDown = (e) => {
-      if (e.button > 0 || !n) return;
-      e.preventDefault();
+    // Touch: undecided until the finger holds still (scrub), moves (scroll) or lifts (jump).
+    let pending = null;
+    const settle = () => { if (pending) clearTimeout(pending.timer); pending = null; };
+
+    const scrub = (clientY) => {
+      settle();
       scrubbing = true;
-      pointerId = e.pointerId;
-      if (typeof rail.setPointerCapture === 'function') {
-        try { rail.setPointerCapture(pointerId); } catch (_) { /* ignore */ }
-      }
-      const i = indexAt(e.clientY);
+      const i = indexAt(clientY);
       showBubble(i);
       jumpTo(i, { haptic: true });
     };
 
+    const onDown = (e) => {
+      if (e.button > 0 || !n) return;
+      e.preventDefault();
+      pointerId = e.pointerId;
+      if (typeof rail.setPointerCapture === 'function') {
+        try { rail.setPointerCapture(pointerId); } catch (_) { /* ignore */ }
+      }
+      if (e.pointerType !== 'touch') return scrub(e.clientY);
+      const y = e.clientY;
+      pending = { start: y, last: y, scrolling: false, timer: setTimeout(() => scrub(pending.last), 160) };
+    };
+
     const onMove = (e) => {
       if (!n) return;
+      if (pending && e.pointerId === pointerId) {
+        const step = e.clientY - pending.last;
+        pending.last = e.clientY;
+        if (!pending.scrolling && Math.abs(e.clientY - pending.start) > 8) {
+          pending.scrolling = true;
+          clearTimeout(pending.timer);
+        }
+        if (pending.scrolling && scroller) scroller.scrollTop -= step;
+        return;
+      }
       if (!scrubbing && e.pointerType !== 'mouse') return;
       if (scrubbing && e.pointerId !== pointerId) return;
       const i = indexAt(e.clientY);
@@ -106,6 +128,8 @@
 
     const release = (e) => {
       if (e && pointerId !== null && e.pointerId !== undefined && e.pointerId !== pointerId) return;
+      if (pending && !pending.scrolling && e && e.type === 'pointerup') jumpTo(indexAt(e.clientY), { haptic: true });
+      settle();
       scrubbing = false;
       pointerId = null;
       hideBubble();
@@ -143,6 +167,7 @@
       setCurrent: (i) => jumpTo(i, { notify: false }),
       setDone: (i, done) => { if (ticks[i]) ticks[i].classList.toggle('is-done', Boolean(done)); },
       destroy() {
+        settle();
         rail.removeEventListener('pointerdown', onDown);
         rail.removeEventListener('pointermove', onMove);
         rail.removeEventListener('pointerup', release);

@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- MANTO screen recipe: Long work, overview. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Long work, overview, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page">
+  <header class="ds-stack ds-stack--tight"><span class="ds-label">Guide</span><h1 class="ds-headline">Container basics</h1>
+    <p class="ds-body">Images, layers and the files that describe them.</p></header>
+  <div class="ds-split">
+    <div class="ds-stack ds-stack--region">
+      <a class="ds-btn ds-btn--primary ds-btn--block" href="reading.html">Continue: Layers</a>
+      <div class="ds-figures"><div class="ds-figure"><span class="ds-figure__label">Chapters</span><span class="ds-num ds-num--md">12</span></div><div class="ds-figure"><span class="ds-figure__label">Passed</span><span class="ds-num ds-num--md">5</span></div><div class="ds-figure"><span class="ds-figure__label">Days</span><span class="ds-num ds-num--md">6</span></div><div class="ds-figure"><span class="ds-figure__label">Left</span><span class="ds-num ds-num--md">2 h</span></div></div>
+      <section class="ds-callout ds-callout--warn"><h2 class="ds-callout__title">Before you start</h2><div class="ds-callout__body"><p>You need a terminal and 4 GB of free disk.</p></div></section>
+      <section class="ds-stack ds-stack--related"><h2 class="ds-label">Part 1, images, 2 of 3 passed</h2><div class="ds-list" id="part"></div></section>
+    </div>
+    <aside class="ds-stack ds-stack--tight">
+      <details class="ds-disclosure"><summary>Not covered</summary><div class="ds-disclosure__body"><p class="ds-body">Orchestration and hosted registries.</p></div></details>
+      <details class="ds-disclosure"><summary>Sources</summary><div class="ds-disclosure__body"><p class="ds-body">The specification and its release notes.</p></div></details>
+    </aside>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+for (const k of ['theme', 'style']) if (q.get(k)) document.documentElement.dataset[k] = q.get(k);
+const host = document.getElementById('app');
+const changelog = { releases: [{ version: '0.1.0', date: '2026-12-29', items: [{ type: 'new', text: 'First version of the recipe.' }] }] };
+MANTO.shell(host, { name: 'DEMO', tails: 3, about: 'Screen recipe', changelog, status: 'Saved on this device', back: { label: 'Guides', onClick: () => { location.href = 'library.html'; } }, places: [{ id: 'library', label: 'Library', href: 'library.html' }, { id: 'settings', label: 'Settings', href: 'settings.html' }], current: 'library' });
+for (const [n, title, state] of [['01', 'What an image is', 'Passed'], ['02', 'Layers and the cache', 'Passed'], ['03', 'Build context', '12 min']]) {
+  const a = document.createElement('a');
+  a.className = 'ds-listrow ds-listrow--dense ds-listrow--wrap ds-state';
+  a.href = 'reading.html';
+  a.innerHTML = `<span class="ds-listrow__lead ds-num">${n}</span><span class="ds-listrow__main"><span class="ds-listrow__title">${title}</span></span><span class="ds-listrow__trail ds-small">${state}</span>`;
+  document.getElementById('part').append(a);
+}
+</script>
+</body>
+</html>

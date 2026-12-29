@@ -3,8 +3,12 @@
 //   MANTO.shell(host, { name, tails, about, changelog, places, current, onPlace, context, status, search, actions, fixed })
 //   changelog: { releases: [{ version, date: 'YYYY-MM-DD', items: [{ type: 'new'|'better'|'fixed'|'breaking', text }] }] }
 //   title: text or { text, onClick } names the screen instead of the lockup; with onClick it is a button that opens a dialog
-//   actions: [{ label, onClick, primary, pinned }]; fold keeps the others behind More below 1000px, pinned ones stay buttons at every width
-//   returns { setPlace(id), setContext(value), setStatus(text), setTitle(text), openChangelog(), destroy() }
+//   back: { label, onClick } pins a back button left of the title; setBack(spec or null) changes or hides it
+//   dock: [{ id, label, icon, onClick }] is a phone-only bottom bar of screen actions, shown in place of the places bar.
+//     icon is SVG markup the app owns. setDock(id, on) marks one as pressed.
+//   compactFoot: 'hide' drops the status bar below 600px when a bottom bar is there; offer openChangelog() elsewhere
+//   actions: [{ label, onClick, primary, pinned, wideOnly }]; wideOnly ones are not drawn under 600px; fold keeps the others behind More below 1000px, pinned ones stay buttons at every width
+//   returns { setPlace(id), setContext(value), setStatus(text), setTitle(text), setBack(spec), setDock(id, on), openChangelog(), destroy() }
 (function () {
   'use strict';
   const M = window.MANTO;
@@ -49,7 +53,7 @@
   }
 
   M.shell = function (host, opts) {
-    const { name, tails = 1, about = '', changelog, places = [], current, onPlace, context, status = '', search, actions = [], fixed = false, title, nav: navMode = 'auto', fold = false } = opts;
+    const { name, tails = 1, about = '', changelog, places = [], current, onPlace, context, status = '', search, actions = [], fixed = false, title, nav: navMode = 'auto', fold = false, back, dock = [], compactFoot } = opts;
     const release = changelog.releases[0];
     const seenKey = `manto-seen:${name}`;
 
@@ -122,6 +126,23 @@
     setPlace(current || (places[0] && places[0].id));
     row.append(nav);
 
+    const backButton = el('button', 'ds-appbar__action ds-appbar__back');
+    backButton.type = 'button';
+    const arrow = el('span', '', '\u2190');
+    arrow.setAttribute('aria-hidden', 'true');
+    const backText = el('span', 'ds-appbar__back-text');
+    backButton.append(arrow, backText);
+    let goBack = null;
+    backButton.addEventListener('click', (e) => goBack && goBack(e));
+    const setBack = (spec) => {
+      if (!spec) return backButton.remove();
+      if (!backButton.isConnected) row.prepend(backButton);
+      backText.textContent = spec.label;
+      backButton.setAttribute('aria-label', spec.label);
+      goBack = spec.onClick;
+    };
+    setBack(back);
+
     // Actions keep one order: search, the app's own, the primary last.
     const tools = el('div', 'ds-appbar__actions');
     let onSlash = null;
@@ -141,7 +162,7 @@
       document.addEventListener('keydown', onSlash);
     }
     [...actions].sort((a, b) => Number(!!a.primary) - Number(!!b.primary)).forEach((a) => {
-      const b = el('button', `ds-appbar__action${a.primary ? ' ds-appbar__action--primary' : ''}${a.pinned ? ' ds-appbar__action--pinned' : ''}`, a.label);
+      const b = el('button', `ds-appbar__action${a.primary ? ' ds-appbar__action--primary' : ''}${a.pinned ? ' ds-appbar__action--pinned' : ''}${a.wideOnly ? ' ds-appbar__action--wide' : ''}`, a.label);
       b.type = 'button';
       b.addEventListener('click', a.onClick);
       tools.append(b);
@@ -153,12 +174,12 @@
       menu = el('div', 'ds-appbar__menu');
       menu.popover = 'auto';
       folded.forEach((a) => {
-        const item = el('button', 'ds-appbar__menu-item', a.label);
+        const item = el('button', `ds-appbar__menu-item${a.wideOnly ? ' ds-appbar__menu-item--wide' : ''}`, a.label);
         item.type = 'button';
         item.addEventListener('click', () => { menu.hidePopover(); a.onClick(); });
         menu.append(item);
       });
-      const more = el('button', 'ds-appbar__more', '\u22ef');
+      const more = el('button', `ds-appbar__more${folded.every((a) => a.wideOnly) ? ' ds-appbar__more--wide' : ''}`, '\u22ef');
       more.type = 'button';
       more.setAttribute('aria-label', 'More actions');
       more.addEventListener('click', () => {
@@ -206,7 +227,7 @@
 
     const primary = actions.find((a) => a.primary);
     let thumb = null;
-    if (primary && !primary.pinned) { // a pinned primary is already in the header at every width
+    if (primary && !primary.pinned && !primary.wideOnly) { // a pinned primary is already in the header at every width
       thumb = el('div', 'ds-shell__thumb');
       const b = el('button', 'ds-btn ds-btn--primary ds-btn--block', primary.label);
       b.type = 'button';
@@ -217,16 +238,37 @@
     const main = host.querySelector(':scope > main');
     if (main) { main.before(bar); main.after(foot); } else { host.prepend(bar); host.append(foot); }
     if (thumb) foot.before(thumb);
-    if (places.length > 1) foot.after(tabs);
+    const dockBar = el('nav', 'ds-nav ds-nav--flush ds-shell__dock');
+    dockBar.setAttribute('aria-label', 'Screen actions');
+    dock.forEach((d) => {
+      const b = el('button', 'ds-nav__item');
+      b.type = 'button';
+      b.dataset.id = d.id;
+      const icon = el('span', 'ds-nav__icon');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = d.icon || '';
+      b.append(icon, el('span', 'ds-nav__label', d.label));
+      b.addEventListener('click', d.onClick);
+      dockBar.append(b);
+    });
+    const setDock = (id, on) => {
+      const b = dockBar.querySelector(`[data-id="${CSS.escape(id)}"]`);
+      if (!b) return;
+      b.classList.toggle('is-on', !!on);
+      b.setAttribute('aria-pressed', String(!!on));
+    };
+    const bottom = dock.length ? dockBar : places.length > 1 ? tabs : null;
+    if (bottom) foot.after(bottom);
+    if (compactFoot === 'hide' && bottom) foot.classList.add('ds-appfoot--compact-hide');
     host.append(dlg);
     if (menu) host.append(menu);
 
     return {
-      setPlace, setContext, setTitle, openChangelog,
+      setPlace, setContext, setTitle, setBack, setDock, openChangelog,
       setStatus: (text) => { statusSlot.textContent = text; },
       destroy() {
         if (onSlash) document.removeEventListener('keydown', onSlash);
-        bar.remove(); foot.remove(); dlg.remove(); tabs.remove(); if (thumb) thumb.remove(); if (menu) menu.remove();
+        bar.remove(); foot.remove(); dlg.remove(); tabs.remove(); dockBar.remove(); if (thumb) thumb.remove(); if (menu) menu.remove();
       },
     };
   };

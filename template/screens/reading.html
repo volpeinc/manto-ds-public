@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- MANTO screen recipe: Reading. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Reading, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main class="ds-workspace ds-workspace--reading">
+  <div class="ds-workspace__grid">
+    <nav class="ds-workspace__dock" aria-label="Contents"><div class="ds-stack ds-stack--tight" id="contents"></div></nav>
+    <div class="ds-workspace__stage" id="stage">
+      <article class="ds-page ds-page--reading ds-page--rail">
+        <header class="ds-stack ds-stack--tight"><span class="ds-label">02, day 1, 12 min</span><h1 class="ds-headline">Layers and the cache</h1></header>
+        <p class="ds-lead">Each instruction makes a layer, and a layer is reused until something above it changes.</p>
+        <div class="ds-prose">
+          <h3 id="order">Order matters</h3>
+          <p>Put what changes least at the top. Copy the list of dependencies first, install them, then copy the rest with <code>COPY . .</code>.</p>
+          <figure class="ds-code"><div class="ds-code__head"><span class="ds-code__lang">Dockerfile</span><button type="button" class="ds-btn ds-btn--ghost ds-code__copy">Copy</button></div>
+<pre><code><span class="ds-tok-kw">FROM</span> node:24-slim
+<span class="ds-tok-kw">WORKDIR</span> /app
+<span class="ds-tok-cmt"># dependencies first: this layer survives a source change and is rebuilt only when the list does</span>
+<span class="ds-tok-kw">COPY</span> package.json package-lock.json ./
+<span class="ds-tok-kw">RUN</span> npm ci
+<span class="ds-tok-kw">COPY</span> . .</code></pre></figure>
+          <h3 id="check">Check it</h3>
+          <p>Build twice and read which steps say cached.</p>
+        </div>
+        <nav class="ds-pager" aria-label="Chapters"><button type="button" class="ds-btn">Previous</button><button type="button" class="ds-btn ds-btn--primary">Next chapter</button></nav>
+      </article>
+    </div>
+    <aside class="ds-workspace__inspector" aria-label="On this page"><div class="ds-stack ds-stack--tight"><h2 class="ds-label">On this page</h2><a class="ds-listrow ds-listrow--dense" href="#order">Order matters</a><a class="ds-listrow ds-listrow--dense" href="#check">Check it</a></div></aside>
+  </div></main>
+<div class="ds-quick" id="quick" aria-label="Reading settings">
+  <div class="ds-dialog__head"><h2 class="ds-dialog__title">Reading</h2><button type="button" class="ds-btn ds-btn--ghost" data-ds-close>Close</button></div>
+  <div class="ds-settings"><div class="ds-settings__row"><span class="ds-settings__label" id="big">Large text</span><button type="button" class="ds-toggle" id="scale" aria-labelledby="big" aria-checked="false"></button></div></div>
+</div>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/jump-rail.js"></script>
+<script src="../../js/reading.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="../../js/overlays.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+for (const k of ['theme', 'style']) if (q.get(k)) document.documentElement.dataset[k] = q.get(k);
+const host = document.getElementById('app');
+const changelog = { releases: [{ version: '0.1.0', date: '2026-12-29', items: [{ type: 'new', text: 'First version of the recipe.' }] }] };
+const chapters = ['What an image is', 'Layers and the cache', 'Build context'];
+const search = MANTO.palette({ label: 'Search this guide', search: (s) => chapters.map((c, i) => ({ label: c, group: i < 2 ? 'Part 1' : 'Part 2', meta: 'Chapter ' + (i + 1), run: () => {} })).filter((r) => r.label.toLowerCase().includes(s.toLowerCase())) });
+const workspace = host.querySelector('.ds-workspace');
+const contents = () => { workspace.dataset.dock = workspace.dataset.dock === 'closed' ? '' : 'closed'; };
+const shell = MANTO.shell(host, {
+  name: 'DEMO', tails: 3, about: 'Screen recipe', changelog, status: '5 of 12 passed', compactFoot: 'hide',
+  title: { text: 'Layers and the cache', onClick: contents },
+  back: { label: 'Overview', onClick: () => { location.href = 'overview.html'; } },
+  actions: [{ label: 'Search', wideOnly: true, onClick: () => search.open() }, { label: 'Aa', wideOnly: true, onClick: () => {} }],
+  dock: [
+    { id: 'contents', label: 'Contents', icon: '\u2630', onClick: contents },
+    { id: 'search', label: 'Search', icon: '\u2315', onClick: () => search.open() },
+    { id: 'mark', label: 'Bookmark', icon: '\u2691', onClick: () => { marked = !marked; shell.setDock('mark', marked); } },
+    { id: 'aa', label: 'Reading', icon: 'Aa', onClick: () => quick.open() },
+  ],
+});
+let marked = false;
+const aa = [...host.querySelectorAll('.ds-appbar__action')].find((b) => b.textContent === 'Aa');
+const quick = MANTO.quickPanel(aa, { panel: document.getElementById('quick') });
+MANTO.toggle(document.getElementById('scale'));
+document.getElementById('scale').addEventListener('ds:change', (e) => { document.documentElement.dataset.scale = e.detail.checked ? 'large' : 'default'; });
+chapters.forEach((c, i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ds-listrow ds-listrow--dense ds-listrow--wrap' + (i === 1 ? ' is-selected' : '');
+  b.innerHTML = `<span class="ds-listrow__lead ds-num">0${i + 1}</span><span class="ds-listrow__main"><span class="ds-listrow__title">${c}</span></span>`;
+  document.getElementById('contents').append(b);
+});
+const stage = document.getElementById('stage');
+MANTO.jumpRail(workspace, { items: chapters, current: 1, slim: true, scroller: stage, label: 'Jump to chapter' });
+MANTO.codeCopy(host);
+</script>
+</body>
+</html>

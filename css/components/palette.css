@@ -13,3 +13,7 @@
   .ds-palette { inset: var(--space-80) 0 auto; margin: 0 auto; width: min(var(--layout-medium), 100% - var(--space-32)); height: auto; max-height: 60dvh; padding: 0; border: var(--border-hairline) solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-float); }
   .ds-palette__bar > .ds-btn { display: none; }
 }
+.ds-palette__bar > .ds-searchfield { flex: 1; }
+.ds-palette__group { padding: var(--space-12) var(--space-12) var(--space-4); color: var(--ts); font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.ds-palette__main { display: flex; flex: 1; flex-direction: column; gap: var(--space-inline); min-width: 0; padding-block: var(--space-8); }
+.ds-palette__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ts); font-size: var(--text-small); }

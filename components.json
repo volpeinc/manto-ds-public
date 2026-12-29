@@ -1708,6 +1708,103 @@
         "studio"
       ],
       "rule": "A boxed block for long text: a title and a reading-width body with paragraphs. Four borders, no side bars, no rules."
+    },
+    {
+      "id": "shelf",
+      "class": "ds-shelf",
+      "file": "css/components/reading.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "pressed"
+      ],
+      "a11y": "A list; each card is one link.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A grid of whole-card links, 1, 2 then 3 columns by the page width. A card says kind and length, title, one clamped description, size and one action word."
+    },
+    {
+      "id": "pager",
+      "class": "ds-pager",
+      "file": "css/components/reading.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "pressed"
+      ],
+      "a11y": "A nav with a label.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Previous and next at the end of a chapter; next is on top on a phone and last on a desktop."
+    },
+    {
+      "id": "workspace-reading",
+      "class": "ds-workspace--reading",
+      "file": "css/components/reading.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "pressed"
+      ],
+      "a11y": "Dock is a nav, inspector an aside; both labelled.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Text on the ground, contents dock from 840px (data-dock=\"closed\" hides it), inspector from 1200px."
+    },
+    {
+      "id": "code",
+      "class": "ds-code",
+      "file": "css/components/reading.css",
+      "kind": "part",
+      "variants": [
+        "tokens ds-tok-kw, str, fn, num, cmt"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "pressed"
+      ],
+      "a11y": "Copy is a button; the pre takes focus so the keyboard can scroll. Wire with MANTO.codeCopy.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "A code block with a language bar and Copy. Keeps its lines and scrolls inside itself: the one sideways scroll the kit allows (D-036)."
+    },
+    {
+      "id": "quick",
+      "class": "ds-quick",
+      "file": "css/components/reading.css",
+      "kind": "part",
+      "variants": [],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "pressed"
+      ],
+      "a11y": "A popover with role dialog; Escape closes and focus returns. MANTO.quickPanel.",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Settings that change the page behind them: a sheet on a phone, a panel at the trigger without a scrim on a desktop."
     }
   ],
   "recipes": [

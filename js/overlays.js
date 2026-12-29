@@ -176,8 +176,9 @@
     };
   };
 
-  // Command palette. items: [{ label, keys, run }]. Opens with / or Ctrl+K, or from trigger.
-  MANTO.palette = ({ items = [], trigger, label = 'Search commands' } = {}) => {
+  // Command palette. items: [{ label, keys, run, group, meta }]. Opens with / or Ctrl+K, or from trigger.
+  // search(query) replaces the label filter and returns the items to show, grouped items next to each other.
+  MANTO.palette = ({ items = [], search, trigger, label = 'Search commands' } = {}) => {
     const id = `ds-palette-${++uid}`;
     const dialog = el('dialog', 'ds-palette');
     dialog.setAttribute('aria-label', label);
@@ -185,7 +186,11 @@
     Object.assign(input, { type: 'text', placeholder: label, autocomplete: 'off', spellcheck: false });
     for (const [k, v] of Object.entries({ role: 'combobox', 'aria-expanded': 'true', 'aria-controls': id, 'aria-autocomplete': 'list', 'aria-label': label, enterkeyhint: 'go' })) input.setAttribute(k, v);
     shut.type = 'button';
-    bar.append(input, shut);
+    const field = el('div', 'ds-searchfield'), clear = el('button', 'ds-searchfield__clear', '\u00d7');
+    clear.type = 'button';
+    clear.setAttribute('aria-label', 'Clear search');
+    field.append(input, clear);
+    bar.append(field, shut);
     const list = el('ul', 'ds-palette__list');
     list.id = id;
     list.setAttribute('role', 'listbox');
@@ -196,22 +201,31 @@
     let shown = [], at = 0, opener = null;
 
     const mark = () => {
-      [...list.children].forEach((n, i) => n.setAttribute('aria-selected', String(i === at)));
-      const cur = list.children[at];
+      const options = list.querySelectorAll('[role="option"]');
+      options.forEach((n, i) => n.setAttribute('aria-selected', String(i === at)));
+      const cur = options[at];
       cur ? input.setAttribute('aria-activedescendant', cur.id) : input.removeAttribute('aria-activedescendant');
       cur?.scrollIntoView({ block: 'nearest' });
     };
     const render = () => {
       const q = input.value.trim().toLowerCase();
-      shown = items.filter((i) => i.label.toLowerCase().includes(q));
+      shown = search ? search(input.value.trim()) : items.filter((i) => i.label.toLowerCase().includes(q));
       at = 0;
-      list.replaceChildren(...shown.map((item, i) => {
+      let group = '';
+      list.replaceChildren(...shown.flatMap((item, i) => {
         const li = el('li', 'ds-palette__item');
         li.id = `${id}-${i}`;
         li.setAttribute('role', 'option');
-        li.appendChild(el('span', '', item.label));
+        const main = el('span', 'ds-palette__main');
+        main.append(el('span', '', item.label));
+        if (item.meta) main.append(el('span', 'ds-palette__meta', item.meta));
+        li.appendChild(main);
         if (item.keys) li.appendChild(el('span', 'ds-palette__keys', item.keys));
-        return li;
+        if (!item.group || item.group === group) return [li];
+        group = item.group;
+        const head = el('li', 'ds-palette__group', group);
+        head.setAttribute('role', 'presentation');
+        return [head, li];
       }));
       none.hidden = shown.length > 0;
       mark();
@@ -245,8 +259,9 @@
       e.preventDefault();
       open();
     };
-    list.addEventListener('click', (e) => { const li = e.target.closest('[role="option"]'); if (li) run([...list.children].indexOf(li)); });
+    list.addEventListener('click', (e) => { const li = e.target.closest('[role="option"]'); if (li) run([...list.querySelectorAll('[role="option"]')].indexOf(li)); });
     input.addEventListener('input', render);
+    clear.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
     input.addEventListener('keydown', key);
     shut.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });

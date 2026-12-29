@@ -1,0 +1,64 @@
+/* reading.css: parts of a reading app (D-036). Shelf, long work, reading workspace, code, quick panel.
+   Recipes: template/screens/library.html, overview.html, reading.html. */
+
+/* Shelf: equal cards, 1, 2, then 3 columns by the width of the page. */
+.ds-page--library { max-width: calc(var(--layout-expanded) + var(--size-dock)); }
+.ds-shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-group); margin: 0; padding: 0; list-style: none; }
+.ds-shelf > li { display: flex; min-width: 0; }
+.ds-shelf .ds-card { flex: 1; display: flex; flex-direction: column; gap: var(--space-related); margin: 0; color: var(--tp); text-decoration: none; }
+.ds-shelf__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; color: var(--ts); font: var(--weight-regular) var(--text-body)/var(--leading-read) var(--font-read); }
+.ds-shelf__foot { display: flex; justify-content: space-between; gap: var(--space-control); margin-top: auto; }
+@container (min-width: 600px) { .ds-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 840px) { .ds-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Previous and next at the end of a chapter. Next comes first under the thumb. */
+.ds-pager { display: flex; flex-direction: column-reverse; gap: var(--space-control); }
+@container (min-width: 600px) { .ds-pager { flex-direction: row; justify-content: space-between; } .ds-pager > :last-child { margin-inline-start: auto; } }
+
+/* Reading workspace: the text sits on the ground, not in a box. Contents from 840, "on this page" from 1200. */
+.ds-workspace--reading { position: relative; overflow: hidden; }
+.ds-workspace--reading:has(> .ds-rail--slim:not(.ds-rail--left)) .ds-workspace__inspector { margin-inline-end: var(--space-24); }
+.ds-workspace--reading .ds-workspace__grid { grid-template-rows: minmax(0, 1fr); height: 100%; min-height: 0; padding: 0; }
+.ds-workspace--reading .ds-workspace__stage { order: 0; background: transparent; border: 0; padding: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.ds-workspace--reading :is(.ds-workspace__dock, .ds-workspace__inspector) { display: none; min-height: 0; overscroll-behavior: contain; scrollbar-width: none; }
+@container (min-width: 840px) {
+  .ds-workspace--reading .ds-workspace__grid { grid-template-columns: var(--size-dock) minmax(0, 1fr); padding: var(--space-8); }
+  .ds-workspace--reading .ds-workspace__dock { display: block; }
+  .ds-workspace--reading[data-dock="closed"] .ds-workspace__grid { grid-template-columns: minmax(0, 1fr); }
+  .ds-workspace--reading[data-dock="closed"] .ds-workspace__dock { display: none; }
+}
+@container (min-width: 1200px) {
+  .ds-workspace--reading .ds-workspace__grid { grid-template-columns: var(--size-dock) minmax(0, 1fr) var(--size-dock); }
+  .ds-workspace--reading[data-dock="closed"] .ds-workspace__grid { grid-template-columns: minmax(0, 1fr) var(--size-dock); }
+  .ds-workspace--reading .ds-workspace__inspector { display: block; }
+}
+/* Room for a slim rail, the same on both sides so the column stays centred. */
+.ds-page--rail { padding-inline: var(--space-40); }
+
+/* Code: its own surface, a language bar and Copy. It keeps its lines and scrolls inside the block:
+   the one exception to "nothing scrolls sideways" (D-036), because wrapping changes how code reads. */
+.ds-code { display: flex; flex-direction: column; gap: var(--border-hairline); min-width: 0; max-width: 100%; margin: 0; background: var(--line); border: var(--border-hairline) solid var(--line); border-radius: var(--r); overflow: hidden; }
+.ds-code__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-control); padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16); background: var(--s2); color: var(--ts); }
+.ds-code__lang { font: var(--weight-label) var(--text-label)/1 var(--font-ui); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.ds-code pre, .ds-prose .ds-code pre { margin: 0; padding: var(--space-16); background: var(--s1); color: var(--tp); border: 0; border-radius: 0; font: var(--weight-regular) var(--text-small)/var(--leading-normal) var(--font-num); white-space: pre; overflow-wrap: normal; overflow-x: auto; scrollbar-width: none; tab-size: 4; }
+.ds-code pre code { font: inherit; padding: 0; background: none; white-space: pre; }
+.ds-tok-kw { color: var(--pop); font-weight: var(--weight-label); }
+.ds-tok-str { color: var(--ok); }
+.ds-tok-fn { color: var(--ac); }
+.ds-tok-num { color: var(--edit); }
+.ds-tok-cmt { color: var(--ts); font-style: italic; }
+:is(.ds-card, .ds-callout, .ds-notice) :not(pre) > code { font-family: var(--font-num); font-size: var(--text-small); padding: 0 var(--space-inline); background: var(--s2); border-radius: var(--r-xs); overflow-wrap: break-word; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Quick panel: settings that change the page behind them. A sheet on a phone; on a desktop a panel
+   at its trigger with no scrim, so the change is seen as it happens. */
+.ds-quick { position: fixed; inset: auto var(--space-8) var(--space-8); margin: 0; width: auto; max-width: none; max-height: 70dvh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: var(--space-16); background: var(--s2); color: var(--tp); border: var(--border-hairline) solid var(--line-control); border-radius: var(--r-lg); box-shadow: var(--shadow-float); }
+.ds-quick:popover-open { display: flex; flex-direction: column; gap: var(--space-group); }
+.ds-quick::backdrop { background: color-mix(in oklab, black var(--opacity-scrim), transparent); }
+@media (min-width: 600px) {
+  .ds-quick { inset: auto; width: var(--size-aside); max-height: calc(100dvh - var(--size-appbar) - var(--space-32)); }
+  .ds-quick::backdrop { background: transparent; }
+}
+
+/* The block a search or a link landed on. */
+.ds-landed { background: color-mix(in oklab, var(--pop) 18%, transparent); border-radius: var(--r-sm); }
+:where(.ds-prose > *, .ds-stack > *) { transition: background-color var(--dur-slow) var(--ease-out); }

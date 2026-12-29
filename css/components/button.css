@@ -41,3 +41,4 @@
   .ds-btn--warn:not(:disabled):hover { border-color: var(--edit); filter: brightness(1.08); }
   .ds-btn--bare:not(:disabled):hover { background: var(--s2); border-color: transparent; }
 }
+a.ds-btn { text-decoration: none; }

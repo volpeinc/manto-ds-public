@@ -81,9 +81,11 @@
 .ds-listrow__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ts); font-size: var(--text-small); }
 .ds-listrow__trail { flex: none; color: var(--tp); font-variant-numeric: tabular-nums; text-align: right; }
 .ds-listrow__actions { display: flex; flex: none; align-items: center; gap: var(--space-inline); }
+a.ds-listrow { color: inherit; text-decoration: none; }
 button.ds-listrow { width: 100%; color: inherit; border: 0; font: inherit; text-align: left; cursor: pointer; }
-.ds-listrow.is-selected { background: color-mix(in oklab, var(--pop) 16%, var(--s1)); }
-.ds-listrow--dense { padding: var(--space-4) var(--space-12); gap: var(--space-control); }
+.ds-listrow.is-selected { background: color-mix(in oklab, var(--pop) 16%, var(--s1)); box-shadow: inset 0 0 0 var(--border-hairline) var(--pop); }
+.ds-dialog .ds-listrow.is-selected { background: color-mix(in oklab, var(--pop) 22%, var(--s2)); }
+.ds-listrow--dense { min-height: var(--size-ctl); padding: var(--space-4) var(--space-12); gap: var(--space-control); }
 .ds-listrow--dense .ds-listrow__meta { display: none; }
 
 /* Chips: tones, a removable filter, an action, and a count. Built on .ds-chip (chip.css). */
@@ -128,3 +130,6 @@ button.ds-listrow { width: 100%; color: inherit; border: 0; font: inherit; text-
 .ds-listrow--wrap .ds-listrow__title, .ds-listrow--wrap .ds-listrow__meta { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
 /* Meta only: the title stays on one line, the meta wraps and long words break. */
 .ds-listrow__meta--wrap { overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+/* The first cell of a comparison row is its name: <th scope="row">. In the card layout it titles the card. */
+.ds-table.ds-table--wrap tbody th[scope="row"] { font: var(--weight-title) var(--text-title)/var(--leading-snug) var(--font-ui); color: var(--tp); }
+@container (max-width: 599px) { .ds-table.ds-table--wrap tbody th[scope="row"] { display: block; padding: 0 0 var(--space-inline); border: 0; text-align: left; } }

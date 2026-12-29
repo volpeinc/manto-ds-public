@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- MANTO screen recipe: Library. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="tokyo-night" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Library, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page ds-page--library">
+  <div class="ds-pagehead__facts"><span>3 guides</span></div>
+  <ul class="ds-shelf" id="shelf"></ul>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+for (const k of ['theme', 'style']) if (q.get(k)) document.documentElement.dataset[k] = q.get(k);
+const host = document.getElementById('app');
+const changelog = { releases: [{ version: '0.1.0', date: '2026-12-29', items: [{ type: 'new', text: 'First version of the recipe.' }] }] };
+MANTO.shell(host, { name: 'DEMO', tails: 3, about: 'Screen recipe', changelog, status: 'Saved on this device', places: [{ id: 'library', label: 'Library', href: 'library.html' }, { id: 'settings', label: 'Settings', href: 'settings.html' }], current: 'library' });
+for (const [kind, title, desc, size, act, done] of [
+  ['Guide, 12 chapters', 'Container basics', 'Images, layers and the files that describe them, one step at a time.', '3 h', 'Continue', 40],
+  ['Guide, 8 chapters', 'Reading a schematic', 'From symbols to signal paths, with a board in front of you.', '2 h', 'Start', 0],
+  ['Reference, 30 pages', 'Screen printing inks', 'What sits on paper, what sinks in, and how long each takes to dry.', '1 h', 'Start', 0]]) {
+  const li = document.createElement('li');
+  li.innerHTML = `<a class="ds-card" href="overview.html"><span class="ds-label">${kind}</span><h2 class="ds-title">${title}</h2><p class="ds-shelf__desc">${desc}</p>`
+    + (done ? `<div class="ds-bar" data-v="${done}" role="img" aria-label="${done}% read"><i></i></div>` : '')
+    + `<div class="ds-shelf__foot"><span class="ds-small">${size}</span><span class="ds-label">${act}</span></div></a>`;
+  document.getElementById('shelf').append(li);
+}
+</script>
+</body>
+</html>

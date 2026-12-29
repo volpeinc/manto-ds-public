@@ -1,6 +1,8 @@
 /* base.css: reset, type roles, focus. Token-only. */
 /* Geometry (DESIGN.md): a control is outlined more strongly than the panel holding it. */
 :root { --line-control: color-mix(in srgb, var(--tp) 22%, transparent); --size-ctl-lg: var(--size-control-lg); }
+/* Light paper needs a stronger control edge to hold in bright light (D-036). */
+:root[data-theme="flexoki-light"], :root[data-theme="light"] { --line-control: color-mix(in srgb, var(--tp) 30%, transparent); }
 @media (pointer: fine) { :root { --size-ctl-lg: var(--size-control); } }
 /* Elevation: one ladder, tinted by the theme so a light page is not smudged. */
 :root { --lift-tint: 24%; }

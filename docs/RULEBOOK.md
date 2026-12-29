@@ -145,6 +145,8 @@ Checked on the rendered page by `scripts/geometry-check.mjs` (every recipe, kit 
 7. **Nothing is pushed off screen.** In a header the context title truncates; the controls stay.
 8. **No scrollbars are drawn.** Content still scrolls; no box inside a page gets its own vertical scroll.
 
+Nothing scrolls sideways, with one exception: a `.ds-code` block keeps its lines and scrolls inside itself (D-036). On Flexoki Light the control edge is 30% ink.
+
 A deliberate exception carries `data-geo-allow="reason"`.
 
 ## No inline style (D-033)

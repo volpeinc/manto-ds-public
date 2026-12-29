@@ -136,3 +136,7 @@
 .ds-diagram__arrow--bad {
   fill: var(--err);
 }
+
+/* Sequence lanes: a header band per lane and a dashed lifeline under it. */
+.ds-diagram__lane-head { fill: var(--s2); stroke: var(--line); stroke-width: var(--border-hairline); }
+.ds-diagram__spine { fill: none; stroke: var(--line); stroke-width: var(--border-hairline); stroke-dasharray: 2 4; }

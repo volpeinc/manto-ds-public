@@ -2,6 +2,12 @@
 
 Generated from docs/changelog.js.
 
+## 0.14.0, 2026-12-29
+
+- New: Reading parts: library, long work and reading screens, a back button and a phone dock in the shell, code blocks with Copy, a quick settings panel, grouped search and a slim jump rail.
+- Better: Light theme control edges are stronger, dense list rows are shorter and the selected one is outlined, wrapping tables can name their rows, and callouts fill the reading column.
+- Fixed: Places in the header show again on wide screens, and link buttons are no longer underlined.
+
 ## 0.13.0, 2026-12-29
 
 - Breaking: Gravva parts left the core: icons and logo are in apps/gravva/, set tile, heat grid and glyph bars are in css/domains/training and load with css/domains/training.css.

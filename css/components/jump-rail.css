@@ -133,3 +133,11 @@
     transition: none;
   }
 }
+
+/* Slim: takes 24px of the margin. The hit strip stays 44px by reaching 20px inward. */
+.ds-rail--slim { width: var(--space-24); }
+.ds-rail--slim::before { content: ""; position: absolute; inset: 0 0 0 calc(var(--space-20) * -1); }
+.ds-rail--slim.ds-rail--left::before { inset: 0 calc(var(--space-20) * -1) 0 0; }
+.ds-rail--slim .ds-rail__tick::after { width: var(--space-12); }
+.ds-rail--slim ~ .ds-rail__bubble { right: var(--size-hit); }
+.ds-rail--slim.ds-rail--left ~ .ds-rail__bubble { right: auto; left: var(--size-hit); }
