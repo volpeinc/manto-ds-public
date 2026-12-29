@@ -19,9 +19,9 @@
   if (q.get('style')) root.dataset.style = q.get('style');
   const sections = {};
   window.MANTO_SECTION = (s) => { sections[s.id] = s; };
-  const load = (src) => new Promise((done) => { const el = document.createElement('script'); el.src = src; el.onload = el.onerror = done; document.head.append(el); });
+  const load = (src) => new Promise((done) => { const el = document.createElement('script'); el.async = false; el.src = src; el.onload = el.onerror = done; document.head.append(el); });
   (async () => {
-    for (const js of MANTO_KIT.scripts) await load(`../js/${js}.js`);
+    await Promise.all(MANTO_KIT.scripts.map((js) => load(`../js/${js}.js`)));
     const id = q.get('s') || MANTO_KIT.sections[0][0];
     await load(`sections/${id}.js`);
     const s = sections[id], host = document.getElementById('preview');
