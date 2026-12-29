@@ -1,6 +1,26 @@
 window.CHANGELOG = {
  "releases": [
   {
+   "version": "0.18.0",
+   "date": "2026-12-29",
+   "items": [
+    {
+     "type": "new",
+     "text": "One index page lists every mockup: screens, parts, interactions and foundations. Kit and Foundations link back to it."
+    }
+   ]
+  },
+  {
+   "version": "0.17.1",
+   "date": "2026-12-29",
+   "items": [
+    {
+     "type": "fixed",
+     "text": "Android icons with an empty layer no longer crash the app that loads them."
+    }
+   ]
+  },
+  {
    "version": "0.17.0",
    "date": "2026-12-29",
    "items": [

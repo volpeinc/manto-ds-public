@@ -2,6 +2,14 @@
 
 Generated from docs/changelog.js.
 
+## 0.18.0, 2026-12-29
+
+- New: One index page lists every mockup: screens, parts, interactions and foundations. Kit and Foundations link back to it.
+
+## 0.17.1, 2026-12-29
+
+- Fixed: Android icons with an empty layer no longer crash the app that loads them.
+
 ## 0.17.0, 2026-12-29
 
 - New: Android target in targets/android: Kotlin tokens for every theme, vector icons from apps/ and JetBrains Mono as TTF. vendor.mjs can copy chosen folders only.

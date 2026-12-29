@@ -676,7 +676,7 @@ function audit() {
 /* controls */
 function setTheme(id) { root.dataset.theme = id; $$('#themes .ds-chip').forEach(b => { const on = b.dataset.t === id; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); refresh(); }
 function setStyle(s) { root.dataset.style = s; $$('#skin .ds-seg__opt').forEach(b => { const on = b.dataset.style === s; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); refresh(); }
-function refresh() { requestAnimationFrame(() => { swatches(); audit(); durs(); history.replaceState(null, '', `#theme=${root.dataset.theme}&style=${root.dataset.style}&type=${root.dataset.type || ''}&motion=${root.dataset.motion || ''}&density=${root.dataset.density || ''}`); }); }
+function refresh() { requestAnimationFrame(() => { swatches(); audit(); durs(); if (!location.hash || location.hash.includes('=')) history.replaceState(null, '', `#theme=${root.dataset.theme}&style=${root.dataset.style}&type=${root.dataset.type || ''}&motion=${root.dataset.motion || ''}&density=${root.dataset.density || ''}`); }); }
 $('#themes').innerHTML = THEMES.map(([id, l]) => { const p = document.createElement('i'); return `<button class="ds-chip" data-t="${id}" aria-pressed="false"><i class="dot" style="--c:${id}"></i>${l}</button>`; }).join('');
 $$('#themes .ds-chip').forEach(b => b.onclick = () => setTheme(b.dataset.t));
 $$('#skin .ds-seg__opt').forEach(b => b.onclick = () => setStyle(b.dataset.style));
@@ -791,9 +791,9 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
 (function(){
   const $=id=>document.getElementById(id);
   // The page wears the same frame it documents.
-  const places=[{id:'kit',label:'Kit',href:'kit.html'}].concat(['system','interactions','frame','components'].map(id=>({id,label:id==='components'?'Parts':id[0].toUpperCase()+id.slice(1),href:'#'+id})));
+  const places=[{id:'all',label:'All',href:'../index.html'},{id:'kit',label:'Kit',href:'kit.html'}].concat(['system','interactions','components'].map(id=>({id,label:id==='components'?'Parts':id[0].toUpperCase()+id.slice(1),href:'#'+id})));
   const page=MANTO.shell($('page-head'),{name:'MANTO',tails:3,about:'Design system review page',changelog:CHANGELOG,places,current:'system',status:'Public review copy',fixed:true});
-  addEventListener('scroll',()=>{ const y=document.querySelector('.top').offsetHeight+80; const on=places.filter(p=>p.id!=='kit'&&document.getElementById(p.id).getBoundingClientRect().top<y).pop()||places[1]; page.setPlace(on.id); },{passive:true});
+  addEventListener('scroll',()=>{ const y=document.querySelector('.top').offsetHeight+80; const on=places.filter(p=>!p.href&&document.getElementById(p.id).getBoundingClientRect().top<y).pop()||places[2]; page.setPlace(on.id); },{passive:true});
   const demo=(box,app,tails,extra)=>MANTO.shell(box,Object.assign({name:app,tails,changelog:{releases:[{version:'0.2.0',date:'2026-12-28',items:[{type:'new',text:'Sample release note.'},{type:'fixed',text:'Sample fix.'}]}]},
     places:['Today','Plans','History','Stats'].map(n=>({id:n,label:n})),onPlace:(id)=>box.shell.setPlace(id)},extra));
   $('frame-wide').shell=demo($('frame-wide'),'GRAVVA',5,{about:'Calisthenics tracker',context:{label:'Plan',value:'Plan A, push day',empty:'No plan open'},status:'Saved on this device, 16:20',search:{label:'Search',onOpen:()=>{}},actions:[{label:'Settings',onClick:()=>{}},{label:'Start session',primary:true,onClick:()=>{}}]});
@@ -847,6 +847,10 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
   }
   draw();
 })();
+</script>
+<script>
+// Sections fill themselves from script, so a link like #motion has to jump once they have their height.
+addEventListener('load', () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView({ behavior: 'instant' }), 100); });
 </script>
 </body>
 </html>

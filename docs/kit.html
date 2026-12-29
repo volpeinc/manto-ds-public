@@ -71,7 +71,7 @@
   $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
   $('section').onchange = (e) => { state.s = e.target.value; draw(); };
   $('theme').onchange = (e) => { state.theme = e.target.value; draw(); };
-  MANTO.shell($('app'), { name: 'MANTO', tails: 3, about: 'Kit bench, desktop and phone', changelog: CHANGELOG, status: 'Local', places: [{ id: 'kit', label: 'Kit', href: 'kit.html' }, { id: 'review', label: 'Foundations', href: 'index.html' }], current: 'kit' });
+  MANTO.shell($('app'), { name: 'MANTO', tails: 3, about: 'Kit bench, desktop and phone', changelog: CHANGELOG, status: 'Local', places: [{ id: 'all', label: 'All', href: '../index.html' }, { id: 'kit', label: 'Kit', href: 'kit.html' }, { id: 'review', label: 'Foundations', href: 'index.html' }], current: 'kit' });
   draw();
 </script>
 </body>
