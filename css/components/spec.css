@@ -1,0 +1,137 @@
+/* spec.css: unified VOLPE studio editorial primitives (D-041).
+ * Shared across Presskit, MANTO Hub, Kit, Foundations and Starter App.
+ * Tokens only, closed 4-sided borders only, no pills, no literals. */
+.ds-kicker {
+  font: var(--weight-label) var(--text-label)/1 var(--font-ui);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ac);
+}
+
+.ds-sechead-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.ds-sechead-bar__title {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-inline);
+  min-width: 0;
+}
+
+.ds-plate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group);
+  padding: var(--space-region);
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+}
+
+/* Corner registration ticks drawn via token-filled gradients (no one-sided border properties). */
+.ds-plate::before,
+.ds-plate::after {
+  content: "";
+  position: absolute;
+  width: var(--space-16);
+  height: var(--space-16);
+  pointer-events: none;
+}
+
+.ds-plate::before {
+  top: 0;
+  left: 0;
+  background:
+    linear-gradient(var(--ac), var(--ac)) 0 0 / 100% var(--border-strong) no-repeat,
+    linear-gradient(var(--ac), var(--ac)) 0 0 / var(--border-strong) 100% no-repeat;
+}
+
+.ds-plate::after {
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(var(--ac), var(--ac)) 100% 100% / 100% var(--border-strong) no-repeat,
+    linear-gradient(var(--ac), var(--ac)) 100% 100% / var(--border-strong) 100% no-repeat;
+}
+
+.ds-plate__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-control);
+  font: var(--weight-label) var(--text-label)/1.2 var(--font-ui);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ts);
+}
+
+.ds-plate__lead {
+  margin: 0;
+  font: var(--weight-title) var(--text-headline)/var(--leading-tight) var(--font-display);
+  color: var(--tp);
+  max-width: var(--layout-measure);
+  text-wrap: balance;
+}
+
+.ds-studio-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-related);
+  padding: var(--space-related) var(--space-group);
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+}
+
+.ds-studio-bar__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-control);
+}
+
+.ds-autogrid {
+  display: grid;
+  gap: var(--space-group);
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--size-control-lg) * 6), 100%), 1fr));
+  align-items: start;
+}
+
+.ds-autogrid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--size-control-lg) * 9), 100%), 1fr));
+}
+
+.ds-autogrid--tight {
+  grid-template-columns: repeat(auto-fill, minmax(min(calc(var(--size-control-lg) * 4), 100%), 1fr));
+}
+
+.ds-sec-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group);
+}
+
+.ds-sec-block + .ds-sec-block {
+  margin-top: var(--space-section);
+}
+
+.ds-look-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group);
+}
+
+.ds-look-dialog__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control);
+}

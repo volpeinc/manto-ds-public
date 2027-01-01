@@ -1,29 +1,41 @@
 <!doctype html>
 <!-- The one door to every mockup. Lists come from docs/sections/manifest.js and the recipe demos, so nothing is typed twice. -->
-<html lang="en" data-theme="tokyo-night" data-style="studio">
+<html lang="en" data-volpe-coat="dark" data-style="terminal" data-theme="tokyo-night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MANTO by VOLPE, all mockups</title>
+<meta name="theme-color" content="#111113">
+<title>MANTO by VOLPE, design system hub</title>
 <link rel="stylesheet" href="css/index.css">
-<link rel="stylesheet" href="brand/volpe.css">
 <style>
   body { padding: 0; }
-  #app { display: flex; flex-direction: column; height: 100dvh; }
+  #app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
   main { flex: 1; min-height: 0; overflow-y: auto; }
-  /* As many columns as fit, one on a phone; a short card does not stretch to its neighbour. */
-  .hub-grid { display: grid; gap: var(--space-16); grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); align-items: start; }
 </style>
 </head>
 <body>
 <div id="app">
 <main><div class="ds-page ds-page--wide" id="hub">
-  <header class="ds-pagehead"><div class="ds-pagehead__top"><h1 class="ds-headline">All mockups</h1></div></header>
+  <section class="ds-plate" aria-label="MANTO overview">
+    <div class="ds-plate__meta">
+      <span>MANTO // DESIGN SYSTEM HUB</span>
+      <span>VOLPE STUDIO</span>
+    </div>
+    <div id="hub-byline"></div>
+    <p class="ds-plate__lead">App-agnostic interface recipe for VOLPE apps: tokens, layered CSS, two skins and touch-first motion.</p>
+    <div class="ds-cluster">
+      <a class="ds-btn" href="docs/kit.html">Open Kit</a>
+      <a class="ds-btn" href="docs/index.html">Foundations</a>
+      <a class="ds-btn" href="presskit/index.html">Presskit</a>
+      <a class="ds-btn ds-btn--ghost" href="template/index.html">Starter app</a>
+    </div>
+  </section>
 </div></main>
 </div>
 <script src="brand/volpe.js"></script>
 <script src="js/core.js"></script>
 <script src="js/app-shell.js"></script>
+<script src="js/studio-chrome.js"></script>
 <script src="docs/changelog.js"></script>
 <script src="docs/sections/manifest.js"></script>
 <script>
@@ -32,6 +44,8 @@
   MANTO_KIT.recipes.forEach((id) => document.write(`<script src="docs/recipes/${id}.js"><\/script>`));
 </script>
 <script>
+  document.getElementById('hub-byline').innerHTML = VOLPE.byline('MANTO', { ds: true, fire: true, lg: true });
+
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const row = ([title, href, meta]) => {
     const a = el('a', meta ? 'ds-listrow ds-listrow--wrap' : 'ds-listrow ds-listrow--dense'), main = el('span', 'ds-listrow__main');
@@ -43,37 +57,58 @@
     const s = el('section', 'ds-card'), head = el('div', 'ds-card__head'), list = el('div', 'ds-list');
     head.append(el('h3', 'ds-title', title)); list.append(...rows.map(row)); s.append(head, list); return s;
   };
-  const group = (id, title, cards) => {
-    const s = el('section', 'ds-stack'), grid = el('div', 'hub-grid');
-    s.id = id; grid.append(...cards); s.append(el('h2', 'ds-headline', title), grid); document.getElementById('hub').append(s);
+  const group = (id, kicker, title, cards) => {
+    const s = el('section', 'ds-sec-block');
+    s.id = id;
+    const head = el('header', 'ds-sechead-bar');
+    const titleBox = el('div', 'ds-sechead-bar__title');
+    titleBox.append(el('span', 'ds-kicker', kicker), el('h2', 'ds-headline', title));
+    head.append(titleBox);
+    const grid = el('div', 'ds-autogrid');
+    grid.append(...cards);
+    s.append(head, grid);
+    document.getElementById('hub').append(s);
   };
   const kit = (test) => MANTO_KIT.sections.filter(([id]) => test(id)).map(([id, title]) => [title.replace(/^Screen: /, '').replace(/^./, (c) => c.toUpperCase()), `docs/kit.html#s=${id}`]);
   const found = (pairs) => pairs.map(([id, title]) => [title, `docs/index.html#${id}`]);
 
-  group('start', 'Start here', [card('Three ways in', [
-    ['Kit', 'docs/kit.html', 'Every part and screen, desktop and phone side by side'],
-    ['Foundations', 'docs/index.html', 'Colour, type, space, motion, brand and the rules'],
-    ['Starter app', 'template/index.html', 'What a new app begins as'],
-  ])]);
-  group('screens', 'Screens', [
+  group('screens', '01 // Screens', 'Screens', [
     card('Desktop and phone', kit((id) => id.startsWith('screen-'))),
     card('Full window', MANTO_KIT.sections.filter(([, , url]) => url).map(([, title, url]) => [title.replace(/^Screen: /, '').replace(/^./, (c) => c.toUpperCase()), url.replace('../', '')])),
   ]);
-  group('parts', 'Parts', [
+  group('parts', '02 // Parts', 'Parts', [
     card('Building blocks', kit((id) => !/^(screen|gravva|field|pat)-/.test(id))),
     card('Training', kit((id) => id.startsWith('gravva-'))),
     card('Reading and long work', kit((id) => id.startsWith('field-') || id === 'pat-reading')),
     card('Patterns', kit((id) => id.startsWith('pat-') && id !== 'pat-reading')),
   ]);
-  group('interactions', 'Interactions', [card('Touch and motion', RECIPES.map((r) => [r.title, `docs/index.html#rx-${r.id}`]))]);
-  group('foundations', 'Foundations', [
+  group('interactions', '03 // Interactions', 'Interactions', [
+    card('Touch and motion', RECIPES.map((r) => [r.title, `docs/index.html#rx-${r.id}`])),
+  ]);
+  group('foundations', '04 // Foundations', 'Foundations', [
     card('Look', found([['colour', 'Colour'], ['type', 'Type'], ['space', 'Space'], ['elev', 'Elevation'], ['motion', 'Motion'], ['craft', 'Craft']])),
     card('Brand', found([['brand', 'Brand'], ['logo', 'Logo'], ['icons', 'Iconography']])),
     card('System', found([['system', 'How it is put together'], ['frame', 'Frame'], ['components', 'Components'], ['screens', 'Composed screens'], ['decisions', 'Decisions'], ['audit', 'Contrast audit']])),
   ]);
 
-  const places = [['screens', 'Screens'], ['parts', 'Parts'], ['interactions', 'Motion'], ['foundations', 'Foundations']].map(([id, label]) => ({ id, label }));
-  const page = MANTO.shell(document.getElementById('app'), { name: 'MANTO', tails: 3, about: 'All mockups', changelog: CHANGELOG, places, current: 'screens', onPlace: (id) => { document.getElementById(id).scrollIntoView(); page.setPlace(id); } });
+  const chrome = MANTO.studioChrome();
+  const places = MANTO.studioPlaces({
+    hub: 'index.html',
+    kit: 'docs/kit.html',
+    foundations: 'docs/index.html',
+    presskit: 'presskit/index.html',
+    starter: 'template/index.html',
+  });
+  MANTO.shell(document.getElementById('app'), {
+    name: 'MANTO',
+    tails: 3,
+    about: 'Design system hub',
+    changelog: CHANGELOG,
+    places,
+    current: 'hub',
+    status: 'Studio hub',
+    actions: [chrome.action],
+  });
 </script>
 </body>
 </html>

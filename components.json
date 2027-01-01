@@ -348,6 +348,26 @@
       "rule": "D-002: always '<element> by VOLPE'"
     },
     {
+      "id": "spec-plate",
+      "class": "ds-plate",
+      "file": "css/components/spec.css",
+      "kind": "brand",
+      "variants": [
+        "kicker",
+        "studio-bar",
+        "autogrid"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "semantic headings and landmarks; corner registration ticks are decorative pseudo-elements",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "D-041: unified VOLPE spec plate, double-slash kickers and Look chrome"
+    },
+    {
       "id": "app-header",
       "class": "ds-appbar",
       "file": "css/components/app-header.css",

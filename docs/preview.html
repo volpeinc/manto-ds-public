@@ -15,7 +15,18 @@
 <script src="sections/manifest.js"></script>
 <script>
   const q = new URLSearchParams(location.search), root = document.documentElement;
-  if (q.get('theme')) root.dataset.theme = q.get('theme');
+  const look = q.get('look');
+  if (look && look.startsWith('coat:')) {
+    const coat = look.slice(5);
+    root.dataset.volpeCoat = coat;
+    root.dataset.theme = coat === 'light' ? 'flexoki-light' : 'tokyo-night';
+  } else if (look && look.startsWith('theme:')) {
+    delete root.dataset.volpeCoat;
+    root.dataset.theme = look.slice(6);
+  } else if (q.get('theme')) {
+    delete root.dataset.volpeCoat;
+    root.dataset.theme = q.get('theme');
+  }
   if (q.get('style')) root.dataset.style = q.get('style');
   const sections = {};
   window.MANTO_SECTION = (s) => { sections[s.id] = s; };

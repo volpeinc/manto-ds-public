@@ -1,0 +1,220 @@
+{
+  "generated": "2027-01-01",
+  "coat": {
+    "dark": {
+      "name": "Den (Dark)",
+      "bg": "#111113",
+      "s1": "#18181b",
+      "s2": "#222226",
+      "s3": "#2c2c32",
+      "ink": "#f3f1ec",
+      "ink2": "#a3a09a",
+      "inkm": "#6c6a65",
+      "ac": "#ff5c28",
+      "acd": "#361910",
+      "acl": "#ff8a61",
+      "acText": "#111113",
+      "line": "rgba(243, 241, 236, 0.14)",
+      "lineControl": "rgba(243, 241, 236, 0.24)",
+      "ok": "#8cc973",
+      "err": "#f06565",
+      "edit": "#e8b354"
+    },
+    "light": {
+      "name": "Paper (Light)",
+      "bg": "#f4f1ea",
+      "s1": "#ebe7dd",
+      "s2": "#e2ddd1",
+      "s3": "#d8d2c4",
+      "ink": "#141416",
+      "ink2": "#4e4c47",
+      "inkm": "#86827a",
+      "ac": "#b5340c",
+      "acd": "#f7ddd4",
+      "acl": "#962a09",
+      "acText": "#f4f1ea",
+      "line": "rgba(20, 20, 22, 0.16)",
+      "lineControl": "rgba(20, 20, 22, 0.30)",
+      "ok": "#2f7a3e",
+      "err": "#c23636",
+      "edit": "#a86f0c"
+    }
+  },
+  "studio": [
+    {
+      "id": "volpe-wordmark",
+      "svgDark": "assets/svg/studio/volpe-wordmark-dark.svg",
+      "svgLight": "assets/svg/studio/volpe-wordmark-light.svg",
+      "svgMono": "assets/svg/studio/volpe-wordmark-mono.svg",
+      "pngDark": "assets/png/volpe-wordmark-dark.png",
+      "pngLight": "assets/png/volpe-wordmark-light.png"
+    },
+    {
+      "id": "volpe-wordmark-clean",
+      "svgDark": "assets/svg/studio/volpe-wordmark-clean-dark.svg",
+      "svgLight": "assets/svg/studio/volpe-wordmark-clean-light.svg",
+      "svgMono": "assets/svg/studio/volpe-wordmark-clean-mono.svg",
+      "pngDark": "assets/png/volpe-wordmark-clean-dark.png",
+      "pngLight": "assets/png/volpe-wordmark-clean-light.png"
+    },
+    {
+      "id": "volpe-monogram",
+      "svgDark": "assets/svg/studio/volpe-monogram-dark.svg",
+      "svgLight": "assets/svg/studio/volpe-monogram-light.svg",
+      "svgMono": "assets/svg/studio/volpe-monogram-mono.svg",
+      "pngDark": "assets/png/volpe-monogram-dark.png",
+      "pngLight": "assets/png/volpe-monogram-light.png"
+    },
+    {
+      "id": "volpe-monogram-clean",
+      "svgDark": "assets/svg/studio/volpe-monogram-clean-dark.svg",
+      "svgLight": "assets/svg/studio/volpe-monogram-clean-light.svg",
+      "svgMono": "assets/svg/studio/volpe-monogram-clean-mono.svg",
+      "pngDark": "assets/png/volpe-monogram-clean-dark.png",
+      "pngLight": "assets/png/volpe-monogram-clean-light.png"
+    },
+    {
+      "id": "volpe-emblem",
+      "svgDark": "assets/svg/studio/volpe-emblem-dark.svg",
+      "svgLight": "assets/svg/studio/volpe-emblem-light.svg",
+      "svgMono": "assets/svg/studio/volpe-emblem-mono.svg",
+      "pngDark": "assets/png/volpe-emblem-dark.png",
+      "pngLight": "assets/png/volpe-emblem-light.png"
+    },
+    {
+      "id": "volpe-inc",
+      "svgDark": "assets/svg/studio/volpe-inc-dark.svg",
+      "svgLight": "assets/svg/studio/volpe-inc-light.svg",
+      "svgMono": "assets/svg/studio/volpe-inc-mono.svg",
+      "pngDark": "assets/png/volpe-inc-dark.png",
+      "pngLight": "assets/png/volpe-inc-light.png"
+    },
+    {
+      "id": "volpe-seal",
+      "svgDark": "assets/svg/studio/volpe-seal-dark.svg",
+      "svgLight": "assets/svg/studio/volpe-seal-light.svg",
+      "svgMono": "assets/svg/studio/volpe-seal-mono.svg",
+      "pngDark": "assets/png/volpe-seal-dark.png",
+      "pngLight": "assets/png/volpe-seal-light.png"
+    }
+  ],
+  "family": [
+    {
+      "id": "manto",
+      "name": "MANTO",
+      "pronunciation": "MAN-toh",
+      "meaning": "coat, mantle",
+      "role": "Design system: tokens, two skins, five axes, motion recipes",
+      "tails": 3,
+      "markDark": "assets/svg/family/manto-mark-dark.svg",
+      "markLight": "assets/svg/family/manto-mark-light.svg",
+      "lockupDark": "assets/svg/family/manto-by-volpe-dark.svg",
+      "lockupLight": "assets/svg/family/manto-by-volpe-light.svg",
+      "stackDark": "assets/svg/family/manto-by-volpe-stack-dark.svg",
+      "stackLight": "assets/svg/family/manto-by-volpe-stack-light.svg"
+    },
+    {
+      "id": "tana",
+      "name": "TANA",
+      "pronunciation": "TAH-nah",
+      "meaning": "fox den",
+      "role": "Platform: accounts, sync, social and crews",
+      "tails": 1,
+      "markDark": "assets/svg/family/tana-mark-dark.svg",
+      "markLight": "assets/svg/family/tana-mark-light.svg",
+      "lockupDark": "assets/svg/family/tana-by-volpe-dark.svg",
+      "lockupLight": "assets/svg/family/tana-by-volpe-light.svg",
+      "stackDark": "assets/svg/family/tana-by-volpe-stack-dark.svg",
+      "stackLight": "assets/svg/family/tana-by-volpe-stack-light.svg"
+    },
+    {
+      "id": "coda",
+      "name": "CODA",
+      "pronunciation": "KOH-dah",
+      "meaning": "tail",
+      "role": "Codebase conventions, changelog, versioning and scaffolding",
+      "tails": 2,
+      "markDark": "assets/svg/family/coda-mark-dark.svg",
+      "markLight": "assets/svg/family/coda-mark-light.svg",
+      "lockupDark": "assets/svg/family/coda-by-volpe-dark.svg",
+      "lockupLight": "assets/svg/family/coda-by-volpe-light.svg",
+      "stackDark": "assets/svg/family/coda-by-volpe-stack-dark.svg",
+      "stackLight": "assets/svg/family/coda-by-volpe-stack-light.svg"
+    },
+    {
+      "id": "traccia",
+      "name": "TRACCIA",
+      "pronunciation": "TRAH-chah",
+      "meaning": "trail",
+      "role": "Logs, telemetry and privacy-first data platform",
+      "tails": 1,
+      "markDark": "assets/svg/family/traccia-mark-dark.svg",
+      "markLight": "assets/svg/family/traccia-mark-light.svg",
+      "lockupDark": "assets/svg/family/traccia-by-volpe-dark.svg",
+      "lockupLight": "assets/svg/family/traccia-by-volpe-light.svg",
+      "stackDark": "assets/svg/family/traccia-by-volpe-stack-dark.svg",
+      "stackLight": "assets/svg/family/traccia-by-volpe-stack-light.svg"
+    },
+    {
+      "id": "fiuto",
+      "name": "FIUTO",
+      "pronunciation": "FYOO-toh",
+      "meaning": "scent, nose",
+      "role": "AI integration layer and structured composers",
+      "tails": 1,
+      "markDark": "assets/svg/family/fiuto-mark-dark.svg",
+      "markLight": "assets/svg/family/fiuto-mark-light.svg",
+      "lockupDark": "assets/svg/family/fiuto-by-volpe-dark.svg",
+      "lockupLight": "assets/svg/family/fiuto-by-volpe-light.svg",
+      "stackDark": "assets/svg/family/fiuto-by-volpe-stack-dark.svg",
+      "stackLight": "assets/svg/family/fiuto-by-volpe-stack-light.svg"
+    }
+  ],
+  "icons": [
+    "assets/icons/favicon-16.png",
+    "assets/icons/favicon-32.png",
+    "assets/icons/favicon-48.png",
+    "assets/icons/apple-touch-icon-180.png",
+    "assets/icons/github-avatar-512.png",
+    "assets/icons/avatar-dark-1024.png",
+    "assets/icons/avatar-light-1024.png",
+    "assets/icons/favicon.ico"
+  ],
+  "social": [
+    {
+      "id": "og-volpe-dark-1200x630",
+      "svg": "assets/social/og-volpe-dark-1200x630.svg",
+      "png": "assets/social/og-volpe-dark-1200x630.png",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "id": "og-volpe-light-1200x630",
+      "svg": "assets/social/og-volpe-light-1200x630.svg",
+      "png": "assets/social/og-volpe-light-1200x630.png",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "id": "og-manto-dark-1200x630",
+      "svg": "assets/social/og-manto-dark-1200x630.svg",
+      "png": "assets/social/og-manto-dark-1200x630.png",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "id": "og-manto-light-1200x630",
+      "svg": "assets/social/og-manto-light-1200x630.svg",
+      "png": "assets/social/og-manto-light-1200x630.png",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "id": "github-banner-1280x640",
+      "svg": "assets/social/github-banner-1280x640.svg",
+      "png": "assets/social/github-banner-1280x640.png",
+      "width": 1280,
+      "height": 640
+    }
+  ]
+}

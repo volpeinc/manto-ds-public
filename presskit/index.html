@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-volpe-coat="dark" data-style="terminal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="">
+<title>VOLPE &amp; MANTO: Brand Book &amp; Presskit</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="stylesheet" href="../css/index.css">
+<link rel="stylesheet" href="../brand/volpe-tokens.css">
+<link rel="stylesheet" href="../brand/volpe.css">
+<style>
+  body { padding: 0; }
+  #app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  main { flex: 1; min-height: 0; overflow-y: auto; }
+  a { color: var(--ac); text-decoration: none; }
+  code { font-family: var(--family-jetbrains-mono); font-size: var(--text-small); color: var(--ac); }
+  a.ds-chip { text-decoration: none; }
+
+  @media (hover: hover) and (pointer: fine) {
+    a:not(.ds-btn, .ds-chip, .ds-appbar__link, .ds-nav__item):hover { text-decoration: underline; }
+    a.ds-chip:hover { border-color: var(--ac); color: var(--tp); }
+  }
+
+  /* Hero plate */
+  .pk-hero-mark {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-region);
+  }
+  .pk-hero-mark svg.volpe {
+    height: var(--size-ring);
+    max-width: 100%;
+  }
+  .pk-hero-tails {
+    display: inline-flex;
+    align-items: center;
+  }
+  .pk-hero-values {
+    font: var(--weight-label) var(--text-small)/1.2 var(--font-ui);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ac);
+  }
+  .pk-btn-auto { width: auto; }
+  .pk-note { max-width: var(--layout-measure); }
+
+  /* Mark preview stages (4-sided closed borders, token-only) */
+  .pk-stage {
+    min-height: calc(var(--size-row) * 2.5);
+    padding: var(--space-region);
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    color: var(--tp);
+    border: var(--border-hairline) solid var(--line);
+    border-radius: var(--r-sm);
+    transition: background-color var(--dur-fast) var(--ease-ui), color var(--dur-fast) var(--ease-ui);
+  }
+  .pk-stage--fire {
+    background: var(--volpe-ac);
+    color: var(--volpe-bg);
+  }
+  .pk-stage--fire .volpe {
+    --ac: var(--volpe-bg);
+  }
+  .pk-stage--compact {
+    min-height: calc(var(--size-row) * 2);
+    padding: var(--space-group);
+  }
+  .pk-stage svg,
+  .pk-stage img {
+    max-width: 100%;
+    max-height: var(--size-ring);
+    height: auto;
+  }
+  .pk-stage--compact img {
+    height: var(--size-tile);
+    max-height: var(--size-tile);
+  }
+  .pk-tails-inline {
+    display: inline-flex;
+    align-items: center;
+    height: var(--size-icon-sm);
+  }
+
+  /* MANTO hero card */
+  .pk-manto-grid {
+    display: grid;
+    gap: var(--space-region);
+    grid-template-columns: repeat(auto-fit, minmax(min(calc(var(--size-control-lg) * 6), 100%), 1fr));
+    align-items: start;
+  }
+  .pk-manto-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-group);
+    padding: var(--space-region);
+    background: var(--bg);
+    color: var(--tp);
+    border: var(--border-hairline) solid var(--line);
+    border-radius: var(--r-sm);
+  }
+  .pk-manto-stage img {
+    max-width: 100%;
+    height: var(--size-control);
+    width: auto;
+  }
+
+  /* Key-value definition list */
+  .pk-kv {
+    display: grid;
+    grid-template-columns: minmax(var(--size-toast-offset), auto) minmax(0, 1fr);
+    gap: var(--space-inline) var(--space-related);
+    font-size: var(--text-body);
+  }
+  .pk-kv dt {
+    font: var(--weight-label) var(--text-label)/1.4 var(--font-ui);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ts);
+  }
+  .pk-kv dd {
+    color: var(--tp);
+    min-width: 0;
+  }
+
+  /* House Coat swatches (100% CSS role tokens via data-volpe-coat on parent grid) */
+  .pk-sw {
+    padding: var(--space-8);
+    gap: var(--space-8);
+  }
+  .pk-sw__chip {
+    min-height: var(--size-stepper-val);
+    padding: var(--space-8) var(--space-12);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-8);
+    border: var(--border-hairline) solid var(--line);
+    border-radius: var(--r-sm);
+    font: var(--weight-title) var(--text-label)/1 var(--family-jetbrains-mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .pk-sw--bg { background: var(--volpe-bg); color: var(--volpe-ink); }
+  .pk-sw--s1 { background: var(--volpe-s1); color: var(--volpe-ink); }
+  .pk-sw--s2 { background: var(--volpe-s2); color: var(--volpe-ink); }
+  .pk-sw--ink { background: var(--volpe-ink); color: var(--volpe-bg); }
+  .pk-sw--ink2 { background: var(--volpe-ink-2); color: var(--volpe-bg); }
+  .pk-sw--ac { background: var(--volpe-ac); color: var(--ac-text); }
+  .pk-sw__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-inline);
+    padding: var(--space-inline);
+  }
+
+  /* Typography specimens */
+  .pk-type-row {
+    display: grid;
+    grid-template-columns: minmax(0, calc(var(--size-row) * 3.5)) minmax(0, 1fr);
+    gap: var(--space-group);
+    align-items: baseline;
+  }
+  .pk-spec-display {
+    font: var(--weight-title) var(--text-hero)/var(--leading-tight) var(--family-geist);
+    letter-spacing: var(--tracking-display);
+    color: var(--tp);
+  }
+  .pk-spec-mono {
+    font: var(--weight-regular) var(--text-read)/var(--leading-normal) var(--family-jetbrains-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--tp);
+  }
+  .pk-spec-read {
+    font: var(--weight-regular) var(--text-read)/var(--leading-read) var(--family-ibm-plex-sans);
+    color: var(--tp);
+    max-width: var(--layout-measure);
+  }
+
+  /* Rules lists */
+  .pk-rule--ok .ds-kicker { color: var(--ok); }
+  .pk-rule--no .ds-kicker { color: var(--err); }
+  .pk-list {
+    padding-left: var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    color: var(--ts);
+  }
+
+  /* Social previews */
+  .pk-social-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: var(--border-hairline) solid var(--line);
+    border-radius: var(--r-sm);
+  }
+
+  /* Press copy */
+  .pk-copy-body {
+    color: var(--tp);
+    max-width: var(--layout-measure);
+  }
+  .pk-dl-row {
+    margin-top: auto;
+  }
+
+  @container (max-width: 600px) {
+    .pk-type-row { grid-template-columns: 1fr; }
+    .pk-kv { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+<main>
+  <div class="ds-page ds-page--wide">
+    <!-- HERO -->
+    <section class="ds-plate" aria-label="VOLPE studio brand book">
+      <div class="ds-plate__meta">
+        <span>VOLPE STUDIO // BRAND BOOK &amp; PRESSKIT</span>
+        <span>ROTTERDAM, NL · REV 2027-01-01</span>
+      </div>
+      <div class="pk-hero-mark">
+        <div id="hero-inc"></div>
+        <div id="hero-tails" class="pk-hero-tails" title="Studio maturity: 5 of 9 tails"></div>
+      </div>
+      <p class="ds-plate__lead">Independent software studio building opinionated, local-first tools, united by MANTO, an app-agnostic design system. One fox, many coats.</p>
+      <p class="pk-hero-values">Verified · Opinionated · Local-first · Private · Ethical</p>
+      <div class="ds-cluster">
+        <a class="ds-btn ds-btn--primary pk-btn-auto" href="#marks">Browse &amp; download logos</a>
+        <a class="ds-btn" href="PRESSKIT.md">Open plain-text PRESSKIT.md</a>
+        <button class="ds-btn" id="replay-fire" type="button">Replay fox fire</button>
+      </div>
+      <nav class="ds-chips" aria-label="Sections">
+        <a class="ds-chip" href="#marks">01 Marks</a>
+        <a class="ds-chip" href="#manto">02 MANTO &amp; Family</a>
+        <a class="ds-chip" href="#coat">03 House Coat</a>
+        <a class="ds-chip" href="#type">04 Typography</a>
+        <a class="ds-chip" href="#rules">05 Rules</a>
+        <a class="ds-chip" href="#social">06 Social &amp; Icons</a>
+        <a class="ds-chip" href="#facts">07 Fact Sheet</a>
+      </nav>
+    </section>
+
+    <!-- 01 // LOGO SYSTEM -->
+    <section class="ds-sec-block" id="marks">
+      <div class="ds-sechead-bar">
+        <div class="ds-sechead-bar__title">
+          <span class="ds-kicker">01 // Logo System (D-039)</span>
+          <h2 class="ds-headline">VOLPE Studio Marks</h2>
+        </div>
+        <div class="ds-seg" role="group" aria-label="Stage background">
+          <button class="ds-seg__opt is-on" type="button" data-stage="dark" aria-pressed="true">On Den</button>
+          <button class="ds-seg__opt" type="button" data-stage="light" aria-pressed="false">On Paper</button>
+          <button class="ds-seg__opt" type="button" data-stage="fire" aria-pressed="false">On Kitsunebi</button>
+        </div>
+      </div>
+      <p class="ds-small pk-note">Every mark grows from the same 5x5 dot-matrix grid (10-unit pitch, 8.2 dot). The top two cells of the V are the fox ears and carry the Kitsunebi vermilion accent. Click any format link below to download.</p>
+      <div class="ds-autogrid" id="studio-grid"></div>
+    </section>
+
+    <!-- 02 // MANTO & FAMILY -->
+    <section class="ds-sec-block" id="manto">
+      <div class="ds-sechead-bar">
+        <div class="ds-sechead-bar__title">
+          <span class="ds-kicker">02 // Architecture &amp; Lockups (D-002, D-017)</span>
+          <h2 class="ds-headline">MANTO by VOLPE &amp; The Family</h2>
+        </div>
+      </div>
+      <p class="ds-small pk-note">Every product and stack element uses one lockup rule: <code>&lt;element&gt; by VOLPE</code>. The element name is always the largest thing; the VOLPE wordmark acts as a signature at 0.7x cap height or less.</p>
+
+      <article class="ds-card pk-manto-grid">
+        <div class="pk-manto-stage" id="manto-stage" data-volpe-coat="dark">
+          <img id="manto-lockup-img" src="assets/svg/family/manto-by-volpe-dark.svg" alt="MANTO by VOLPE horizontal lockup">
+          <div id="manto-live-byline"></div>
+          <div class="ds-chips">
+            <a class="ds-chip" href="assets/svg/family/manto-by-volpe-dark.svg" download>Lockup Dark SVG</a>
+            <a class="ds-chip" href="assets/svg/family/manto-by-volpe-light.svg" download>Lockup Light SVG</a>
+            <a class="ds-chip" href="assets/svg/family/manto-by-volpe-stack-dark.svg" download>Stacked SVG</a>
+            <a class="ds-chip" href="assets/png/manto-by-volpe-dark.png" download>PNG 1200w</a>
+            <a class="ds-chip" href="assets/svg/family/manto-mark-dark.svg" download>M-Tile SVG</a>
+          </div>
+        </div>
+        <div class="ds-stack ds-stack--related">
+          <span class="ds-kicker">Design System // MAN-toh ("coat")</span>
+          <h3 class="ds-headline">MANTO by VOLPE</h3>
+          <p class="ds-small">App-agnostic interface recipe: one W3C token source, framework-free layered CSS, two skins, five independent axes, contrast auditing and touch-first motion recipes with zero dependencies.</p>
+          <dl class="pk-kv">
+            <dt>Skins</dt><dd>Terminal (square, mono) &amp; Studio (4/6/8px soft, Geist)</dd>
+            <dt>Five axes</dt><dd><code>data-theme</code>, <code>data-style</code>, <code>data-type</code>, <code>data-motion</code>, <code>data-density</code></dd>
+            <dt>Themes</dt><dd>Tokyo Night, Gruvbox, Osaka Jade, Tsukuyomi, Jet Grind Radio, Flexoki Light</dd>
+            <dt>Live preview</dt><dd><a href="https://volpeinc.github.io/manto-ds-public/" target="_blank" rel="noreferrer">volpeinc.github.io/manto-ds-public</a></dd>
+          </dl>
+        </div>
+      </article>
+
+      <div class="ds-autogrid ds-autogrid--tight" id="family-grid"></div>
+    </section>
+
+    <!-- 03 // VOLPE HOUSE COAT -->
+    <section class="ds-sec-block" id="coat">
+      <div class="ds-sechead-bar">
+        <div class="ds-sechead-bar__title">
+          <span class="ds-kicker">03 // Studio Styling (D-038)</span>
+          <h2 class="ds-headline">VOLPE House Coat</h2>
+        </div>
+      </div>
+      <p class="ds-small pk-note">While MANTO adapts to each app, VOLPE's own surfaces (presskit, GitHub, social cards, print) wear one coat: warm charcoal ("Den") and uncoated archival paper ("Paper"), lit by Kitsunebi fox-vermilion. Click any swatch to copy its hex.</p>
+
+      <div class="ds-stack ds-stack--related">
+        <h3 class="ds-label">Den (Dark Coat)</h3>
+        <div class="ds-autogrid ds-autogrid--tight" id="sw-dark" data-volpe-coat="dark"></div>
+      </div>
+
+      <div class="ds-stack ds-stack--related">
+        <h3 class="ds-label">Paper (Light Coat)</h3>
+        <div class="ds-autogrid ds-autogrid--tight" id="sw-light" data-volpe-coat="light"></div>
+      </div>
+    </section>
+
+    <!-- 04 // SELF-HOSTED TYPOGRAPHY -->
+    <section class="ds-sec-block" id="type">
+      <div class="ds-sechead-bar">
+        <div class="ds-sechead-bar__title">
+          <span class="ds-kicker">04 // Type System (D-010, D-038)</span>
+          <h2 class="ds-headline">Self-Hosted Typography</h2>
+        </div>
+      </div>
+      <p class="ds-small pk-note">Every typeface is self-hosted from MANTO's catalog under SIL OFL 1.1. No third-party font CDNs.</p>
+      <div class="ds-stack ds-stack--related">
+        <article class="ds-card pk-type-row">
+          <div class="ds-stack ds-stack--tight">
+            <strong class="ds-title">Geist</strong>
+            <span class="ds-small">Display &amp; Element Names · 700 / 800, -0.02em</span>
+          </div>
+          <div class="pk-spec-display">MANTO by VOLPE: One fox, many coats.</div>
+        </article>
+        <article class="ds-card pk-type-row">
+          <div class="ds-stack ds-stack--tight">
+            <strong class="ds-title">JetBrains Mono</strong>
+            <span class="ds-small">Specs, Tables, Coordinates · 400 / 700, tabular-nums</span>
+          </div>
+          <div class="pk-spec-mono">VLP-01 // 51.9244° N, 4.4777° E · 05/09 TAILS · #FF5C28</div>
+        </article>
+        <article class="ds-card pk-type-row">
+          <div class="ds-stack ds-stack--tight">
+            <strong class="ds-title">IBM Plex Sans</strong>
+            <span class="ds-small">Editorial &amp; Press Prose · 400 / 500, 65ch measure</span>
+          </div>
+          <div class="pk-spec-read">VOLPE builds focused, local-first software with no tracking, no dark patterns and no forced cloud lock-in.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 // LOGO & BRAND RULES -->
+    <section class="ds-sec-block" id="rules">
+      <div class="ds-sechead-bar">
+        <div class="ds-sechead-bar__title">
+          <span class="ds-kicker">05 // Guardrails (D-002, D-013, D-017)</span>
+          <h2 class="ds-headline">Logo &amp; Brand Rules</h2>
+        </div>
+      </div>
+      <div class="ds-autogrid ds-autogrid--wide">
+        <article class="ds-card pk-rule--ok">
+          <h3 class="ds-kicker">Do</h3>
+          <ul class="pk-list">
+            <li>Keep at least 1 grid dot (10 units) of clear space on all sides.</li>
+            <li>Use pixel-snapped <code>sm</code> (14px) or <code>md</code> (19px) marks for small UI lockups; use vector marks at 24px and up.</li>
+            <li>Always write <code>&lt;element&gt; by VOLPE</code> with the element name larger than the VOLPE signature.</li>
+            <li>Use <code>*-clean.svg</code> (no ghost grid) for silkscreen, vinyl stickers and embroidery.</li>
+            <li>Write VOLPE in all capitals in lockups, and "Volpe" in running prose.</li>
+          </ul>
+        </article>
+        <article class="ds-card pk-rule--no">
+          <h3 class="ds-kicker">Do Not</h3>
+          <ul class="pk-list">
+            <li>Never outline the dots, apply drop shadows, gradients or bevels, or stretch the 5x5 grid.</li>
+            <li>Never set VOLPE in a standard font in place of the dot-matrix wordmark.</li>
+            <li>Never recolour the two fox ears away from the active accent token (or monochrome ink).</li>
+            <li>Never use "Volpe Inc." in a product lockup or legal contract (stamp graphic only, D-013).</li>
+            <li>Never mix the personal robnamnam fox avatar into a VOLPE studio lockup.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 // SOCIAL CARDS, BANNERS & FAVICONS -->
+    <section class="ds-sec-block" id="social">
+      <div class="ds-sechead-bar">
+        <div class="ds-sechead-bar__title">
+          <span class="ds-kicker">06 // Ready-to-Ship Exports</span>
+          <h2 class="ds-headline">Social Cards, Banners &amp; Favicons</h2>
+        </div>
+      </div>
+      <div class="ds-autogrid ds-autogrid--wide" id="social-grid"></div>
+      <article class="ds-card">
+        <div class="ds-card__head">
+          <h3 class="ds-title">Favicons &amp; Avatars</h3>
+          <span class="ds-small">SVG + ICO + PNG (16px to 1024px)</span>
+        </div>
+        <div class="ds-chips" id="icon-links"></div>
+      </article>
+    </section>
+
+    <!-- 07 // FACT SHEET & BOILERPLATE -->
+    <section class="ds-sec-block" id="facts">
+      <div class="ds-sechead-bar">
+        <div class="ds-sechead-bar__title">
+          <span class="ds-kicker">07 // Press Copy &amp; Facts</span>
+          <h2 class="ds-headline">Fact Sheet &amp; Boilerplate</h2>
+        </div>
+      </div>
+      <div class="ds-autogrid ds-autogrid--wide">
+        <article class="ds-card">
+          <div class="ds-card__head">
+            <span class="ds-kicker">One-liner</span>
+            <button class="ds-btn" data-copy="bio-1" type="button">Copy</button>
+          </div>
+          <p class="pk-copy-body" id="bio-1">VOLPE is an independent software studio in Rotterdam building opinionated, local-first tools for calisthenics, music hardware and printmaking, united by MANTO, an app-agnostic design system.</p>
+        </article>
+        <article class="ds-card">
+          <div class="ds-card__head">
+            <span class="ds-kicker">Short Bio (45 words)</span>
+            <button class="ds-btn" data-copy="bio-2" type="button">Copy</button>
+          </div>
+          <p class="pk-copy-body" id="bio-2">VOLPE (VOL-peh, Italian for fox) is an independent software studio founded by Roberto Magnanini in Rotterdam. Its tools are Verified, Opinionated, Local-first, Private and Ethical. Every app is built on MANTO, VOLPE's zero-dependency design system with two skins, five independent axes and touch-first motion recipes.</p>
+        </article>
+      </div>
+      <article class="ds-card">
+        <div class="ds-card__head">
+          <span class="ds-kicker">Fact Sheet (as of 2027-01-01)</span>
+          <a class="ds-btn" href="PRESSKIT.md" download>Download PRESSKIT.md</a>
+        </div>
+        <dl class="pk-kv">
+          <dt>Studio</dt><dd>VOLPE (pronounced VOL-peh)</dd>
+          <dt>Founder</dt><dd>Roberto Magnanini (robnamnam)</dd>
+          <dt>Location</dt><dd>Rotterdam, Netherlands</dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/volpeinc" target="_blank" rel="noreferrer">https://github.com/volpeinc</a></dd>
+          <dt>Flagship apps</dt><dd>GRAVVA (calisthenics tracker), SP404-MANAGER (sample librarian), SERIGRAPH (silkscreen prep)</dd>
+          <dt>Nine-tails</dt><dd>1 embryo · 2 to 3 prototype · 4 to 5 public/shared · 6 to 7 stable · 8 to 9 mature</dd>
+        </dl>
+      </article>
+    </section>
+  </div>
+</main>
+<div class="ds-toast" id="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="../brand/volpe.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/app-shell.js"></script>
+<script src="../js/studio-chrome.js"></script>
+<script src="changelog.js"></script>
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  // 1. Unified MANTO studio chrome (ONE Look button in topbar, persisted across pages)
+  const chrome = MANTO.studioChrome({ style: 'terminal', look: 'coat:dark' });
+  const places = MANTO.studioPlaces({
+    hub: '../index.html',
+    kit: '../docs/kit.html',
+    foundations: '../docs/index.html',
+    presskit: 'index.html',
+    starter: '../template/index.html',
+  });
+  MANTO.shell(document.getElementById('app'), {
+    name: 'PRESSKIT',
+    tails: 5,
+    about: 'VOLPE studio brand book and presskit',
+    changelog: CHANGELOG,
+    places,
+    current: 'presskit',
+    status: 'Rev 2027-01-01',
+    actions: [chrome.action],
+  });
+
+  // Sync MANTO preview stage with active light/dark look
+  function syncMantoStage(state) {
+    const isLight = state.look === 'coat:light' || state.look === 'theme:flexoki-light';
+    const coat = isLight ? 'light' : 'dark';
+    const stage = $('#manto-stage');
+    if (stage) stage.dataset.volpeCoat = coat;
+    const img = $('#manto-lockup-img');
+    if (img) img.src = `assets/svg/family/manto-by-volpe-${coat}.svg`;
+  }
+  syncMantoStage(chrome.state);
+  chrome.onChange(syncMantoStage);
+
+  // Toast helper using native .ds-toast
+  const toastEl = $('#toast');
+  let toastTimer = null;
+  let hideTimer = null;
+  function toast(msg) {
+    clearTimeout(toastTimer);
+    clearTimeout(hideTimer);
+    toastEl.textContent = msg;
+    toastEl.classList.remove('is-leaving');
+    toastEl.hidden = false;
+    toastTimer = setTimeout(() => {
+      toastEl.classList.add('is-leaving');
+      hideTimer = setTimeout(() => {
+        toastEl.hidden = true;
+        toastEl.classList.remove('is-leaving');
+      }, 200);
+    }, 1800);
+  }
+
+  // Render inline marks via VOLPE runtime
+  $('#hero-inc').innerHTML = VOLPE.inc('volpe-fire');
+  $('#hero-tails').innerHTML = VOLPE.tails(5);
+  $('#manto-live-byline').innerHTML = VOLPE.byline('MANTO', { fire: true, lg: true });
+
+  $('#replay-fire').addEventListener('click', () => {
+    if (MANTO.reduced()) {
+      toast('Reduced motion is enabled (fox fire skipped per D-026)');
+      return;
+    }
+    const el = $('#hero-inc');
+    el.innerHTML = '';
+    void el.offsetWidth;
+    el.innerHTML = VOLPE.inc('volpe-fire');
+    const mb = $('#manto-live-byline');
+    mb.innerHTML = '';
+    void mb.offsetWidth;
+    mb.innerHTML = VOLPE.byline('MANTO', { fire: true, lg: true });
+    toast('Fox fire ignited');
+  });
+
+  // 01 // Studio marks gallery
+  const STUDIO = [
+    { id: 'volpe-wordmark', title: 'Wordmark (Grid)', meta: '290x50 · ghost grid', desc: 'Primary studio wordmark with ghost cells and Kitsunebi fox ears.', render: () => VOLPE.wordmark() },
+    { id: 'volpe-wordmark-clean', title: 'Wordmark (Clean)', meta: '290x50 · solid dots', desc: 'Ghost-free mark for silkscreen print, vinyl stickers and embroidery.', img: (s) => `assets/svg/studio/volpe-wordmark-clean-${s === 'dark' ? 'dark' : 'light'}.svg` },
+    { id: 'volpe-monogram', title: 'Fox-V Monogram', meta: '50x50 · 1:1', desc: 'The V alone reads as a fox head: pointed snout, two lit ears.', render: () => VOLPE.monogram() },
+    { id: 'volpe-emblem', title: 'Studio Emblem', meta: '100x100 · framed', desc: 'Framed square tile with corner registration ticks for avatars and favicons.', render: () => VOLPE.emblem() },
+    { id: 'volpe-inc', title: 'VOLPE INC. Stamp', meta: '392x74 · hardware plate', desc: 'Boxed spec-plate stamp. Graphic styling only, never a legal name (D-013).', render: () => VOLPE.inc() },
+    { id: 'volpe-seal', title: 'Studio Seal', meta: '392x134 · spec seal', desc: 'Full stamp pairing wordmark, nine-tails maturity, fox-V and Rotterdam mark.', render: () => VOLPE.seal() },
+  ];
+
+  let stageMode = 'dark';
+  function renderStudio() {
+    const coat = stageMode === 'light' ? 'light' : 'dark';
+    const fireCls = stageMode === 'fire' ? ' pk-stage--fire' : '';
+    $('#studio-grid').innerHTML = STUDIO.map((m) => `
+      <article class="ds-card">
+        <div class="pk-stage${fireCls}" data-volpe-coat="${coat}">
+          ${m.render ? m.render() : `<img src="${m.img(stageMode)}" alt="${m.title}">`}
+        </div>
+        <div class="ds-card__head">
+          <h3 class="ds-title">${m.title}</h3>
+          <span class="ds-small">${m.meta}</span>
+        </div>
+        <p class="ds-small">${m.desc}</p>
+        <div class="ds-chips pk-dl-row">
+          <a class="ds-chip" href="assets/svg/studio/${m.id}-dark.svg" download>SVG Dark</a>
+          <a class="ds-chip" href="assets/svg/studio/${m.id}-light.svg" download>SVG Light</a>
+          <a class="ds-chip" href="assets/svg/studio/${m.id}-mono.svg" download>SVG Mono</a>
+          <a class="ds-chip" href="assets/png/${m.id}-dark.png" download>PNG Dark</a>
+          <a class="ds-chip" href="assets/png/${m.id}-light.png" download>PNG Light</a>
+        </div>
+      </article>
+    `).join('');
+  }
+  renderStudio();
+  $$('[data-stage]').forEach((b) => b.addEventListener('click', () => {
+    stageMode = b.dataset.stage;
+    $$('[data-stage]').forEach((x) => {
+      const on = x === b;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-pressed', String(on));
+    });
+    renderStudio();
+  }));
+
+  // 02 // Family grid
+  const FAMILY = [
+    { id: 'manto', name: 'MANTO', pron: 'MAN-toh', meaning: 'coat', tails: 3, role: 'Design system' },
+    { id: 'tana', name: 'TANA', pron: 'TAH-nah', meaning: 'fox den', tails: 1, role: 'Platform & sync' },
+    { id: 'coda', name: 'CODA', pron: 'KOH-dah', meaning: 'tail', tails: 2, role: 'Changelog & CLI' },
+    { id: 'traccia', name: 'TRACCIA', pron: 'TRAH-chah', meaning: 'trail', tails: 1, role: 'Privacy-first data' },
+    { id: 'fiuto', name: 'FIUTO', pron: 'FYOO-toh', meaning: 'scent', tails: 1, role: 'AI layer' },
+  ];
+  $('#family-grid').innerHTML = FAMILY.map((f) => `
+    <article class="ds-card">
+      <div class="pk-stage pk-stage--compact" data-volpe-coat="dark">
+        <img src="assets/svg/family/${f.id}-mark-dark.svg" alt="${f.name} tile">
+      </div>
+      <div class="ds-card__head">
+        <h3 class="ds-title">${f.name}</h3>
+        <span class="pk-tails-inline">${VOLPE.tails(f.tails)}</span>
+      </div>
+      <span class="ds-small">${f.pron} · "${f.meaning}" · ${f.tails}/9</span>
+      <p class="ds-small">${f.role}</p>
+      <div class="ds-chips pk-dl-row">
+        <a class="ds-chip" href="assets/svg/family/${f.id}-mark-dark.svg" download>Tile</a>
+        <a class="ds-chip" href="assets/svg/family/${f.id}-by-volpe-dark.svg" download>Lockup</a>
+        <a class="ds-chip" href="assets/png/${f.id}-by-volpe-dark.png" download>PNG</a>
+      </div>
+    </article>
+  `).join('');
+
+  // 03 // Swatches (role classes, zero inline styles)
+  const SW_DARK = [
+    ['Ground (Den)', '#111113', 'pk-sw--bg', '--volpe-bg'],
+    ['Surface 1', '#18181B', 'pk-sw--s1', '--volpe-s1'],
+    ['Surface 2', '#222226', 'pk-sw--s2', '--volpe-s2'],
+    ['Ink Primary', '#F3F1EC', 'pk-sw--ink', '--volpe-ink'],
+    ['Ink Secondary', '#A3A09A', 'pk-sw--ink2', '--volpe-ink-2'],
+    ['Kitsunebi', '#FF5C28', 'pk-sw--ac', '--volpe-ac'],
+  ];
+  const SW_LIGHT = [
+    ['Ground (Paper)', '#F4F1EA', 'pk-sw--bg', '--volpe-bg'],
+    ['Surface 1', '#EBE7DD', 'pk-sw--s1', '--volpe-s1'],
+    ['Surface 2', '#E2DDD1', 'pk-sw--s2', '--volpe-s2'],
+    ['Ink Primary', '#141416', 'pk-sw--ink', '--volpe-ink'],
+    ['Ink Secondary', '#4E4C47', 'pk-sw--ink2', '--volpe-ink-2'],
+    ['Kitsunebi Ink', '#B5340C', 'pk-sw--ac', '--volpe-ac'],
+  ];
+  function renderSwatches(id, list) {
+    $(id).innerHTML = list.map(([name, hex, cls, tok]) => `
+      <button class="ds-card ds-card--press pk-sw" type="button" data-hex="${hex}">
+        <div class="pk-sw__chip ${cls}"><span>${hex}</span><span>COPY</span></div>
+        <div class="pk-sw__meta">
+          <strong class="ds-title">${name}</strong>
+          <span class="ds-small">${tok}</span>
+        </div>
+      </button>
+    `).join('');
+  }
+  renderSwatches('#sw-dark', SW_DARK);
+  renderSwatches('#sw-light', SW_LIGHT);
+
+  document.addEventListener('click', (e) => {
+    const sw = e.target.closest('[data-hex]');
+    if (sw) {
+      navigator.clipboard?.writeText(sw.dataset.hex);
+      toast('Copied ' + sw.dataset.hex);
+    }
+    const cp = e.target.closest('[data-copy]');
+    if (cp) {
+      const target = document.getElementById(cp.dataset.copy);
+      if (target) {
+        navigator.clipboard?.writeText(target.textContent.trim());
+        toast('Copied press copy');
+      }
+    }
+  });
+
+  // 06 // Social cards
+  const SOCIAL = [
+    { id: 'og-volpe-dark-1200x630', title: 'VOLPE OpenGraph (Den)', meta: '1200x630' },
+    { id: 'og-volpe-light-1200x630', title: 'VOLPE OpenGraph (Paper)', meta: '1200x630' },
+    { id: 'og-manto-dark-1200x630', title: 'MANTO by VOLPE OpenGraph (Den)', meta: '1200x630' },
+    { id: 'og-manto-light-1200x630', title: 'MANTO by VOLPE OpenGraph (Paper)', meta: '1200x630' },
+    { id: 'github-banner-1280x640', title: 'VOLPE GitHub Org Banner', meta: '1280x640' },
+  ];
+  $('#social-grid').innerHTML = SOCIAL.map((s) => `
+    <article class="ds-card">
+      <img class="pk-social-img" src="assets/social/${s.id}.png" alt="${s.title}">
+      <div class="ds-card__head">
+        <h3 class="ds-title">${s.title}</h3>
+        <span class="ds-small">${s.meta}</span>
+      </div>
+      <div class="ds-chips pk-dl-row">
+        <a class="ds-chip" href="assets/social/${s.id}.png" download>PNG</a>
+        <a class="ds-chip" href="assets/social/${s.id}.svg" download>SVG</a>
+      </div>
+    </article>
+  `).join('');
+
+  // Icon links
+  const ICONS = [
+    ['Adaptive favicon.svg', 'assets/icons/favicon.svg'],
+    ['Multi-size favicon.ico', 'assets/icons/favicon.ico'],
+    ['favicon-32.png', 'assets/icons/favicon-32.png'],
+    ['apple-touch-icon-180.png', 'assets/icons/apple-touch-icon-180.png'],
+    ['github-avatar-512.png', 'assets/icons/github-avatar-512.png'],
+    ['avatar-dark-1024.png', 'assets/icons/avatar-dark-1024.png'],
+    ['avatar-light-1024.png', 'assets/icons/avatar-light-1024.png'],
+  ];
+  $('#icon-links').innerHTML = ICONS.map(([label, href]) => `<a class="ds-chip" href="${href}" download>${label}</a>`).join('');
+})();
+</script>
+</body>
+</html>

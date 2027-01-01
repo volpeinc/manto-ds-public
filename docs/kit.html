@@ -1,20 +1,19 @@
 <!doctype html>
 <!-- The bench: every part and screen, at desktop and phone width side by side. Works from file://. -->
-<html lang="en" data-theme="tokyo-night" data-style="studio">
+<html lang="en" data-volpe-coat="dark" data-style="terminal" data-theme="tokyo-night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111113">
 <title>MANTO kit, desktop and phone</title>
 <link rel="stylesheet" href="../css/index.css">
 <link rel="stylesheet" href="../css/domains/training.css">
-<link rel="stylesheet" href="../brand/volpe.css">
 <style>
   body { padding: 0; }
-  #app { display: flex; flex-direction: column; height: 100dvh; }
-  main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-  .bench-bar { padding: var(--space-8) var(--space-16); }
+  #app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+  main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding: var(--space-16); gap: var(--space-16); }
   .bench-bar select { width: auto; flex: none; }
-  .bench-views { flex: 1; min-height: 0; display: flex; gap: var(--space-16); padding: var(--space-16); overflow: auto; }
+  .bench-views { flex: 1; min-height: 0; display: flex; gap: var(--space-16); overflow: auto; }
   .bench-views figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
   .bench-views iframe { flex: 1; width: 100%; border: var(--border-hairline) solid var(--line); border-radius: var(--r); background: var(--bg); }
   #desk { flex: 1 0 640px; }
@@ -27,12 +26,16 @@
 <body>
 <div id="app">
   <main>
-    <div class="bench-bar ds-cluster">
-      <select id="section" class="ds-input ds-input--select" aria-label="Section"></select>
-      <button class="ds-chip" id="prev">Previous</button><button class="ds-chip" id="next">Next</button>
-      <span class="ds-chips" id="views" role="group" aria-label="View"></span>
-      <span class="ds-chips" id="skins" role="group" aria-label="Skin"></span>
-      <select id="theme" class="ds-input ds-input--select" aria-label="Theme"></select>
+    <div class="ds-studio-bar bench-bar">
+      <div class="ds-studio-bar__group">
+        <span class="ds-kicker">01 // Kit Bench</span>
+        <select id="section" class="ds-input ds-input--select" aria-label="Section"></select>
+        <button class="ds-chip" id="prev" type="button">Previous</button>
+        <button class="ds-chip" id="next" type="button">Next</button>
+      </div>
+      <div class="ds-studio-bar__group">
+        <span class="ds-chips" id="views" role="group" aria-label="View"></span>
+      </div>
     </div>
     <div class="bench-views" id="stage" data-view="both">
       <figure id="desk"><figcaption class="ds-label">Desktop</figcaption><iframe title="Desktop preview"></iframe></figure>
@@ -43,35 +46,62 @@
 <script src="../brand/volpe.js"></script>
 <script src="../js/core.js"></script>
 <script src="../js/app-shell.js"></script>
+<script src="../js/studio-chrome.js"></script>
 <script src="changelog.js"></script>
 <script src="sections/manifest.js"></script>
 <script>
   const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.hash.slice(1));
-  const state = { s: q.get('s') || MANTO_KIT.sections[0][0], view: q.get('view') || 'both', style: q.get('style') || 'studio', theme: q.get('theme') || 'tokyo-night' };
+  const chrome = MANTO.studioChrome();
+  const state = { s: q.get('s') || MANTO_KIT.sections[0][0], view: q.get('view') || 'both' };
   const opt = (v, t) => new Option(t, v);
   MANTO_KIT.sections.forEach(([id, t]) => $('section').add(opt(id, t)));
-  ['tokyo-night', 'gruvbox', 'osaka-jade', 'tsukuyomi', 'jet-grind-radio', 'flexoki-light'].forEach((t) => $('theme').add(opt(t, t)));
-  const chips = (host, key, values) => values.forEach((v) => {
-    const b = document.createElement('button'); b.className = 'ds-chip'; b.textContent = v[0].toUpperCase() + v.slice(1); b.dataset[key] = v;
-    b.onclick = () => { state[key] = v; draw(); }; $(host).append(b);
+  ['both', 'desktop', 'phone'].forEach((v) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ds-chip';
+    b.textContent = v[0].toUpperCase() + v.slice(1);
+    b.dataset.view = v;
+    b.onclick = () => { state.view = v; draw(); };
+    $('views').append(b);
   });
-  chips('views', 'view', ['both', 'desktop', 'phone']);
-  chips('skins', 'style', ['studio', 'terminal']);
   let shown = '';
   function draw() {
-    document.documentElement.dataset.theme = state.theme; document.documentElement.dataset.style = state.style;
-    $('section').value = state.s; $('theme').value = state.theme; $('stage').dataset.view = state.view;
-    for (const key of ['view', 'style']) document.querySelectorAll(`button[data-${key}]`).forEach((b) => { const on = b.dataset[key] === state[key]; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+    const { style, look, entry } = chrome.state;
+    const theme = entry && entry.kind === 'theme' ? entry.value : (look === 'coat:light' ? 'flexoki-light' : 'tokyo-night');
+    $('section').value = state.s;
+    $('stage').dataset.view = state.view;
+    document.querySelectorAll('button[data-view]').forEach((b) => {
+      const on = b.dataset.view === state.view;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
     const page = (MANTO_KIT.sections.find((x) => x[0] === state.s) || [])[2];
-    const url = `${page || 'preview.html'}?s=${state.s}&theme=${state.theme}&style=${state.style}`;
+    const url = `${page || 'preview.html'}?s=${encodeURIComponent(state.s)}&style=${encodeURIComponent(style)}&look=${encodeURIComponent(look)}&theme=${encodeURIComponent(theme)}`;
     if (url !== shown) { document.querySelectorAll('iframe').forEach((f) => { f.src = url; }); shown = url; }
-    history.replaceState(null, '', `#${new URLSearchParams(state)}`);
+    history.replaceState(null, '', `#${new URLSearchParams({ s: state.s, view: state.view, style, look })}`);
   }
   const step = (d) => { const ids = MANTO_KIT.sections.map((x) => x[0]); state.s = ids[(ids.indexOf(state.s) + d + ids.length) % ids.length]; draw(); };
-  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  $('prev').onclick = () => step(-1);
+  $('next').onclick = () => step(1);
   $('section').onchange = (e) => { state.s = e.target.value; draw(); };
-  $('theme').onchange = (e) => { state.theme = e.target.value; draw(); };
-  MANTO.shell($('app'), { name: 'MANTO', tails: 3, about: 'Kit bench, desktop and phone', changelog: CHANGELOG, status: 'Local', places: [{ id: 'all', label: 'All', href: '../index.html' }, { id: 'kit', label: 'Kit', href: 'kit.html' }, { id: 'review', label: 'Foundations', href: 'index.html' }], current: 'kit' });
+  chrome.onChange(() => draw());
+  const places = MANTO.studioPlaces({
+    hub: '../index.html',
+    kit: 'kit.html',
+    foundations: 'index.html',
+    presskit: '../presskit/index.html',
+    starter: '../template/index.html',
+  });
+  MANTO.shell($('app'), {
+    name: 'MANTO',
+    tails: 3,
+    about: 'Kit bench, desktop and phone',
+    changelog: CHANGELOG,
+    status: 'Local',
+    places,
+    current: 'kit',
+    actions: [chrome.action],
+  });
   draw();
 </script>
 </body>
