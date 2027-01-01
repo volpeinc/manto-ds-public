@@ -422,6 +422,12 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
       <div class="demo" style="font-size: calc(var(--text-hero) * 1.4)" id="b-mono"></div>
       <div class="demo" style="font-size: var(--text-hero)" id="b-tails"></div>
     </div>
+    <div class="sub">Studio marks: emblem, VOLPE INC. stamp, studio seal (D-039)</div>
+    <div class="states wide">
+      <div class="demo" style="font-size: calc(var(--text-hero) * 1.6)" id="b-emblem"></div>
+      <div class="demo" style="font-size: var(--text-hero)" id="b-inc"></div>
+      <div class="demo" style="font-size: calc(var(--text-hero) * 1.8)" id="b-seal"></div>
+    </div>
     <div class="sub">Lockup: inline, stacked, large, fox fire</div>
     <div class="states wide">
       <div class="demo" id="b-l1"></div><div class="demo" id="b-l2"></div><div class="demo" id="b-l3"></div><div class="demo" id="b-l4"></div>
@@ -470,6 +476,11 @@ section.doc > .lead { color: var(--ts); margin-bottom: var(--space-16); max-widt
 <tr><td>D-031</td><td>Rounded style: one subtle corner family, no pills; named studio (D-032)</td><td>corner check</td></tr>
 <tr><td>D-030</td><td>Geometry is measured: closed borders, spacing roles, one corner family, no scrollbars</td><td>geometry check</td></tr>
   <tr><td>D-037</td><td>Soft selection is an opt-in variant; the filled and outlined current item stays the default</td><td>data-selection="soft"</td></tr>
+<tr><td>D-035</td><td>MANTO core is generic; domain packs live in css/domains/, app assets in apps/</td><td>css/domains/, apps/</td></tr>
+<tr><td>D-036</td><td>Reading parts: back slot, phone dock, workspace, quick panel, grouped search, code block</td><td>Kit bench, reading screens</td></tr>
+<tr><td>D-038</td><td>VOLPE house coat: warm charcoal Den, archival Paper, Kitsunebi vermilion accent</td><td><code>brand/volpe-tokens.css</code>, presskit</td></tr>
+<tr><td>D-039</td><td>Expanded 5x5 dot-matrix logo system: emblem, VOLPE INC. stamp, studio seal, family tiles</td><td>Brand section, <code>brand/</code></td></tr>
+<tr><td>D-040</td><td>VOLPE presskit: interactive HTML brand book, PRESSKIT.md, SVG/PNG/icon/social exports</td><td><code>volpe/presskit/</code></td></tr>
 <tr><td>D-029</td><td>One markup for phone and desktop, full kit of parts and recipes</td><td>Kit bench, recipes</td></tr>
 <tr><td>D-028</td><td>App frame built from data: fixed heights, status bar, one version source</td><td>Frame section, this page, starter app</td></tr>
   </tbody></table>
@@ -801,6 +812,9 @@ window.MANTO_DOCS = ({ id, title, rule, hint, html, init }) => {
   $('b-word').innerHTML=VOLPE.wordmark('ds-volpe')+'<p>'+VOLPE.wordmark('ds-volpe','md')+'</p><p>'+VOLPE.wordmark('ds-volpe','sm')+'</p>';
   $('b-mono').innerHTML=VOLPE.monogram('ds-volpe')+' '+VOLPE.monogram('ds-volpe','md')+' '+VOLPE.monogram('ds-volpe','sm');
   $('b-tails').innerHTML=[1,3,5,9].map(n=>VOLPE.tails(n,'ds-volpe')).join('&nbsp;&nbsp;');
+  $('b-emblem').innerHTML=VOLPE.emblem('ds-volpe');
+  $('b-inc').innerHTML=VOLPE.inc('ds-volpe');
+  $('b-seal').innerHTML=VOLPE.seal('ds-volpe');
   $('b-l1').innerHTML=VOLPE.byline('GRAVVA',{ds:true});
   $('b-l2').innerHTML=VOLPE.byline('SP404 MANAGER',{ds:true,stack:true});
   $('b-l3').innerHTML=VOLPE.byline('SERIGRAPH',{ds:true,lg:true});

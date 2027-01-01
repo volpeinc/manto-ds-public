@@ -17,9 +17,14 @@
 .ds-cursor::after { content: "_"; animation: ds-blink var(--dur-blink) steps(1) infinite; }
 @keyframes ds-blink { 50% { opacity: 0; } }
 
-/* Fox fire: the two ear cells of the VOLPE mark light once on load. Rare, so a keyframe is fine. */
-@keyframes ds-fire { from { opacity: var(--opacity-ghost); } }
+/* Fox fire (kitsunebi): the two ear cells of the VOLPE mark ignite once on load. Rare, so a keyframe is fine. */
+@keyframes ds-fire {
+  0% { opacity: var(--opacity-ghost); filter: brightness(0.6); }
+  35% { opacity: 1; filter: brightness(1.75) drop-shadow(0 0 var(--space-control) var(--ac)); }
+  100% { opacity: 1; filter: none; }
+}
 .ds-byline--fire .v-ear { animation: ds-fire var(--dur-slow) var(--ease-out) var(--dur-press) backwards; }
+.ds-byline--fire .v-ear:nth-of-type(n+2) { animation-delay: var(--dur-fast); }
 
 /* Celebration is the ONLY place overshoot is allowed */
 .ds-celebrate { transition: transform var(--dur-slow) var(--ease-bold); }

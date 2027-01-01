@@ -2,6 +2,10 @@
 
 Generated from docs/changelog.js.
 
+## 0.19.0, 2026-12-31
+
+- New: The Android target carries Geist, IBM Plex Sans, Fraunces, Nunito and Roboto Flex as TTF next to JetBrains Mono, so an app can offer a choice of type.
+
 ## 0.18.0, 2026-12-29
 
 - New: One index page lists every mockup: screens, parts, interactions and foundations. Kit and Foundations link back to it.

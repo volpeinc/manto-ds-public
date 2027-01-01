@@ -1,6 +1,16 @@
 window.CHANGELOG = {
  "releases": [
   {
+   "version": "0.19.0",
+   "date": "2026-12-31",
+   "items": [
+    {
+     "type": "new",
+     "text": "The Android target carries Geist, IBM Plex Sans, Fraunces, Nunito and Roboto Flex as TTF next to JetBrains Mono, so an app can offer a choice of type."
+    }
+   ]
+  },
+  {
    "version": "0.18.0",
    "date": "2026-12-29",
    "items": [
