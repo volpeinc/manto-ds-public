@@ -1,6 +1,24 @@
 window.CHANGELOG = {
  "releases": [
   {
+   "version": "0.21.0",
+   "date": "2027-01-02",
+   "items": [
+    {
+     "type": "new",
+     "text": "Login screens: sign in, sign up and reset password share one contract (data-auth, the ds-signin shell, one primary action, an error region, a privacy link and links between the three). template/screens/signup.html and reset.html are new; app-check enforces the contract on every login form."
+    },
+    {
+     "type": "new",
+     "text": "Menus: settings list rows with a value, a switch or a chevron (ds-settings), an action sheet built on the dialog (ds-actionsheet), and a callout for long text (ds-callout). Onboarding is a screen recipe in template/screens/onboarding.html."
+    },
+    {
+     "type": "fixed",
+     "text": "Hidden login regions (error notice, fields, primary action) stay hidden inside a login form."
+    }
+   ]
+  },
+  {
    "version": "0.20.0",
    "date": "2027-01-02",
    "items": [

@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- MANTO screen recipe: Sign up. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="den" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Sign up, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app app--bare" id="app">
+<main>
+  <form class="ds-signin ds-form" id="f" data-auth="signup" novalidate>
+    <div class="ds-stack ds-stack--tight">
+      <span class="ds-kicker">01 // Create account</span>
+      <h1 class="ds-signin__title" id="brand">App Name</h1>
+      <p class="ds-small">Create an account to sync across your devices.</p>
+    </div>
+    <div class="ds-notice ds-notice--err" id="signin-err" role="alert" hidden></div>
+    <label class="ds-formfield">
+      <span class="ds-formfield__label">Email</span>
+      <input class="ds-input" name="email" type="email" required autocomplete="username">
+    </label>
+    <label class="ds-formfield">
+      <span class="ds-formfield__label">Password</span>
+      <input class="ds-input" name="password" type="password" required minlength="8" autocomplete="new-password">
+    </label>
+    <button type="submit" class="ds-btn ds-btn--primary">Create account</button>
+    <span class="ds-signin__divider">or</span>
+    <div class="ds-signin__oauth">
+      <button type="button" class="ds-btn" id="google-btn">Continue with Google</button>
+    </div>
+    <div class="ds-cluster ds-cluster--between">
+      <a class="ds-small" href="info.html">About &amp; privacy</a>
+      <a class="ds-small" href="signin.html">Have an account? Sign in</a>
+    </div>
+  </form>
+</main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const look = q.get('look');
+if (look && look.startsWith('coat:')) { document.documentElement.dataset.volpeCoat = look.slice(5); }
+else if (look && look.startsWith('theme:')) { delete document.documentElement.dataset.volpeCoat; document.documentElement.dataset.theme = look.slice(6); }
+if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+if (q.get('style')) document.documentElement.dataset.style = q.get('style');
+if (window.VOLPE) document.getElementById('brand').innerHTML = VOLPE.byline('APP NAME', { ds: true, fire: true });
+const toast = MANTO.toasts();
+const errEl = document.getElementById('signin-err');
+MANTO.validate(document.getElementById('f'), {
+  onSubmit: () => { errEl.hidden = true; toast.push({ text: 'Account created' }); },
+});
+document.getElementById('google-btn').addEventListener('click', () => toast.push({ text: 'Continue with Google' }));
+</script>
+</body>
+</html>

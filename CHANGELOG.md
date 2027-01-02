@@ -2,6 +2,12 @@
 
 Generated from docs/changelog.js.
 
+## 0.21.0, 2027-01-02
+
+- New: Login screens: sign in, sign up and reset password share one contract (data-auth, the ds-signin shell, one primary action, an error region, a privacy link and links between the three). template/screens/signup.html and reset.html are new; app-check enforces the contract on every login form.
+- New: Menus: settings list rows with a value, a switch or a chevron (ds-settings), an action sheet built on the dialog (ds-actionsheet), and a callout for long text (ds-callout). Onboarding is a screen recipe in template/screens/onboarding.html.
+- Fixed: Hidden login regions (error notice, fields, primary action) stay hidden inside a login form.
+
 ## 0.20.0, 2027-01-02
 
 - Breaking: Nine palettes replace the six themes: den (default), carta, ambra, cloro, piombo, gesso, cenere, spray and nebbia. The old theme names still work as aliases; the Android target has only the new names.

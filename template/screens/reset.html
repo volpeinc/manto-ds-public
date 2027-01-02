@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- MANTO screen recipe: Reset password. Copy, keep the region order, replace the data. -->
+<html lang="en" data-theme="den" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Reset password, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app app--bare" id="app">
+<main>
+  <form class="ds-signin ds-form" id="f" data-auth="reset" novalidate>
+    <div class="ds-stack ds-stack--tight">
+      <span class="ds-kicker">01 // Reset password</span>
+      <h1 class="ds-signin__title" id="brand">App Name</h1>
+      <p class="ds-small" id="reset-lede">Enter your email and we send a reset link.</p>
+    </div>
+    <div class="ds-notice ds-notice--err" id="signin-err" role="alert" hidden></div>
+    <label class="ds-formfield" id="email-field">
+      <span class="ds-formfield__label">Email</span>
+      <input class="ds-input" name="email" type="email" required autocomplete="username">
+    </label>
+    <button type="submit" class="ds-btn ds-btn--primary" id="submit-btn">Send reset link</button>
+    <div class="ds-cluster ds-cluster--between">
+      <a class="ds-small" href="info.html">About &amp; privacy</a>
+      <a class="ds-small" href="signin.html">Back to sign in</a>
+    </div>
+  </form>
+</main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const look = q.get('look');
+if (look && look.startsWith('coat:')) { document.documentElement.dataset.volpeCoat = look.slice(5); }
+else if (look && look.startsWith('theme:')) { delete document.documentElement.dataset.volpeCoat; document.documentElement.dataset.theme = look.slice(6); }
+if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+if (q.get('style')) document.documentElement.dataset.style = q.get('style');
+if (window.VOLPE) document.getElementById('brand').innerHTML = VOLPE.byline('APP NAME', { ds: true, fire: true });
+const toast = MANTO.toasts();
+const errEl = document.getElementById('signin-err');
+const ledeEl = document.getElementById('reset-lede');
+const fieldEl = document.getElementById('email-field');
+const submitBtn = document.getElementById('submit-btn');
+MANTO.validate(document.getElementById('f'), {
+  onSubmit: () => {
+    errEl.hidden = true;
+    fieldEl.hidden = true;
+    submitBtn.hidden = true;
+    ledeEl.textContent = 'Check your email for the link.';
+    toast.push({ text: 'Reset link sent' });
+  },
+});
+</script>
+</body>
+</html>

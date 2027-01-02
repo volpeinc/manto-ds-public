@@ -117,11 +117,12 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
     <a class="ds-chip" href="#components">09 Components</a>
     <a class="ds-chip" href="#interactions">10 Interactions</a>
     <a class="ds-chip" href="#screens">11 Screens</a>
-    <a class="ds-chip" href="#brand">12 Brand</a>
-    <a class="ds-chip" href="#decisions">13 Decisions</a>
-    <a class="ds-chip" href="#logo">14 Logo</a>
-    <a class="ds-chip" href="#icons">15 Iconography</a>
-    <a class="ds-chip" href="#audit">16 Audit</a>
+    <a class="ds-chip" href="#auth">12 Login</a>
+    <a class="ds-chip" href="#brand">13 Brand</a>
+    <a class="ds-chip" href="#decisions">14 Decisions</a>
+    <a class="ds-chip" href="#logo">15 Logo</a>
+    <a class="ds-chip" href="#icons">16 Iconography</a>
+    <a class="ds-chip" href="#audit">17 Audit</a>
   </nav>
 </section>
 
@@ -487,8 +488,49 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
   <div class="split" style="margin-top: var(--space-group)"><div></div><aside class="why"><b>Decisions</b><p>All three screens use only <code>ds-*</code> classes and tokens. The one screen-specific style is the position of the footer bar. If a screen needs more, the kit is missing a component.</p></aside></div>
 </section>
 
+<section class="doc ds-sec-block" id="auth">
+  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">12 // Login Screens</span><h2 class="ds-display">Login screens</h2></div></header>
+  <p class="lead">One login contract across every VOLPE app: sign in, sign up and reset password share <code>.ds-signin</code>, corner registration ticks, <code>data-auth</code>, one primary action, an alert error region, and privacy plus mode-switch links. Enforced by <code>app-check.mjs</code> (<code>auth-*</code> rules).</p>
+  <div class="split">
+    <div class="ds-autogrid ds-autogrid--wide">
+      <form class="ds-signin ds-form" data-auth="signin" novalidate onsubmit="return false">
+        <div class="ds-stack ds-stack--tight"><span class="ds-kicker">01 // Sign in</span><h3 class="ds-signin__title">App Name</h3><p class="ds-small">Sign in to sync across your devices.</p></div>
+        <div class="ds-notice ds-notice--err" role="alert" hidden></div>
+        <label class="ds-formfield"><span class="ds-formfield__label">Email</span><input class="ds-input" name="email" type="email" required autocomplete="username"></label>
+        <label class="ds-formfield"><span class="ds-formfield__label">Password</span><input class="ds-input" name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <a class="ds-small" href="../template/screens/reset.html">Forgot password?</a>
+        <button type="submit" class="ds-btn ds-btn--primary">Sign in</button>
+        <span class="ds-signin__divider">or</span>
+        <div class="ds-signin__oauth"><button type="button" class="ds-btn">Continue with Google</button></div>
+        <div class="ds-cluster ds-cluster--between"><a class="ds-small" href="../template/screens/info.html">About &amp; privacy</a><a class="ds-small" href="../template/screens/signup.html">Create an account</a></div>
+      </form>
+      <form class="ds-signin ds-form" data-auth="signup" novalidate onsubmit="return false">
+        <div class="ds-stack ds-stack--tight"><span class="ds-kicker">01 // Create account</span><h3 class="ds-signin__title">App Name</h3><p class="ds-small">Create an account to sync across your devices.</p></div>
+        <div class="ds-notice ds-notice--err" role="alert">The email or password is not right.</div>
+        <label class="ds-formfield"><span class="ds-formfield__label">Email</span><input class="ds-input" name="email" type="email" required autocomplete="username" value="ana@example.com" aria-invalid="true"></label>
+        <label class="ds-formfield"><span class="ds-formfield__label">Password</span><input class="ds-input" name="password" type="password" required minlength="8" autocomplete="new-password" aria-invalid="true"></label>
+        <button type="submit" class="ds-btn ds-btn--primary">Create account</button>
+        <span class="ds-signin__divider">or</span>
+        <div class="ds-signin__oauth"><button type="button" class="ds-btn">Continue with Google</button></div>
+        <div class="ds-cluster ds-cluster--between"><a class="ds-small" href="../template/screens/info.html">About &amp; privacy</a><a class="ds-small" href="../template/screens/signin.html">Have an account? Sign in</a></div>
+      </form>
+      <form class="ds-signin ds-form" data-auth="reset" novalidate onsubmit="return false">
+        <div class="ds-stack ds-stack--tight"><span class="ds-kicker">01 // Reset password</span><h3 class="ds-signin__title">App Name</h3><p class="ds-small">Enter your email and we send a reset link.</p></div>
+        <div class="ds-notice ds-notice--err" role="alert" hidden></div>
+        <label class="ds-formfield"><span class="ds-formfield__label">Email</span><input class="ds-input" name="email" type="email" required autocomplete="username"></label>
+        <button type="submit" class="ds-btn ds-btn--primary">Send reset link</button>
+        <div class="ds-cluster ds-cluster--between"><a class="ds-small" href="../template/screens/info.html">About &amp; privacy</a><a class="ds-small" href="../template/screens/signin.html">Back to sign in</a></div>
+      </form>
+    </div>
+    <aside class="why"><b>Login contract</b>
+      <p>Every VOLPE app login form uses <code>&lt;form class="ds-signin ds-form" data-auth="signin|signup|reset"&gt;</code>. Primary submit comes first, OAuth sits below the plain <code>or</code> divider, and every mode ends with privacy and mode-switch links.</p>
+      <p>Recipes: <a href="../template/screens/signin.html">signin</a>, <a href="../template/screens/signup.html">signup</a>, <a href="../template/screens/reset.html">reset</a>. Checked in both HTML and JSX by <code>scripts/app-check.mjs</code>.</p>
+    </aside>
+  </div>
+</section>
+
 <section class="doc ds-sec-block" id="brand">
-  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">12 // Brand: VOLPE</span><h2 class="ds-display">Brand: VOLPE</h2></div></header>
+  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">13 // Brand: VOLPE</span><h2 class="ds-display">Brand: VOLPE</h2></div></header>
   <p class="lead">The studio behind every app built on MANTO. Lockup: <b>&lt;element&gt; by VOLPE</b>.</p>
   <div class="split"><div>
     <div class="sub">Wordmark, monogram, nine tails</div>
@@ -517,7 +559,7 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
 </section>
 
 <section class="doc ds-sec-block" id="decisions">
-  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">13 // Decisions</span><h2 class="ds-display">Decisions</h2></div></header>
+  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">14 // Decisions</span><h2 class="ds-display">Decisions</h2></div></header>
   <p class="lead">Full text and rationale: the <code>volpe</code> repo, <code>docs/DECISIONS.md</code>.</p>
   <table class="dtab"><thead><tr><th>#</th><th>Decision</th><th>Where it shows</th></tr></thead><tbody>
   <tr><td>D-001</td><td>The studio is VOLPE (fox)</td><td>Brand section, top bar</td></tr>
@@ -562,7 +604,7 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
 </section>
 
 <section class="doc ds-sec-block" id="logo">
-  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">14 // Logo</span><h2 class="ds-display">Logo</h2></div></header>
+  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">15 // Logo</span><h2 class="ds-display">Logo</h2></div></header>
   <p class="lead">5x5 G mark with the rep hook in <code>--ac</code>, paired with the 5x7 <code>GRAVVA</code> wordmark. Dot-matrix is for logo and chrome only.</p>
   <div class="split"><div>
     <div class="sub">Mark, monochrome, wordmark, lockup</div>
@@ -637,7 +679,7 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
 </section>
 
 <section class="doc ds-sec-block" id="icons">
-  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">15 // Iconography</span><h2 class="ds-display">Iconography</h2></div></header>
+  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">16 // Iconography</span><h2 class="ds-display">Iconography</h2></div></header>
   <p class="lead">165 SVG symbols (<code>gi-&lt;name&gt;</code>) on a 24x24 grid, <code>currentColor</code> and <code>var(--ac)</code> only.</p>
   <div id="ico-filters" style="display:flex;flex-wrap:wrap;gap: var(--space-control);margin-bottom: var(--space-group)"></div>
   <div id="ico-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap: var(--space-related)"></div>
@@ -645,7 +687,7 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
 </section>
 
 <section class="doc ds-sec-block" id="audit">
-  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">16 // Contrast Audit</span><h2 class="ds-display">Contrast audit</h2></div></header>
+  <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">17 // Contrast Audit</span><h2 class="ds-display">Contrast audit</h2></div></header>
   <p class="lead">Computed from the rendered tokens of the current skin, all six themes.</p>
   <div id="audit-out"></div>
   <p class="note">Gating: 4.5:1 text, 3:1 graphics. Node check: <code>node scripts/contrast.mjs</code>.</p>

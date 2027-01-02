@@ -1182,14 +1182,17 @@
       "variants": [],
       "states": [
         "default",
-        "invalid"
+        "invalid",
+        "error (role alert)",
+        "hidden region",
+        "pending"
       ],
-      "a11y": "native form with autocomplete username and current-password",
+      "a11y": "native form, data-auth names the mode; email autocomplete username, password current-password (signin) or new-password (signup); error region role alert; one primary action",
       "skins": [
         "terminal",
         "studio"
       ],
-      "rule": "Full width on a phone, a narrow centred card on a desktop."
+      "rule": "Login contract: one form with data-auth (signin, signup, reset), full width on a phone, a narrow centred card on a desktop. signin, signup and reset screens in template/screens; app-check enforces the contract on every login form."
     },
     {
       "id": "layout",

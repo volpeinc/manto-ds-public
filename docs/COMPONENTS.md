@@ -61,7 +61,7 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | tooltip | `.ds-tooltip` |  | hidden, shown | role=tooltip via aria-describedby, control keeps its own name | Never shown on touch; a phone relies on visible labels. |
 | palette | `.ds-palette` |  | closed, open, empty | combobox with listbox, / or Ctrl+K, arrows and Enter | Full screen search on a phone, palette near the top from 600px. |
 | avatar | `.ds-avatar` |  | default, focus | labelled button opening the account menu | The account menu is an action sheet on a phone and a popover on a desktop. |
-| signin | `.ds-signin` |  | default, invalid | native form with autocomplete username and current-password | Full width on a phone, a narrow centred card on a desktop. |
+| signin | `.ds-signin` |  | default, invalid, error (role alert), hidden region, pending | native form, data-auth names the mode; email autocomplete username, password current-password (signin) or new-password (signup); error region role alert; one primary action | Login contract: one form with data-auth (signin, signup, reset), full width on a phone, a narrow centred card on a desktop. signin, signup and reset screens in template/screens; app-check enforces the contract on every login form. |
 | layout | `.ds-page` | reading, wide | compact, expanded | no semantics of its own, use landmarks | Width decides layout, pointer decides control size; one column on a phone |
 | progress-labelled | `.ds-progress` | indeterminate | determinate, indeterminate | progress element or role progressbar with a label | Say what is progressing; full width on a phone |
 | enter-list | `.ds-enter-list` |  | default | none | Flat Log |

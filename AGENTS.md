@@ -20,6 +20,7 @@ Read this before touching an app that uses MANTO, or the kit itself. When code a
 5. One primary action per view.
 6. Every gesture has a key and a button. Keyboard actions do not animate.
 7. The version and release notes come from the app's changelog only.
+8. Login is one contract: start from `template/screens/signin.html`, `signup.html` or `reset.html`; `app-check` fails any login form that breaks it (`auth-*` rules).
 
 ## Never
 - Raw colours, pixel font sizes, literal radii or shadows.
