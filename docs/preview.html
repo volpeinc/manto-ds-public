@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Renders one kit section: preview.html?s=<id>&theme=&style= . kit.html frames it at desktop and phone width. -->
-<html lang="en" data-theme="tokyo-night" data-style="studio">
+<html lang="en" data-theme="den" data-style="studio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,17 +15,10 @@
 <script src="sections/manifest.js"></script>
 <script>
   const q = new URLSearchParams(location.search), root = document.documentElement;
-  const look = q.get('look');
-  if (look && look.startsWith('coat:')) {
-    const coat = look.slice(5);
-    root.dataset.volpeCoat = coat;
-    root.dataset.theme = coat === 'light' ? 'flexoki-light' : 'tokyo-night';
-  } else if (look && look.startsWith('theme:')) {
+  const rawTheme = q.get('theme') || q.get('look');
+  if (rawTheme) {
     delete root.dataset.volpeCoat;
-    root.dataset.theme = look.slice(6);
-  } else if (q.get('theme')) {
-    delete root.dataset.volpeCoat;
-    root.dataset.theme = q.get('theme');
+    root.dataset.theme = rawTheme.replace(/^(?:theme|coat):/, '');
   }
   if (q.get('style')) root.dataset.style = q.get('style');
   const sections = {};

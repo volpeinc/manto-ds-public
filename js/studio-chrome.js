@@ -6,15 +6,47 @@
   const KEY_LOOK = 'volpe.look';
 
   const LOOKS = [
-    { id: 'coat:dark', label: 'VOLPE Den', kind: 'coat', value: 'dark' },
-    { id: 'coat:light', label: 'VOLPE Paper', kind: 'coat', value: 'light' },
-    { id: 'theme:tokyo-night', label: 'Tokyo Night', kind: 'theme', value: 'tokyo-night' },
-    { id: 'theme:gruvbox', label: 'Gruvbox', kind: 'theme', value: 'gruvbox' },
-    { id: 'theme:osaka-jade', label: 'Osaka Jade', kind: 'theme', value: 'osaka-jade' },
-    { id: 'theme:tsukuyomi', label: 'Tsukuyomi', kind: 'theme', value: 'tsukuyomi' },
-    { id: 'theme:jet-grind-radio', label: 'Jet Grind Radio', kind: 'theme', value: 'jet-grind-radio' },
-    { id: 'theme:flexoki-light', label: 'Flexoki Light', kind: 'theme', value: 'flexoki-light' },
+    { id: 'den', label: 'Den', mode: 'dark', note: 'Obsidian ground, Kitsunebi fox-vermilion.' },
+    { id: 'carta', label: 'Carta', mode: 'light', note: 'Uncoated cotton rag, burnt vermilion ink.' },
+    { id: 'ambra', label: 'Ambra', mode: 'dark', note: 'Smoked bakelite, acid marigold, phosphor mint.' },
+    { id: 'cloro', label: 'Cloro', mode: 'dark', note: 'Abyssal petrol, acid mint, electric orchid.' },
+    { id: 'piombo', label: 'Piombo', mode: 'dark', note: 'Foundry lead, riso magenta, ice cyan.' },
+    { id: 'gesso', label: 'Gesso', mode: 'light', note: 'Gallery plaster, Klein cobalt, mineral olive.' },
+    { id: 'cenere', label: 'Cenere', mode: 'dark', note: 'Monochrome graphite proof, alabaster action.' },
+    { id: 'spray', label: 'Spray', mode: 'dark', note: 'JSRF twilight plum, neon lime spray, hyper cyan.' },
+    { id: 'nebbia', label: 'Nebbia', mode: 'mid', note: 'Overcast concrete mid-tone, coral and sky.' },
   ];
+
+  const LEGACY_MAP = {
+    'coat:dark': 'den',
+    'coat:light': 'carta',
+    'dark': 'den',
+    'light': 'carta',
+    'paper': 'carta',
+    'slate': 'piombo',
+    'ochre': 'ambra',
+    'moss': 'cloro',
+    'chalk': 'gesso',
+    'theme:tokyo-night': 'piombo',
+    'tokyo-night': 'piombo',
+    'theme:gruvbox': 'ambra',
+    'gruvbox': 'ambra',
+    'theme:osaka-jade': 'cloro',
+    'osaka-jade': 'cloro',
+    'theme:tsukuyomi': 'cloro',
+    'tsukuyomi': 'cloro',
+    'theme:flexoki-light': 'carta',
+    'flexoki-light': 'carta',
+    'theme:jet-grind-radio': 'spray',
+    'jet-grind-radio': 'spray',
+  };
+
+  const normalizeLook = (raw) => {
+    if (!raw) return 'den';
+    const clean = String(raw).replace(/^theme:/, '');
+    if (LOOKS.some((l) => l.id === clean)) return clean;
+    return LEGACY_MAP[raw] || LEGACY_MAP[clean] || 'den';
+  };
 
   const readStore = (k, fallback) => {
     try { return localStorage.getItem(k) || fallback; } catch { return fallback; }
@@ -25,16 +57,12 @@
 
   function applyLook(lookId, style) {
     const html = document.documentElement;
-    const found = LOOKS.find((l) => l.id === lookId) || LOOKS[0];
+    const id = normalizeLook(lookId);
+    const found = LOOKS.find((l) => l.id === id) || LOOKS[0];
     const st = style === 'studio' ? 'studio' : 'terminal';
     html.dataset.style = st;
-    if (found.kind === 'coat') {
-      html.dataset.volpeCoat = found.value;
-      html.dataset.theme = found.value === 'light' ? 'flexoki-light' : 'tokyo-night';
-    } else {
-      delete html.dataset.volpeCoat;
-      html.dataset.theme = found.value;
-    }
+    delete html.dataset.volpeCoat;
+    html.dataset.theme = found.id;
     writeStore(KEY_LOOK, found.id);
     writeStore(KEY_STYLE, st);
     const meta = document.querySelector('meta[name="theme-color"]');
@@ -53,8 +81,7 @@
     const qLook = q.get('look');
     const qTheme = q.get('theme');
     const style = qStyle || readStore(KEY_STYLE, d.style || 'terminal');
-    let look = qLook || (qTheme ? `theme:${qTheme}` : readStore(KEY_LOOK, d.look || 'coat:dark'));
-    if (!LOOKS.some((l) => l.id === look)) look = 'coat:dark';
+    const look = normalizeLook(qLook || qTheme || readStore(KEY_LOOK, d.look || 'den'));
     return { look, style };
   }
 

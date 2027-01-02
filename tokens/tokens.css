@@ -149,209 +149,324 @@
 }
 
 /* Themes. Same roles everywhere. A [data-theme] element re-scopes, so previews can nest. */
-/* Tokyo Night (dark): Default. Blue action, teal chrome. */
-:root[data-theme="tokyo-night"],
-[data-theme="tokyo-night"],
+/* Den (dark): VOLPE Presskit flagship. Warm obsidian ground, Kitsunebi fox-vermilion action. */
+:root[data-theme="den"],
+[data-theme="den"],
 :root[data-theme="dark"],
+:root[data-theme="volpe-dark"],
 :root:not([data-theme]) {
   color-scheme: dark;
-  --bg:            #1a1b26;
-  --s1:            #13141c;
-  --s2:            #24283b;
-  --s3:            #292e42;
-  --glass:         rgba(26, 27, 38, 0.92);
-  --glass-line:    #383e5a;
-  --pop:           #7aa2f7;
-  --popd:          #1d284a;
-  --popl:          #c0caf5;
-  --pop-text:      #080c18;
-  --ac:            #449dab;
-  --acd:           #16282e;
-  --acl:           #7dcfff;
-  --ac-text:       #081014;
-  --ok:            #9ece6a;
-  --okd:           #1b2d18;
-  --ok-text:       #08140a;
-  --err:           #f7768e;
-  --edit:          #e0af68;
-  --editd:         #302414;
-  --star:          #e0af68;
-  --tp:            #c0caf5;
-  --ts:            #a9b1d6;
-  --tm:            #8990b5;
+  --bg:            #111113;
+  --s1:            #0c0c0e;
+  --s2:            #18181b;
+  --s3:            #222226;
+  --glass:         rgba(17, 17, 19, 0.92);
+  --glass-line:    #33333a;
+  --pop:           #ff5c28;
+  --popd:          #38160c;
+  --popl:          #ff9570;
+  --pop-text:      #111113;
+  --ac:            #5eb8b0;
+  --acd:           #122b29;
+  --acl:           #8fd6cf;
+  --ac-text:       #091312;
+  --ok:            #7bc96f;
+  --okd:           #172b15;
+  --ok-text:       #081408;
+  --err:           #f26d7d;
+  --edit:          #eab354;
+  --editd:         #30230f;
+  --star:          #eab354;
+  --tp:            #f3f1ec;
+  --ts:            #b5b2aa;
+  --tm:            #8a8780;
   --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
   --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
   /* Borders are ink at low alpha, so they sit on any surface */
   --line:          color-mix(in srgb, var(--tp) 16%, transparent);
 }
 
-/* Gruvbox (dark): Warm amber action, sage chrome. */
-:root[data-theme="gruvbox"],
-[data-theme="gruvbox"] {
-  color-scheme: dark;
-  --bg:            #282828;
-  --s1:            #1e1e1e;
-  --s2:            #3c3836;
-  --s3:            #504945;
-  --glass:         rgba(40, 40, 40, 0.92);
-  --glass-line:    #5a524c;
-  --pop:           #d8a657;
-  --popd:          #3a2e18;
-  --popl:          #ebdbb2;
-  --pop-text:      #1d2021;
-  --ac:            #7daea3;
-  --acd:           #1c2825;
-  --acl:           #a9b665;
-  --ac-text:       #1d2021;
-  --ok:            #a9b665;
-  --okd:           #262d18;
-  --ok-text:       #1d2021;
-  --err:           #ee8781;
-  --edit:          #e39169;
-  --editd:         #382015;
-  --star:          #d8a657;
-  --tp:            #ebdbb2;
-  --ts:            #d4be98;
-  --tm:            #aea39b;
-  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
-  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
-  /* Borders are ink at low alpha, so they sit on any surface */
-  --line:          color-mix(in srgb, var(--tp) 16%, transparent);
-}
-
-/* Flexoki Light (light): The one light theme. Warm paper, editorial ink. */
-:root[data-theme="flexoki-light"],
-[data-theme="flexoki-light"],
-:root[data-theme="light"] {
+/* Carta (light): VOLPE Presskit light coat. Uncoated cotton rag, burnt vermilion ink. */
+:root[data-theme="carta"],
+[data-theme="carta"],
+:root[data-theme="light"],
+:root[data-theme="volpe-light"],
+:root[data-theme="paper"],
+:root[data-theme="flexoki-light"] {
   color-scheme: light;
-  --bg:            #FFFCF0;
-  --s1:            #F2EFE4;
-  --s2:            #E6E4D9;
-  --s3:            #DAD7CD;
-  --glass:         rgba(255, 252, 240, 0.92);
-  --glass-line:    #CECDC3;
-  --pop:           #205EA6;
-  --popd:          #D9E5F3;
-  --popl:          #4385BE;
-  --pop-text:      #FFFFFF;
-  --ac:            #266e68;
-  --acd:           #DCF1EF;
-  --acl:           #1f6f68;
-  --ac-text:       #FFFFFF;
-  --ok:            #5d6a27;
-  --okd:           #EAF0D2;
-  --ok-text:       #FFFFFF;
-  --err:           #b4372b;
-  --edit:          #7a5f0c;
-  --editd:         #F8EFCF;
-  --star:          #7a5f0c;
-  --tp:            #100F0F;
-  --ts:            #575653;
-  --tm:            #656460;
-  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.048), 0 2px 4px rgba(0, 0, 0, 0.04), 0 4px 8px rgba(0, 0, 0, 0.028);
-  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.088), 0 4px 8px rgba(0, 0, 0, 0.072), 0 12px 24px rgba(0, 0, 0, 0.064);
+  --bg:            #f4f1ea;
+  --s1:            #ebe7dd;
+  --s2:            #e2ddd1;
+  --s3:            #d8d2c4;
+  --glass:         rgba(244, 241, 234, 0.94);
+  --glass-line:    #c2bbb0;
+  --pop:           #a82d08;
+  --popd:          #f7ddd4;
+  --popl:          #7d2207;
+  --pop-text:      #f4f1ea;
+  --ac:            #1d6b66;
+  --acd:           #d4ebe9;
+  --acl:           #134d49;
+  --ac-text:       #f4f1ea;
+  --ok:            #2e6b34;
+  --okd:           #d9ebd8;
+  --ok-text:       #f4f1ea;
+  --err:           #b42333;
+  --edit:          #7f4e00;
+  --editd:         #f4e5c8;
+  --star:          #7f4e00;
+  --tp:            #141416;
+  --ts:            #4b4944;
+  --tm:            #5a5751;
+  --shadow-card:   0 1px 1px rgba(20, 20, 22, 0.06), 0 2px 4px rgba(20, 20, 22, 0.05), 0 4px 8px rgba(20, 20, 22, 0.04);
+  --shadow-float:  0 1px 2px rgba(20, 20, 22, 0.10), 0 4px 8px rgba(20, 20, 22, 0.08), 0 12px 24px rgba(20, 20, 22, 0.07);
   /* Borders are ink at low alpha, so they sit on any surface */
   --line:          color-mix(in srgb, var(--tp) 16%, transparent);
 }
 
-/* Tsukuyomi (dark): Blood moon crimson on void black. */
-:root[data-theme="tsukuyomi"],
-[data-theme="tsukuyomi"] {
+/* Ambra (dark): Analog oscilloscope and smoked bakelite. Acid-marigold dials, phosphor-mint chrome. */
+:root[data-theme="ambra"],
+[data-theme="ambra"],
+:root[data-theme="ochre"],
+:root[data-theme="gruvbox"] {
   color-scheme: dark;
-  --bg:            #0b0508;
-  --s1:            #070304;
-  --s2:            #1a0c11;
-  --s3:            #26121a;
-  --glass:         rgba(11, 5, 8, 0.92);
-  --glass-line:    #4a1a26;
-  --pop:           #e44156;
-  --popd:          #280810;
-  --popl:          #ff8a99;
-  --pop-text:      #0b0508;
-  --ac:            #f2d7a0;
-  --acd:           #2a2314;
-  --acl:           #fff0cc;
-  --ac-text:       #1a1408;
-  --ok:            #b8a6e8;
-  --okd:           #1c1730;
-  --ok-text:       #0c0818;
-  --err:           #ff8c42;
-  --edit:          #f2b45a;
-  --editd:         #33220c;
-  --star:          #f2d7a0;
-  --tp:            #f3e4e6;
-  --ts:            #c9a9ae;
-  --tm:            #9b747d;
-  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.25), 0 4px 8px rgba(0, 0, 0, 0.175);
-  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.385), 0 4px 8px rgba(0, 0, 0, 0.315), 0 12px 24px rgba(0, 0, 0, 0.28);
+  --bg:            #161210;
+  --s1:            #100d0b;
+  --s2:            #211c19;
+  --s3:            #2c2622;
+  --glass:         rgba(22, 18, 16, 0.92);
+  --glass-line:    #423933;
+  --pop:           #f5a524;
+  --popd:          #362408;
+  --popl:          #ffd078;
+  --pop-text:      #161210;
+  --ac:            #6fd49b;
+  --acd:           #122c1e;
+  --acl:           #a3ebbf;
+  --ac-text:       #0a1710;
+  --ok:            #86d97a;
+  --okd:           #182e15;
+  --ok-text:       #0c170a;
+  --err:           #f46b6b;
+  --edit:          #f2be5c;
+  --editd:         #33260d;
+  --star:          #f2be5c;
+  --tp:            #f3e7d3;
+  --ts:            #c2b39c;
+  --tm:            #998b78;
+  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
+  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
   /* Borders are ink at low alpha, so they sit on any surface */
   --line:          color-mix(in srgb, var(--tp) 16%, transparent);
 }
 
-/* Osaka Jade (dark): Jade action on deep ink green. */
+/* Cloro (dark): Midnight pool and fluorite. Abyssal petrol with acid-mint action and orchid chrome. */
+:root[data-theme="cloro"],
+[data-theme="cloro"],
+:root[data-theme="moss"],
 :root[data-theme="osaka-jade"],
-[data-theme="osaka-jade"] {
+:root[data-theme="tsukuyomi"] {
   color-scheme: dark;
-  --bg:            #111c18;
-  --s1:            #0b1411;
-  --s2:            #1a2b25;
-  --s3:            #23382f;
-  --glass:         rgba(17, 28, 24, 0.92);
-  --glass-line:    #2f4a3f;
-  --pop:           #71cec2;
-  --popd:          #14332f;
-  --popl:          #b5ece4;
-  --pop-text:      #06130f;
-  --ac:            #d7c995;
-  --acd:           #2c2815;
-  --acl:           #efe5bd;
-  --ac-text:       #14110a;
-  --ok:            #82c27a;
-  --okd:           #182c17;
-  --ok-text:       #08140a;
-  --err:           #ff5345;
-  --edit:          #e5b567;
-  --editd:         #30240f;
-  --star:          #e5b567;
-  --tp:            #e0efe8;
-  --ts:            #a9c4b8;
-  --tm:            #76988a;
-  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.2), 0 4px 8px rgba(0, 0, 0, 0.14);
-  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.33), 0 4px 8px rgba(0, 0, 0, 0.27), 0 12px 24px rgba(0, 0, 0, 0.24);
+  --bg:            #0c1718;
+  --s1:            #081011;
+  --s2:            #142527;
+  --s3:            #1d3336;
+  --glass:         rgba(12, 23, 24, 0.92);
+  --glass-line:    #2b494d;
+  --pop:           #2ee6a6;
+  --popd:          #0a3326;
+  --popl:          #80f5cc;
+  --pop-text:      #071712;
+  --ac:            #d28cff;
+  --acd:           #2c193b;
+  --acl:           #e8c2ff;
+  --ac-text:       #160a1f;
+  --ok:            #6de38a;
+  --okd:           #122e1b;
+  --ok-text:       #07170c;
+  --err:           #ff7088;
+  --edit:          #f2c15a;
+  --editd:         #30250d;
+  --star:          #f2c15a;
+  --tp:            #e6f4f1;
+  --ts:            #9fc2bd;
+  --tm:            #84a8a3;
+  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
+  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
   /* Borders are ink at low alpha, so they sit on any surface */
   --line:          color-mix(in srgb, var(--tp) 16%, transparent);
 }
 
-/* Jet Grind Radio (dark): Violet and cream, halftone teal. */
-:root[data-theme="jet-grind-radio"],
-[data-theme="jet-grind-radio"] {
+/* Piombo (dark): Foundry lead and risograph print. Indigo-charcoal with hot magenta and ice cyan. */
+:root[data-theme="piombo"],
+[data-theme="piombo"],
+:root[data-theme="slate"],
+:root[data-theme="tokyo-night"] {
   color-scheme: dark;
-  --bg:            #190e1d;
-  --s1:            #130a16;
-  --s2:            #2c1e33;
-  --s3:            #35263d;
-  --glass:         rgba(25, 14, 29, 0.92);
-  --glass-line:    #4a3753;
-  --pop:           #b878eb;
-  --popd:          #2e1a3d;
-  --popl:          #dc96fa;
-  --pop-text:      #130a16;
-  --ac:            #2cc4c9;
-  --acd:           #0f2e30;
-  --acl:           #4ce0e6;
-  --ac-text:       #0d060f;
-  --ok:            #5ec938;
-  --okd:           #16300f;
-  --ok-text:       #0d060f;
-  --err:           #ff7d6b;
-  --edit:          #ee8a58;
-  --editd:         #3a1f12;
-  --star:          #e5c542;
-  --tp:            #f8e5bd;
-  --ts:            #c9b896;
-  --tm:            #a495ad;
-  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.27), 0 2px 4px rgba(0, 0, 0, 0.225), 0 4px 8px rgba(0, 0, 0, 0.158);
-  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.33), 0 4px 8px rgba(0, 0, 0, 0.27), 0 12px 24px rgba(0, 0, 0, 0.24);
+  --bg:            #13141e;
+  --s1:            #0d0e16;
+  --s2:            #1d1f2e;
+  --s3:            #272a3e;
+  --glass:         rgba(19, 20, 30, 0.92);
+  --glass-line:    #3a3f5c;
+  --pop:           #ff5ca8;
+  --popd:          #3a1227;
+  --popl:          #ff99c9;
+  --pop-text:      #130812;
+  --ac:            #4ed6e8;
+  --acd:           #0e2c33;
+  --acl:           #94eaf5;
+  --ac-text:       #071518;
+  --ok:            #7ad98c;
+  --okd:           #142e1b;
+  --ok-text:       #08170c;
+  --err:           #ff7a6b;
+  --edit:          #f2c35e;
+  --editd:         #30260e;
+  --star:          #f2c35e;
+  --tp:            #eaecf7;
+  --ts:            #a7adc9;
+  --tm:            #8b92b2;
+  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
+  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
+  /* Borders are ink at low alpha, so they sit on any surface */
+  --line:          color-mix(in srgb, var(--tp) 16%, transparent);
+}
+
+/* Gesso (light): Raw gallery plaster and Yves Klein ultramarine with sharp mineral olive. */
+:root[data-theme="gesso"],
+[data-theme="gesso"],
+:root[data-theme="chalk"] {
+  color-scheme: light;
+  --bg:            #f4f5f8;
+  --s1:            #e9ecf2;
+  --s2:            #dfe3ec;
+  --s3:            #d3d8e5;
+  --glass:         rgba(244, 245, 248, 0.94);
+  --glass-line:    #bcc3d4;
+  --pop:           #2448e8;
+  --popd:          #dbe2fd;
+  --popl:          #1833ad;
+  --pop-text:      #f4f5f8;
+  --ac:            #3c6600;
+  --acd:           #e3f0cc;
+  --acl:           #2b4a00;
+  --ac-text:       #f4f5f8;
+  --ok:            #1d6e42;
+  --okd:           #d4eddf;
+  --ok-text:       #f4f5f8;
+  --err:           #b31d34;
+  --edit:          #854f00;
+  --editd:         #f5e4c8;
+  --star:          #854f00;
+  --tp:            #14161f;
+  --ts:            #454b5c;
+  --tm:            #52596b;
+  --shadow-card:   0 1px 1px rgba(20, 20, 22, 0.06), 0 2px 4px rgba(20, 20, 22, 0.05), 0 4px 8px rgba(20, 20, 22, 0.04);
+  --shadow-float:  0 1px 2px rgba(20, 20, 22, 0.10), 0 4px 8px rgba(20, 20, 22, 0.08), 0 12px 24px rgba(20, 20, 22, 0.07);
+  /* Borders are ink at low alpha, so they sit on any surface */
+  --line:          color-mix(in srgb, var(--tp) 16%, transparent);
+}
+
+/* Cenere (dark): Monochrome graphite proof and brushed aluminium. Neutral greys with alabaster action. */
+:root[data-theme="cenere"],
+[data-theme="cenere"] {
+  color-scheme: dark;
+  --bg:            #141416;
+  --s1:            #0e0e10;
+  --s2:            #1f1f23;
+  --s3:            #2a2a2f;
+  --glass:         rgba(20, 20, 22, 0.92);
+  --glass-line:    #3e3e46;
+  --pop:           #e8e8ec;
+  --popd:          #2d2d33;
+  --popl:          #ffffff;
+  --pop-text:      #141416;
+  --ac:            #a8b0be;
+  --acd:           #24272e;
+  --acl:           #cfd5df;
+  --ac-text:       #111317;
+  --ok:            #95c7a3;
+  --okd:           #1b291f;
+  --ok-text:       #0d1610;
+  --err:           #e6828a;
+  --edit:          #d9c08c;
+  --editd:         #2e281d;
+  --star:          #d9c08c;
+  --tp:            #f2f2f4;
+  --ts:            #b4b4bc;
+  --tm:            #92929c;
+  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
+  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
+  /* Borders are ink at low alpha, so they sit on any surface */
+  --line:          color-mix(in srgb, var(--tp) 16%, transparent);
+}
+
+/* Spray (dark): Jet Set Radio Future tribute. Twilight plum-black blasted with acid spraypaint and hyper-cyan. */
+:root[data-theme="spray"],
+[data-theme="spray"],
+:root[data-theme="jet-grind-radio"] {
+  color-scheme: dark;
+  --bg:            #150e1e;
+  --s1:            #0f0916;
+  --s2:            #211730;
+  --s3:            #2c1f40;
+  --glass:         rgba(21, 14, 30, 0.92);
+  --glass-line:    #43315e;
+  --pop:           #c8ff2e;
+  --popd:          #2c380b;
+  --popl:          #e2ff8a;
+  --pop-text:      #140d1c;
+  --ac:            #33e1ed;
+  --acd:           #0c3238;
+  --acl:           #8ef0f7;
+  --ac-text:       #06181a;
+  --ok:            #7bff6b;
+  --okd:           #153312;
+  --ok-text:       #081706;
+  --err:           #ff6b8b;
+  --edit:          #ffb833;
+  --editd:         #38270a;
+  --star:          #ffb833;
+  --tp:            #f8ecc8;
+  --ts:            #c9bce0;
+  --tm:            #a395c2;
+  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
+  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
+  /* Borders are ink at low alpha, so they sit on any surface */
+  --line:          color-mix(in srgb, var(--tp) 16%, transparent);
+}
+
+/* Nebbia (dark): Overcast concrete and Rotterdam mist. True mid-tone between dark and light. */
+:root[data-theme="nebbia"],
+[data-theme="nebbia"] {
+  color-scheme: dark;
+  --bg:            #2f343b;
+  --s1:            #272b31;
+  --s2:            #383e46;
+  --s3:            #434a54;
+  --glass:         rgba(47, 52, 59, 0.92);
+  --glass-line:    #5a6370;
+  --pop:           #ff9466;
+  --popd:          #4a2c20;
+  --popl:          #ffc1a6;
+  --pop-text:      #181b1f;
+  --ac:            #7ed8ff;
+  --acd:           #1f3a47;
+  --acl:           #b5e9ff;
+  --ac-text:       #101b21;
+  --ok:            #8be8a2;
+  --okd:           #223d29;
+  --ok-text:       #101f14;
+  --err:           #ff99ab;
+  --edit:          #ffd06b;
+  --editd:         #473b1d;
+  --star:          #ffd06b;
+  --tp:            #f5f6f8;
+  --ts:            #cfd5de;
+  --tm:            #bcc4d0;
+  --shadow-card:   0 1px 1px rgba(0, 0, 0, 0.21), 0 2px 4px rgba(0, 0, 0, 0.175), 0 4px 8px rgba(0, 0, 0, 0.122);
+  --shadow-float:  0 1px 2px rgba(0, 0, 0, 0.303), 0 4px 8px rgba(0, 0, 0, 0.248), 0 12px 24px rgba(0, 0, 0, 0.22);
   /* Borders are ink at low alpha, so they sit on any surface */
   --line:          color-mix(in srgb, var(--tp) 16%, transparent);
 }

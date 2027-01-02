@@ -3,6 +3,7 @@
   max-width: calc(100% - var(--space-16) * 2); min-height: var(--size-hit); padding: var(--space-8) var(--space-group);
   background: var(--s3); color: var(--tp); border: var(--border-hairline) solid var(--line); border-radius: var(--r); box-shadow: var(--shadow-float);
   font-size: var(--text-body); transition: opacity var(--dur-base) var(--ease-ui), transform var(--dur-base) var(--ease-ui); }
+.ds-toast[hidden] { display: none; }
 @starting-style { .ds-toast { opacity: 0; transform: translate(-50%, 12px); } }
 .ds-toast.is-leaving { opacity: 0; transform: translate(-50%, 12px); transition-duration: var(--dur-exit); }
 .ds-toast__act { color: var(--pop); font-weight: var(--weight-title); min-height: var(--size-hit); padding: 0 var(--space-4); }

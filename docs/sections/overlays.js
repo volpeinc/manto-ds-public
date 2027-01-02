@@ -60,7 +60,7 @@ MANTO_SECTION({
     ] });
     MANTO.userMenu(root.querySelector('[data-user]'), {
       name: 'Alex Brown',
-      themes: [['tokyo-night', 'Tokyo Night'], ['gruvbox', 'Gruvbox'], ['flexoki-light', 'Flexoki Light']],
+      themes: [['den', 'Den'], ['carta', 'Carta'], ['spray', 'Spray']],
       onProfile: () => dialogs.named.open(),
       onPreferences: () => dialogs.drawer.open(),
       onSignOut: () => say('Signed out'),

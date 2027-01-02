@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-volpe-coat="dark" data-style="terminal" data-theme="tokyo-night">
+<html lang="en" data-style="terminal" data-theme="den">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -148,7 +148,7 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
   <div class="split"><div>
     <div class="sub">Five axes (HTML attributes on the root)</div>
     <div class="states wide">
-      <div class="demo"><b class="ds-title">data-theme</b><p class="ds-small">Palette. 6 themes, one hue each, 27 role tokens. Never more than six.</p></div>
+      <div class="demo"><b class="ds-title">data-theme</b><p class="ds-small">Palette. 9 VOLPE coats, 27 role tokens each, WCAG AA audited.</p></div>
       <div class="demo"><b class="ds-title">data-style</b><p class="ds-small">Skin: terminal, studio. Corners, depth, surfaces. Never layout.</p></div>
       <div class="demo"><b class="ds-title">data-type</b><p class="ds-small">Font preset: mono, flex, soft, editorial. Four roles: display, ui, read, num.</p></div>
       <div class="demo"><b class="ds-title">data-motion</b><p class="ds-small">Personality: crisp, expressive, soft, calm. Scales time, picks the curve and the press.</p></div>
@@ -165,7 +165,9 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
 
 <section class="doc ds-sec-block" id="colour">
   <header class="ds-sechead-bar"><div class="ds-sechead-bar__title"><span class="ds-kicker">02 // Colour</span><h2 class="ds-display">Colour</h2></div></header>
-  <p class="lead">Every theme defines the same 27 role tokens.</p>
+  <p class="lead">Nine coats for the nine-tailed fox. Click any palette to switch the whole system live.</p>
+  <div class="sub">Nine-palette overview</div>
+  <div class="ds-autogrid" id="palette-overview" style="margin-bottom:var(--space-region)"></div>
   <div class="split"><div>
     <div class="sub">Neutral ladder and ink</div><div class="sw-grid" id="sw-neutral"></div>
     <div class="sub">Action, chrome, status</div><div class="sw-grid" id="sw-accent"></div>
@@ -661,7 +663,17 @@ section.doc > .lead { color: var(--ts); margin: 0; max-width: 70ch; }
 <script>
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
-const THEMES = [['tokyo-night','Tokyo Night'],['gruvbox','Gruvbox'],['osaka-jade','Osaka Jade'],['tsukuyomi','Tsukuyomi'],['jet-grind-radio','Jet Grind Radio'],['flexoki-light','Flexoki Light']];
+const THEMES = [
+  ['den','Den','dark','VOLPE Presskit flagship. Warm obsidian ground, Kitsunebi fox-vermilion.'],
+  ['carta','Carta','light','Presskit light coat. Uncoated cotton rag, burnt vermilion ink.'],
+  ['ambra','Ambra','dark','Analog oscilloscope and smoked bakelite. Acid marigold, phosphor mint.'],
+  ['cloro','Cloro','dark','Midnight pool and fluorite. Abyssal petrol, acid mint, electric orchid.'],
+  ['piombo','Piombo','dark','Foundry lead and risograph print. Indigo-charcoal, riso magenta, ice cyan.'],
+  ['gesso','Gesso','light','Raw gallery plaster. Cool daylight with Klein cobalt and mineral olive.'],
+  ['cenere','Cenere','dark','Monochrome graphite proof and brushed aluminium. Alabaster action.'],
+  ['spray','Spray','dark','JSRF tribute. Twilight plum-black blasted with acid lime and hyper cyan.'],
+  ['nebbia','Nebbia','mid','Overcast concrete and Rotterdam mist. True mid-tone between dark and light.'],
+];
 
 /* colour helpers: resolve any CSS colour (incl. color-mix) via canvas */
 const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); cv.canvas.width = cv.canvas.height = 1;
@@ -687,6 +699,25 @@ function swatches() {
     const onc = Lum(c) > .4 ? 'black' : 'white';
     return `<div class="sw"><div class="sw__c" style="--c:var(--${n});--on:${onc}">${n}</div><div class="sw__m"><b>${d}</b><br>${hex(c)}<br>${r.toFixed(2)}:1 vs ${on || 'bg'} ${b}</div></div>`; }).join(''); };
   mk(NEUTRAL, $('#sw-neutral')); mk(ACCENT, $('#sw-accent'));
+  const ov = $('#palette-overview');
+  if (ov) {
+    ov.innerHTML = THEMES.map(([id, name, mode, note]) => `
+      <button type="button" class="ds-card" data-theme="${id}" data-pick-theme="${id}" style="text-align:left;cursor:pointer;background:var(--bg);color:var(--tp);border-color:${root.dataset.theme === id ? 'var(--pop)' : 'var(--line)'}">
+        <div class="ds-card__head"><strong class="ds-title" style="color:var(--tp)">${name}</strong><span class="ds-small" style="color:var(--ac);text-transform:uppercase">${mode}</span></div>
+        <p class="ds-small" style="color:var(--ts)">${note}</p>
+        <div class="ds-cluster" style="margin-top:auto">
+          <span class="dot" style="--c:var(--pop)"></span>
+          <span class="dot" style="--c:var(--ac)"></span>
+          <span class="dot" style="--c:var(--ok)"></span>
+          <span class="dot" style="--c:var(--err)"></span>
+          <span class="dot" style="--c:var(--edit)"></span>
+          <span class="ds-small" style="margin-left:auto;color:var(--pop);font-weight:700">${root.dataset.theme === id ? 'Active' : 'Apply'}</span>
+        </div>
+      </button>`).join('');
+    ov.querySelectorAll('[data-pick-theme]').forEach((b) => {
+      b.onclick = () => { studioChrome.set({ look: b.dataset.pickTheme }); };
+    });
+  }
 }
 
 /* audit across all themes, current skin */

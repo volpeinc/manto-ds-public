@@ -1897,6 +1897,25 @@
         "studio"
       ],
       "rule": "Amber accent and dashed pending tiles while warm-up sets are logged."
+    },
+    {
+      "id": "info",
+      "class": "ds-info",
+      "file": "css/components/info.css",
+      "kind": "pattern",
+      "variants": [
+        "ds-info__studio",
+        "ds-info__facts"
+      ],
+      "states": [
+        "default"
+      ],
+      "a11y": "h1 app title, definition list for facts, version button opens changelog dialog, VOLPE dotmatrix carries aria-label",
+      "skins": [
+        "terminal",
+        "studio"
+      ],
+      "rule": "Standard App Info screen holding the official VOLPE dotmatrix signature; stacks cleanly into one column on a phone."
     }
   ],
   "recipes": [

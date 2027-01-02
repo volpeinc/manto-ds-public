@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- The one door to every mockup. Lists come from docs/sections/manifest.js and the recipe demos, so nothing is typed twice. -->
-<html lang="en" data-volpe-coat="dark" data-style="terminal" data-theme="tokyo-night">
+<html lang="en" data-style="terminal" data-theme="den">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -44,7 +44,7 @@
   MANTO_KIT.recipes.forEach((id) => document.write(`<script src="docs/recipes/${id}.js"><\/script>`));
 </script>
 <script>
-  document.getElementById('hub-byline').innerHTML = VOLPE.byline('MANTO', { ds: true, fire: true, lg: true });
+  document.getElementById('hub-byline').innerHTML = '<h1 class="ds-display">MANTO</h1>';
 
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
   const row = ([title, href, meta]) => {

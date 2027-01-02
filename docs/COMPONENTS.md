@@ -100,3 +100,4 @@ Every component is a `ds-` class, skin-agnostic, built from tokens. Live states:
 | ladder | `.ds-ladder` |  | default, on, last, focus | each rung is a button with aria-pressed and a spoken name | A progression as rising bars; heights by data-h, no inline style. |
 | superset | `.ds-superset` |  | default | head is real text; members keep their own headings | One closed box around alternated exercises, never a side stripe. |
 | warmup | `.ds-warmup` |  | default | the screen also says Warm-up in words | Amber accent and dashed pending tiles while warm-up sets are logged. |
+| info | `.ds-info` | ds-info__studio, ds-info__facts | default | h1 app title, definition list for facts, version button opens changelog dialog, VOLPE dotmatrix carries aria-label | Standard App Info screen holding the official VOLPE dotmatrix signature; stacks cleanly into one column on a phone. |

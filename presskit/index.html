@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-volpe-coat="dark" data-style="terminal">
+<html lang="en" data-theme="den" data-style="terminal">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,9 +14,9 @@
   body { padding: 0; }
   #app { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
   main { flex: 1; min-height: 0; overflow-y: auto; }
-  a { color: var(--ac); text-decoration: none; }
+  a:not(.ds-btn, .ds-chip, .ds-appbar__link, .ds-nav__item) { color: var(--ac); text-decoration: none; }
   code { font-family: var(--family-jetbrains-mono); font-size: var(--text-small); color: var(--ac); }
-  a.ds-chip { text-decoration: none; }
+  a.ds-btn, a.ds-chip { text-decoration: none; }
 
   @media (hover: hover) and (pointer: fine) {
     a:not(.ds-btn, .ds-chip, .ds-appbar__link, .ds-nav__item):hover { text-decoration: underline; }
@@ -274,28 +274,26 @@
           <h2 class="ds-headline">MANTO by VOLPE &amp; The Family</h2>
         </div>
       </div>
-      <p class="ds-small pk-note">Every product and stack element uses one lockup rule: <code>&lt;element&gt; by VOLPE</code>. The element name is always the largest thing; the VOLPE wordmark acts as a signature at 0.7x cap height or less.</p>
+      <p class="ds-small pk-note">VOLPE owns the 5x5 dot-matrix mark (official studio logo, placed in the App Info screen and Presskit). Apps and stack elements use clean typography or their own mark, never a second competing dot-matrix or "by VOLPE" in app chrome.</p>
 
       <article class="ds-card pk-manto-grid">
         <div class="pk-manto-stage" id="manto-stage" data-volpe-coat="dark">
-          <img id="manto-lockup-img" src="assets/svg/family/manto-by-volpe-dark.svg" alt="MANTO by VOLPE horizontal lockup">
-          <div id="manto-live-byline"></div>
+          <div class="ds-display">MANTO</div>
+          <span class="ds-small">Clean typographic app wordmark (no competing dot-matrix)</span>
           <div class="ds-chips">
-            <a class="ds-chip" href="assets/svg/family/manto-by-volpe-dark.svg" download>Lockup Dark SVG</a>
-            <a class="ds-chip" href="assets/svg/family/manto-by-volpe-light.svg" download>Lockup Light SVG</a>
-            <a class="ds-chip" href="assets/svg/family/manto-by-volpe-stack-dark.svg" download>Stacked SVG</a>
-            <a class="ds-chip" href="assets/png/manto-by-volpe-dark.png" download>PNG 1200w</a>
-            <a class="ds-chip" href="assets/svg/family/manto-mark-dark.svg" download>M-Tile SVG</a>
+            <a class="ds-chip" href="assets/svg/family/manto-mark-dark.svg" download>M-Tile Dark SVG</a>
+            <a class="ds-chip" href="assets/svg/family/manto-mark-light.svg" download>M-Tile Light SVG</a>
+            <a class="ds-chip" href="assets/png/manto-mark-dark.png" download>M-Tile PNG</a>
           </div>
         </div>
         <div class="ds-stack ds-stack--related">
           <span class="ds-kicker">Design System // MAN-toh ("coat")</span>
-          <h3 class="ds-headline">MANTO by VOLPE</h3>
+          <h3 class="ds-headline">MANTO</h3>
           <p class="ds-small">App-agnostic interface recipe: one W3C token source, framework-free layered CSS, two skins, five independent axes, contrast auditing and touch-first motion recipes with zero dependencies.</p>
           <dl class="pk-kv">
             <dt>Skins</dt><dd>Terminal (square, mono) &amp; Studio (4/6/8px soft, Geist)</dd>
             <dt>Five axes</dt><dd><code>data-theme</code>, <code>data-style</code>, <code>data-type</code>, <code>data-motion</code>, <code>data-density</code></dd>
-            <dt>Themes</dt><dd>Tokyo Night, Gruvbox, Osaka Jade, Tsukuyomi, Jet Grind Radio, Flexoki Light</dd>
+            <dt>Palettes</dt><dd>Den, Carta, Ambra, Cloro, Piombo, Gesso, Cenere, Spray, Nebbia</dd>
             <dt>Live preview</dt><dd><a href="https://volpeinc.github.io/manto-ds-public/" target="_blank" rel="noreferrer">volpeinc.github.io/manto-ds-public</a></dd>
           </dl>
         </div>
@@ -464,7 +462,7 @@
   const $$ = (s) => [...document.querySelectorAll(s)];
 
   // 1. Unified MANTO studio chrome (ONE Look button in topbar, persisted across pages)
-  const chrome = MANTO.studioChrome({ style: 'terminal', look: 'coat:dark' });
+  const chrome = MANTO.studioChrome({ style: 'terminal', look: 'den' });
   const places = MANTO.studioPlaces({
     hub: '../index.html',
     kit: '../docs/kit.html',
@@ -479,18 +477,15 @@
     changelog: CHANGELOG,
     places,
     current: 'presskit',
-    status: 'Rev 2027-01-01',
+    status: 'Rev 2027-01-02',
     actions: [chrome.action],
   });
 
   // Sync MANTO preview stage with active light/dark look
   function syncMantoStage(state) {
-    const isLight = state.look === 'coat:light' || state.look === 'theme:flexoki-light';
-    const coat = isLight ? 'light' : 'dark';
+    const isLight = state.look === 'carta' || state.look === 'gesso';
     const stage = $('#manto-stage');
-    if (stage) stage.dataset.volpeCoat = coat;
-    const img = $('#manto-lockup-img');
-    if (img) img.src = `assets/svg/family/manto-by-volpe-${coat}.svg`;
+    if (stage) stage.dataset.volpeCoat = isLight ? 'light' : 'dark';
   }
   syncMantoStage(chrome.state);
   chrome.onChange(syncMantoStage);
@@ -517,7 +512,6 @@
   // Render inline marks via VOLPE runtime
   $('#hero-inc').innerHTML = VOLPE.inc('volpe-fire');
   $('#hero-tails').innerHTML = VOLPE.tails(5);
-  $('#manto-live-byline').innerHTML = VOLPE.byline('MANTO', { fire: true, lg: true });
 
   $('#replay-fire').addEventListener('click', () => {
     if (MANTO.reduced()) {
@@ -528,10 +522,6 @@
     el.innerHTML = '';
     void el.offsetWidth;
     el.innerHTML = VOLPE.inc('volpe-fire');
-    const mb = $('#manto-live-byline');
-    mb.innerHTML = '';
-    void mb.offsetWidth;
-    mb.innerHTML = VOLPE.byline('MANTO', { fire: true, lg: true });
     toast('Fox fire ignited');
   });
 
@@ -609,20 +599,20 @@
 
   // 03 // Swatches (role classes, zero inline styles)
   const SW_DARK = [
-    ['Ground (Den)', '#111113', 'pk-sw--bg', '--volpe-bg'],
-    ['Surface 1', '#18181B', 'pk-sw--s1', '--volpe-s1'],
-    ['Surface 2', '#222226', 'pk-sw--s2', '--volpe-s2'],
-    ['Ink Primary', '#F3F1EC', 'pk-sw--ink', '--volpe-ink'],
-    ['Ink Secondary', '#A3A09A', 'pk-sw--ink2', '--volpe-ink-2'],
-    ['Kitsunebi', '#FF5C28', 'pk-sw--ac', '--volpe-ac'],
+    ['Ground (Den)', '#111113', 'pk-sw--bg', '--bg'],
+    ['Surface 1', '#0C0C0E', 'pk-sw--s1', '--s1'],
+    ['Surface 2', '#18181B', 'pk-sw--s2', '--s2'],
+    ['Ink Primary', '#F3F1EC', 'pk-sw--ink', '--tp'],
+    ['Ink Secondary', '#B5B2AA', 'pk-sw--ink2', '--ts'],
+    ['Kitsunebi', '#FF5C28', 'pk-sw--ac', '--pop'],
   ];
   const SW_LIGHT = [
-    ['Ground (Paper)', '#F4F1EA', 'pk-sw--bg', '--volpe-bg'],
-    ['Surface 1', '#EBE7DD', 'pk-sw--s1', '--volpe-s1'],
-    ['Surface 2', '#E2DDD1', 'pk-sw--s2', '--volpe-s2'],
-    ['Ink Primary', '#141416', 'pk-sw--ink', '--volpe-ink'],
-    ['Ink Secondary', '#4E4C47', 'pk-sw--ink2', '--volpe-ink-2'],
-    ['Kitsunebi Ink', '#B5340C', 'pk-sw--ac', '--volpe-ac'],
+    ['Ground (Paper)', '#F4F1EA', 'pk-sw--bg', '--bg'],
+    ['Surface 1', '#EBE7DD', 'pk-sw--s1', '--s1'],
+    ['Surface 2', '#E2DDD1', 'pk-sw--s2', '--s2'],
+    ['Ink Primary', '#141416', 'pk-sw--ink', '--tp'],
+    ['Ink Secondary', '#4B4944', 'pk-sw--ink2', '--ts'],
+    ['Kitsunebi Ink', '#A82D08', 'pk-sw--ac', '--pop'],
   ];
   function renderSwatches(id, list) {
     $(id).innerHTML = list.map(([name, hex, cls, tok]) => `

@@ -2,11 +2,11 @@
 /* Geometry (DESIGN.md): a control is outlined more strongly than the panel holding it. */
 :root { --line-control: color-mix(in srgb, var(--tp) 22%, transparent); --size-ctl-lg: var(--size-control-lg); }
 /* Light paper needs a stronger control edge to hold in bright light (D-036). */
-:root[data-theme="flexoki-light"], :root[data-theme="light"] { --line-control: color-mix(in srgb, var(--tp) 30%, transparent); }
+:root[data-theme="carta"], :root[data-theme="gesso"], :root[data-theme="paper"], :root[data-theme="chalk"], :root[data-theme="flexoki-light"], :root[data-theme="light"] { --line-control: color-mix(in srgb, var(--tp) 30%, transparent); }
 @media (pointer: fine) { :root { --size-ctl-lg: var(--size-control); } }
 /* Elevation: one ladder, tinted by the theme so a light page is not smudged. */
 :root { --lift-tint: 24%; }
-:root[data-theme="flexoki-light"] { --lift-tint: 8%; }
+:root[data-theme="carta"], :root[data-theme="gesso"], :root[data-theme="paper"], :root[data-theme="chalk"], :root[data-theme="flexoki-light"], :root[data-theme="light"] { --lift-tint: 8%; }
 :root {
   --elev-1: 0 var(--space-4) var(--space-12) color-mix(in oklab, black var(--lift-tint), transparent);
   --elev-2: 0 var(--space-8) var(--space-24) color-mix(in oklab, black var(--lift-tint), transparent);

@@ -1,0 +1,87 @@
+/* info.css: standard App Info screen. VOLPE dotmatrix studio signature lives here, never in app chrome.
+   Tokens only. Closed four-sided borders or none. */
+
+.ds-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-region);
+  width: 100%;
+  max-width: var(--layout-content-max);
+  min-width: 0;
+}
+
+.ds-info__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-control);
+}
+
+.ds-info__app {
+  font: var(--weight-display) var(--text-display)/var(--leading-tight) var(--font-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--tp);
+}
+
+.ds-info__version {
+  font: var(--weight-label) var(--text-small)/1 var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--ac);
+}
+
+.ds-info__studio {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+  padding: var(--space-group);
+  background: var(--s1);
+  border: var(--border-hairline) solid var(--line);
+  border-radius: var(--r);
+}
+
+.ds-info__studio-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-related);
+}
+
+.ds-info__mark svg {
+  display: block;
+  height: var(--size-icon);
+  width: auto;
+}
+
+.ds-info__tails svg {
+  display: block;
+  height: var(--size-icon-sm);
+  width: auto;
+}
+
+.ds-info__facts {
+  display: grid;
+  grid-template-columns: minmax(var(--size-toast-offset), auto) minmax(0, 1fr);
+  gap: var(--space-control) var(--space-group);
+  font-size: var(--text-body);
+}
+
+.ds-info__facts dt {
+  font: var(--weight-label) var(--text-label)/1.4 var(--font-ui);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--ts);
+}
+
+.ds-info__facts dd {
+  color: var(--tp);
+  min-width: 0;
+}
+
+@container (max-width: 599px) {
+  .ds-info__facts {
+    grid-template-columns: 1fr;
+    gap: var(--space-inline);
+  }
+}

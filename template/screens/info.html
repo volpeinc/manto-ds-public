@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- MANTO screen recipe: App Info. Copy, keep the region order, replace the data.
+     VOLPE dotmatrix is the official studio logo and lives here (not in app chrome). -->
+<html lang="en" data-theme="den" data-style="studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Info, MANTO recipe</title>
+<link rel="stylesheet" href="../../css/index.css">
+<link rel="stylesheet" href="../../brand/volpe.css">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<div class="app" id="app">
+<main><div class="ds-page ds-page--reading">
+  <div class="ds-info">
+    <section class="ds-card ds-stack ds-stack--related">
+      <div class="ds-info__head">
+        <h1 class="ds-info__app" id="info-app-name">App Name</h1>
+        <span class="ds-info__version" id="info-version">v1.0.0</span>
+      </div>
+      <p class="ds-body">Local-first tool built on MANTO. Your data stays on this device unless you export or sync it.</p>
+      <div class="ds-cluster">
+        <button type="button" class="ds-btn" id="info-changelog">What changed</button>
+        <button type="button" class="ds-btn ds-btn--ghost" id="info-export">Export data</button>
+      </div>
+    </section>
+
+    <section class="ds-info__studio" aria-label="Studio signature">
+      <div class="ds-info__studio-top">
+        <span class="ds-info__mark" id="info-volpe-mark"></span>
+        <span class="ds-info__tails" id="info-volpe-tails"></span>
+      </div>
+      <dl class="ds-info__facts">
+        <dt>Studio</dt><dd>VOLPE, Rotterdam</dd>
+        <dt>Design system</dt><dd>MANTO (Den, Carta, Ambra, Cloro, Piombo, Gesso, Cenere, Spray, Nebbia)</dd>
+        <dt>Privacy</dt><dd>No tracking, no third-party analytics, offline capable</dd>
+        <dt>Licences</dt><dd>Self-hosted fonts (SIL OFL 1.1), Material icons (Apache 2.0)</dd>
+      </dl>
+    </section>
+  </div>
+</div></main>
+</div>
+<script src="../../brand/volpe.js"></script>
+<script src="../../js/core.js"></script>
+<script src="../../js/app-shell.js"></script>
+<script src="../../js/overlays.js"></script>
+<script src="../../js/forms.js"></script>
+<script src="../../js/feedback.js"></script>
+<script src="../../js/data.js"></script>
+<script src="../../js/keys.js"></script>
+<script src="../../js/toggle.js"></script>
+<script src="screen.js"></script>
+<script>
+const toast = MANTO.toasts();
+const shell = SCREEN({ current: 'settings', context: 'Info' });
+document.getElementById('info-volpe-mark').innerHTML = VOLPE.wordmark('ds-volpe');
+document.getElementById('info-volpe-tails').innerHTML = VOLPE.tails(5, 'ds-volpe');
+document.getElementById('info-changelog').addEventListener('click', (e) => shell.openChangelog(e));
+document.getElementById('info-export').addEventListener('click', () => toast.push({ text: 'Export prepared' }));
+</script>
+</body>
+</html>

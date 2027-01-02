@@ -60,6 +60,7 @@
 @import url("components/settings-list.css") layer(ds.components);
 @import url("components/callout.css") layer(ds.components);
 @import url("components/reading.css") layer(ds.components);
+@import url("components/info.css") layer(ds.components);
 @import url("components/values.css") layer(ds.components);
 @import url("skins/studio.css") layer(ds.skins);
 @import url("skins/soft-selection.css") layer(ds.skins);

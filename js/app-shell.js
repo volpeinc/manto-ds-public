@@ -76,7 +76,7 @@
       setTitle = (text) => { label.textContent = text; };
     } else {
       const brand = el('span', 'ds-appbar__brand');
-      brand.innerHTML = window.VOLPE.byline(name, { ds: true });
+      brand.append(el('b', 'ds-byline__name', name));
       row.append(brand);
     }
 
@@ -204,9 +204,7 @@
     const statusSlot = el('span', 'ds-appfoot__status', status);
     statusSlot.setAttribute('aria-live', 'polite');
     const updated = el('span', 'ds-appfoot__updated', `Updated ${day(release.date)}`);
-    const studio = el('span', 'ds-appfoot__studio');
-    studio.innerHTML = `by ${window.VOLPE.wordmark('ds-volpe', 'sm')}`;
-    line.append(mark, el('span', 'ds-appfoot__name', name), el('span', 'ds-appfoot__about', about), version, statusSlot, updated, studio);
+    line.append(mark, el('span', 'ds-appfoot__name', name), el('span', 'ds-appfoot__about', about), version, statusSlot, updated);
     foot.append(line);
 
     const dlg = changelogDialog(name, changelog.releases);

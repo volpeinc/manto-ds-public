@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- The bench: every part and screen, at desktop and phone width side by side. Works from file://. -->
-<html lang="en" data-volpe-coat="dark" data-style="terminal" data-theme="tokyo-night">
+<html lang="en" data-style="terminal" data-theme="den">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -66,8 +66,8 @@
   });
   let shown = '';
   function draw() {
-    const { style, look, entry } = chrome.state;
-    const theme = entry && entry.kind === 'theme' ? entry.value : (look === 'coat:light' ? 'flexoki-light' : 'tokyo-night');
+    const { style, look } = chrome.state;
+    const theme = look || 'den';
     $('section').value = state.s;
     $('stage').dataset.view = state.view;
     document.querySelectorAll('button[data-view]').forEach((b) => {

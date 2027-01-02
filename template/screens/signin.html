@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- MANTO screen recipe: Sign in. Copy, keep the region order, replace the data. -->
-<html lang="en" data-theme="tokyo-night" data-style="studio">
+<html lang="en" data-theme="den" data-style="studio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -13,10 +13,28 @@
 <div class="app app--bare" id="app">
 <main>
   <form class="ds-signin ds-form" id="f" novalidate>
-    <h1 class="ds-signin__title" id="brand"></h1>
-    <label class="ds-formfield"><span class="ds-formfield__label">Email</span><input class="ds-input" type="email" required autocomplete="username"></label>
-    <label class="ds-formfield"><span class="ds-formfield__label">Password</span><input class="ds-input" type="password" required minlength="8" autocomplete="current-password"></label>
+    <div class="ds-stack ds-stack--tight">
+      <h1 class="ds-signin__title" id="brand">App Name</h1>
+      <p class="ds-small">Sign in to sync across your devices.</p>
+    </div>
+    <div class="ds-notice ds-notice--err" id="signin-err" role="alert" hidden></div>
+    <label class="ds-formfield">
+      <span class="ds-formfield__label">Email</span>
+      <input class="ds-input" name="email" type="email" required autocomplete="username">
+    </label>
+    <label class="ds-formfield">
+      <span class="ds-formfield__label">Password</span>
+      <input class="ds-input" name="password" type="password" required minlength="8" autocomplete="current-password">
+    </label>
     <button type="submit" class="ds-btn ds-btn--primary">Sign in</button>
+    <span class="ds-signin__divider">or</span>
+    <div class="ds-signin__oauth">
+      <button type="button" class="ds-btn" id="offline-btn">Continue offline</button>
+    </div>
+    <div class="ds-cluster ds-cluster--between">
+      <a class="ds-small" href="info.html">About &amp; privacy</a>
+      <span class="ds-small">Local-first</span>
+    </div>
   </form>
 </main>
 </div>
@@ -34,9 +52,12 @@
 const q = new URLSearchParams(location.search);
 if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
 if (q.get('style')) document.documentElement.dataset.style = q.get('style');
-document.getElementById('brand').innerHTML = VOLPE.byline('DEMO', { ds: true });
 const toast = MANTO.toasts();
-MANTO.validate(document.getElementById('f'), { onSubmit: () => toast.push({ text: 'Signed in' }) });
+const errEl = document.getElementById('signin-err');
+MANTO.validate(document.getElementById('f'), {
+  onSubmit: () => { errEl.hidden = true; toast.push({ text: 'Signed in' }); },
+});
+document.getElementById('offline-btn').addEventListener('click', () => toast.push({ text: 'Continuing offline' }));
 </script>
 </body>
 </html>
