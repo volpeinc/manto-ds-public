@@ -10,6 +10,11 @@ MANTO_DOCS({
         <span class="ds-toggle__thumb"></span>
       </button>
     </div>
+    <div class="ds-row-flex">
+      <span class="ds-body">Small and extra small</span>
+      <button class="ds-toggle ds-toggle--sm" aria-label="Small toggle" data-toggle-size><span class="ds-toggle__thumb"></span></button>
+      <button class="ds-toggle ds-toggle--xs" aria-label="Extra small toggle" data-toggle-size><span class="ds-toggle__thumb"></span></button>
+    </div>
     <p class="ds-small" data-toggle-status aria-live="polite">Off</p>
   `,
   init(root) {
@@ -19,6 +24,7 @@ MANTO_DOCS({
     el.addEventListener('ds:change', (e) => {
       status.textContent = e.detail.checked ? 'On' : 'Off';
     });
-    return () => demo.destroy();
+    const sized = [...root.querySelectorAll('[data-toggle-size]')].map((b) => MANTO.toggle(b, { checked: true }));
+    return () => [demo, ...sized].forEach((t) => t.destroy());
   },
 });

@@ -8,7 +8,7 @@ Independent HTML attributes on the root element. A screen is written once from `
 
 | Attribute | Chooses | Values | Default |
 |---|---|---|---|
-| `data-theme` | palette (27 role tokens) | tokyo-night, gruvbox, osaka-jade, tsukuyomi, jet-grind-radio, flexoki-light | tokyo-night |
+| `data-theme` | palette (27 role tokens) | den, carta, ambra, cloro, piombo, gesso, cenere, spray, nebbia (old names are aliases) | den |
 | `data-style` | skin: corners, depth, surfaces | terminal, studio | studio (anything unknown) |
 | `data-type` | font preset (display, ui, read, num) | mono, flex, soft, editorial | the skin's preset |
 | `data-motion` | motion personality | crisp, expressive, soft, calm | the skin's personality |

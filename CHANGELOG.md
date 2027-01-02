@@ -2,6 +2,13 @@
 
 Generated from docs/changelog.js.
 
+## 0.20.0, 2027-01-02
+
+- Breaking: Nine palettes replace the six themes: den (default), carta, ambra, cloro, piombo, gesso, cenere, spray and nebbia. The old theme names still work as aliases; the Android target has only the new names.
+- Better: Hub, Kit, Foundations and Starter share one studio chrome, with standard Info and Login screens.
+- Better: VOLPE marks are updated and app-check enforces the brand rules.
+- New: Toggle has two smaller sizes, ds-toggle--sm and ds-toggle--xs.
+
 ## 0.19.0, 2026-12-31
 
 - New: The Android target carries Geist, IBM Plex Sans, Fraunces, Nunito and Roboto Flex as TTF next to JetBrains Mono, so an app can offer a choice of type.

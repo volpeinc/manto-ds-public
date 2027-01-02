@@ -17,6 +17,24 @@
   transition: background-color var(--dur-base) var(--ease-out);
 }
 
+/* Smaller sizes, for rows and dense lists. The hit area stays at least --size-hit both ways. */
+.ds-toggle--sm {
+  width: var(--size-toggle-sm-w);
+  height: var(--size-toggle-sm-h);
+}
+
+.ds-toggle--xs {
+  width: var(--size-toggle-xs-w);
+  min-width: 0;
+  height: var(--size-toggle-xs-h);
+  border-radius: var(--r-xs);
+}
+
+.ds-toggle--xs::before {
+  left: calc(-1 * var(--space-4));
+  right: calc(-1 * var(--space-4));
+}
+
 .ds-toggle.is-on {
   background: var(--ac);
 }

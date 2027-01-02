@@ -1,6 +1,28 @@
 window.CHANGELOG = {
  "releases": [
   {
+   "version": "0.20.0",
+   "date": "2027-01-02",
+   "items": [
+    {
+     "type": "breaking",
+     "text": "Nine palettes replace the six themes: den (default), carta, ambra, cloro, piombo, gesso, cenere, spray and nebbia. The old theme names still work as aliases; the Android target has only the new names."
+    },
+    {
+     "type": "better",
+     "text": "Hub, Kit, Foundations and Starter share one studio chrome, with standard Info and Login screens."
+    },
+    {
+     "type": "better",
+     "text": "VOLPE marks are updated and app-check enforces the brand rules."
+    },
+    {
+     "type": "new",
+     "text": "Toggle has two smaller sizes, ds-toggle--sm and ds-toggle--xs."
+    }
+   ]
+  },
+  {
    "version": "0.19.0",
    "date": "2026-12-31",
    "items": [

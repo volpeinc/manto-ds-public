@@ -8,6 +8,10 @@
   --size-control-sm: 32px;
   --size-control:  44px;
   --size-control-lg: 56px;
+  --size-toggle-sm-w: 56px;
+  --size-toggle-sm-h: 28px;
+  --size-toggle-xs-w: 40px;
+  --size-toggle-xs-h: 22px;
   --size-field:    48px;
   --size-row:      56px;
   --size-nav-item: 50px;
